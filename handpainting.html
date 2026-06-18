@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="favicon.png" />
+<meta name="description" content="Oil on canvas capturing the rhythm of hands washing dishes. Fine arts project by Lucy Liu." />
+<meta property="og:title" content="Arrested Motion | Lucy Liu" />
+<meta property="og:description" content="Oil on canvas capturing the rhythm of hands washing dishes. Fine arts project by Lucy Liu." />
+<meta property="og:url" content="https://lucyliu.xyz/handpainting.html" />
+<meta property="og:image" content="https://lucyliu.xyz/assets/handpainting/cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<title>Arrested Motion | Lucy Liu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="colors_and_type.css?v=10" />
+<link rel="stylesheet" href="styles.css?v=15" />
+<style>
+.ant-page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-top: 120px;
+}
+.ant-container {
+  width: min(880px, 92vw);
+  margin: 0 auto;
+  padding-bottom: 120px;
+}
+.ant-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--fg3);
+  text-decoration: none;
+  margin-bottom: 64px;
+  transition: color 0.2s;
+}
+.ant-back:hover { color: var(--fg1); }
+
+.ant-eyebrow {
+  font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--blue-300);
+  margin-bottom: 20px;
+}
+.ant-heading {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.8rem, 6vw, 72px); line-height: 0.92; letter-spacing: -0.03em;
+  color: var(--fg1);
+  margin: 0 0 40px;
+}
+.ant-heading em { font-style: italic; font-weight: 400; }
+
+.ant-meta-row {
+  display: flex; gap: 40px; flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  margin-bottom: 56px;
+}
+.ant-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.ant-meta-k {
+  font-family: var(--font-ui); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--fg3);
+}
+.ant-meta-v {
+  font-family: var(--font-ui); font-size: 13px; color: var(--fg2);
+}
+
+.ant-cover {
+  width: 100%;
+  background: oklch(0.10 0.015 285);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 56px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ant-cover img {
+  display: block;
+  max-height: clamp(300px, 45vh, 480px);
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.ant-body {
+  font-family: var(--font-body); font-size: 17px; line-height: 1.75;
+  color: var(--fg2);
+  max-width: 65ch;
+}
+.ant-body p { margin: 0 0 1.5em; }
+.ant-body p:last-child { margin: 0; }
+.cs-next { padding: clamp(80px, 10vh, 120px) 0 60px; border-top: 1px solid var(--border); }
+.cs-next-inner { width: min(1100px, 92vw); margin: 0 auto; }
+.cs-next-label { font-family: var(--font-code); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg3); margin-bottom: 24px; }
+.cs-next-link { display: flex; justify-content: space-between; align-items: center; padding: 40px 0; border-top: 1px solid var(--border); }
+.cs-next-link:hover .cs-next-title { transform: translateX(10px); color: oklch(75% 0.15 230); font-style: italic; }
+.cs-next-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5.5vw, 72px); letter-spacing: -0.04em; color: var(--fg1); transition: color .4s, transform .4s cubic-bezier(.25,1,.5,1); line-height: 1; }
+.cs-next-arrow { font-size: 36px; color: var(--fg2); transition: transform .5s cubic-bezier(.7,0,.2,1); }
+.cs-next-link:hover .cs-next-arrow { transform: rotate(-45deg) translate(6px,-6px); }
+.cs-next-desc { font-size: 14px; line-height: 1.7; color: var(--fg2); margin-top: 16px; max-width: 60ch; }
+.cs-footer { padding: 28px 0; border-top: 1px solid var(--border); font-family: var(--font-code); font-size: 11px; letter-spacing: 0.1em; color: var(--fg3); text-align: center; }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">lucy liu</a>
+    <ul class="nav-links">
+      <li><a href="work.html" class="nav-link">all work</a></li>
+      <li><a href="index.html#about" class="nav-link">about</a></li>
+      <li><a href="index.html#contact" class="nav-link">contact ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content" class="ant-page">
+  <div class="ant-container">
+    <a href="work.html" class="ant-back">← All work</a>
+
+    <p class="ant-eyebrow">Fine Arts &nbsp;·&nbsp; 2024</p>
+    <h1 class="ant-heading"><em>Arrested Motion</em></h1>
+
+    <div class="ant-meta-row">
+      <div class="ant-meta-item">
+        <span class="ant-meta-k">Medium</span>
+        <span class="ant-meta-v">Oil on canvas</span>
+      </div>
+      <div class="ant-meta-item">
+        <span class="ant-meta-k">Year</span>
+        <span class="ant-meta-v">2023</span>
+      </div>
+      <div class="ant-meta-item">
+        <span class="ant-meta-k">Size</span>
+        <span class="ant-meta-v">18 × 22 in</span>
+      </div>
+      <div class="ant-meta-item">
+        <span class="ant-meta-k">Category</span>
+        <span class="ant-meta-v">Fine Arts</span>
+      </div>
+    </div>
+
+    <div class="ant-cover">
+      <img src="assets/handpainting/cover.jpg" alt="Handpainting: hands washing dishes, oil on canvas" />
+    </div>
+
+    <div class="ant-body">
+      <p>This painting holds one frozen moment inside a chore, an experimental snapshot of an everyday task. I wanted to show that there is something graceful in a routine most people don't look at twice.</p>
+      <p>The piece follows the loop of washing dishes and tries to catch how fluid and repetitive the motion is. Showing movement and stillness at the same time was the hard part; I worked it out through brush texture and transparency.</p>
+      <p>Painting it made me pay more attention to small daily moments and how they tie me to the space around me.</p>
+    </div>
+  </div>
+</main>
+
+<!-- NEXT PROJECT -->
+<section class="cs-next">
+  <div class="cs-next-inner">
+    <p class="cs-next-label">Related project</p>
+    <a class="cs-next-link" href="anticipation.html">
+      <span class="cs-next-title">Anticipation</span>
+      <span class="cs-next-arrow">↗</span>
+    </a>
+    <p class="cs-next-desc">Anticipation is another painted study of a private moment held still. Like this one, it watches an ordinary gesture made when no one is performing for a crowd.</p>
+  </div>
+</section>
+
+<footer class="cs-footer">© 2026 Lucy Liu · Designed & built in NYC</footer>
+
+</body>
+</html>
