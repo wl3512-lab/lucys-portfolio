@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
 <link rel="stylesheet" href="styles.css?v=224" />
-<!-- The reading layout (2026-11-26): one arc, top to bottom, nothing folded. See case-read.css. -->
-<link rel="stylesheet" href="case-read.css" />
+<!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
+<link rel="stylesheet" href="case-narrative.css?v=2" />
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,161 +29,146 @@
 <!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
+<!-- Only for the trailer (main[data-case-spreads] video[data-cx-film]): it plays itself, muted, 2 s after the page opens. -->
+<script defer src="components/case-spreads.js"></script>
 </head>
-<body class="rd-page" data-persona-slug="magnet-fishing">
+<body data-persona-slug="magnet-fishing">
 <a href="#main" class="skip-link">Skip to the case study</a>
 
 <header data-site-header></header>
 
-<main id="main" class="rd">
+<main id="main" class="nr" data-case-spreads>
 
-<header class="rd-wrap rd-head">
-  <h1 class="rd-title">Magnet Fishing</h1>
-  <p class="rd-sub">A calm fishing puzzle that placed 2nd of 20 at JAMKADIUM 2026.</p>
-  <div class="rd-actions">
-    <a class="rd-btn" href="https://wl3512-lab.itch.io/magnet-fishing" target="_blank" rel="noopener">Play on itch.io <small>↗</small></a>
-    <img class="rd-him" src="assets/with-ai/workshop-him.png" width="106" height="120" alt="" aria-hidden="true">
-  </div>
-</header>
-
-<section class="rd-wrap rd-overview" aria-labelledby="ov-h">
-  <div>
-    <h2 class="rd-label" id="ov-h">Overview</h2>
-    <p>For JAMKADIUM 2026, on the theme CLUTTER, Braxton Hauw and I made a calm fishing puzzle inspired by Roblox fishing simulators. You throw a magnet, pick apart the clutter it pulls up, upgrade your tools and rebuild the town bell across three rivers.</p>
-  </div>
-  <dl class="rd-facts">
-    <div><dt>My role</dt><dd><span>Art direction</span><span>Build</span></dd></div>
-    <div><dt>Team</dt><dd>With Braxton Hauw</dd></div>
-    <div><dt>Event</dt><dd><span>JAMKADIUM 2026</span><span>Theme: CLUTTER</span></dd></div>
-    <div><dt>Result</dt><dd>2nd of 20 entries</dd></div>
-  </dl>
-</section>
-
-<figure class="rd-wrap rd-hero" id="mf-trailer">
-  <video autoplay muted loop controls playsinline preload="metadata" width="1920" height="1080" poster="assets/magnet-fishing/trailer.webp" aria-label="46-second Magnet Fishing trailer: throw a magnet, pick apart the clutter, upgrade, and rebuild the town bell across three rivers">
-    <source src="assets/magnet-fishing/trailer.mp4" type="video/mp4">
-    <a href="assets/magnet-fishing/trailer.mp4">Watch the Magnet Fishing trailer</a>.
-  </video>
-</figure>
-
-<section class="rd-wrap rd-sec" aria-labelledby="pr-h">
-  <div class="rd-row">
-    <div>
-      <h2 id="pr-h">Problems</h2>
-      <p class="rd-intro">Three problems shaped the game.</p>
+  <header class="nr-hero" data-nr="hero">
+    <div class="nr-hero-bg"><img src="assets/magnet-fishing/cover.webp" width="1280" height="720" decoding="async" fetchpriority="high" alt="Magnet Fishing's cover: the glossy red and gold Magnet Fishing logo over a pastel riverside town, and a gold magnet on a golden rope lifting the town bell out of a heap of river junk"></div>
+    <div class="nr-col">
+      <h1 class="nr-title">Turning clutter into a calm fishing puzzle</h1>
+      <a class="nr-go" href="https://wl3512-lab.itch.io/magnet-fishing" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Play on itch.io</a>
     </div>
-    <ol class="rd-points">
-      <li><h3>Upgrades were easy to miss.</h3><p>A number going up in a menu is easy to miss.</p></li>
-      <li><h3>The map didn’t fit.</h3><p>A canal overlapped the other rivers.</p></li>
-      <li><h3>The goal was too far away.</h3><p>One bell at the end of three rivers was too far away to pull anyone forward.</p></li>
+  </header>
+
+  <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="mf-over-h">
+    <h2 class="nr-h" id="mf-over-h">Overview</h2>
+    <p class="nr-lead">For JAMKADIUM 2026, on the theme CLUTTER, Braxton Hauw and I made a calm fishing puzzle. You throw a magnet, pick apart the junk it pulls up, upgrade your tools and rebuild the town bell across three rivers. It placed 2nd of 20 entries.</p>
+    <dl class="nr-facts">
+      <div><dt>My role</dt><dd>Art direction<br>Build<br>With Braxton Hauw</dd></div>
+      <div><dt>Tools</dt><dd>JavaScript, Canvas<br>Web Audio API<br>Claude, Codex</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+    </dl>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="prob" aria-labelledby="mf-prob-h">
+    <h2 class="nr-h" id="mf-prob-h">Problems</h2>
+    <p class="nr-lead">Three problems shaped the game.</p>
+    <ol class="nr-three">
+      <li><h3>1. Hidden</h3><p>An upgrade that only changes a number in a menu is easy to miss.</p></li>
+      <li><h3>2. Overlap</h3><p>Our canal overlapped the other rivers on the map.</p></li>
+      <li><h3>3. Distant</h3><p>One bell at the end of three rivers was too far away to pull anyone forward.</p></li>
     </ol>
-  </div>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-label="The question">
-  <p class="rd-hmw">How might a pile of clutter feel calm, with the next goal always in sight?</p>
-</section>
+  <section class="nr-col nr-sec" data-nr="hmw" aria-labelledby="mf-opp-h">
+    <h2 class="nr-h" id="mf-opp-h">Opportunity</h2>
+    <p class="nr-hmw">How might we show <mark>progress</mark> where the player is <mark>already looking</mark>?</p>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="go-h">
-  <h2 class="rd-label" id="go-h">Goals</h2>
-  <ul class="rd-goals">
-    <li><h3>Menu numbers <i aria-hidden="true">→</i> On the tool</h3><p>Draw every upgrade in the angler’s hand.</p></li>
-    <li><h3>One map <i aria-hidden="true">→</i> Three rivers</h3><p>Give each river its own place and time of day.</p></li>
-    <li><h3>One far bell <i aria-hidden="true">→</i> Three parts</h3><p>One part per river keeps the next one in sight.</p></li>
-  </ul>
-</section>
+  <section class="nr-col nr-sec" data-nr="goal" aria-labelledby="mf-goal-h">
+    <h2 class="nr-h" id="mf-goal-h">Goals</h2>
+    <p class="nr-lead">Each problem became a goal.</p>
+    <ul class="nr-three">
+      <li><h3><span class="nr-was">Hidden</span><span class="nr-to" aria-hidden="true">→</span>Visible</h3><p>Every upgrade drawn on the tool in the angler's hand.</p></li>
+      <li><h3><span class="nr-was">Overlap</span><span class="nr-to" aria-hidden="true">→</span>Separate</h3><p>Each river its own place, opened by a stronger rope.</p></li>
+      <li><h3><span class="nr-was">Distant</span><span class="nr-to" aria-hidden="true">→</span>Close</h3><p>A part of the bell in every river.</p></li>
+    </ul>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="pi-h">
-  <div class="rd-row">
-    <h2 id="pi-h">Every pile is a small puzzle.</h2>
-    <div class="rd-body">
-      <p>The magnet pulls up one tangled clump of junk. A piece comes free only when nothing above it overlaps it, so you free the pile one piece at a time.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="mf-clump-h">
+    <h2 class="nr-h" id="mf-clump-h">One clump, one piece at a time</h2>
+    <p class="nr-lead">The magnet pulls up one tangled clump of junk. A piece comes free only when nothing above it overlaps it, so every pile is a small puzzle.</p>
+    <div class="nr-media">
+      <figure><img src="assets/magnet-fishing/pile-shallows.webp" width="960" height="600" loading="lazy" decoding="async" alt="Magnet Fishing's pick screen at the Shallows: a tangled pile of gears, a padlock and chain on wet sand, with the Treasure, Scrap and Recycling bins and the Undo and Haul it in buttons on the right"></figure>
+      <figure><img src="assets/magnet-fishing/pile-bridge.webp" width="960" height="600" loading="lazy" decoding="async" alt="Pick screen at the Old Bridge: a larger pile of gears, bolts, a green bottle, a tyre and a tangle of blue wire on sunlit paving stones, with an optional goal to recycle 2 in the first 4 pulls"></figure>
     </div>
-  </div>
-  <figure class="rd-fig" style="max-width:960px;margin-inline:auto">
-    <img src="assets/magnet-fishing/pile-bridge.webp" width="960" height="600" alt="Pick screen at the Old Bridge: a larger pile of gears, bolts, a green bottle, a tyre and a tangle of blue wire on sunlit paving stones, with an optional goal to recycle 2 in the first 4 pulls" loading="lazy" decoding="async">
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="up-h">
-  <div class="rd-row">
-    <h2 id="up-h">Every upgrade shows on the tool.</h2>
-    <div class="rd-body">
-      <p>Five tools, three levels each. The magnet grows and turns gold, and the rope goes from old twine to a golden braid, so every throw shows what the coins bought.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="mf-rivers-h">
+    <h2 class="nr-h" id="mf-rivers-h">Three rivers, three times of day</h2>
+    <p class="nr-lead">Rope Strength opens the next river, and each one has its own scene, music and bigger piles.</p>
+    <div class="nr-media">
+      <figure><img src="assets/magnet-fishing/hub-shallows.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Level 1, the Shallows in the morning: the angler on a wooden dock with a small red magnet on old twine, a lake of lily pads and a sandbar, and a row of pastel houses on the far shore"></figure>
+      <figure><img src="assets/magnet-fishing/hub-canal.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="Level 3, the Deep Canal at night in purple and yellow: lit windows, lamp posts, a narrowboat and brick walls under the moon, with the angler holding a bigger red magnet on a blue sailor's braid"></figure>
     </div>
-  </div>
-  <figure class="rd-fig">
-    <img src="assets/magnet-fishing/tiers.webp" width="1920" height="840" alt="The magnet at levels 0 to 3, growing from a small red horseshoe to a large glowing gold one, above four rope coils: plain brown old twine, a cream braid with red twists, a blue and white sailor's braid and a gold and purple golden braid" loading="lazy" decoding="async">
-    <figcaption>The magnet and the rope at every level.</figcaption>
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="ri-h">
-  <div class="rd-row">
-    <h2 id="ri-h">Rope Strength opens the next river.</h2>
-    <div class="rd-body">
-      <p>A stronger rope started as a fix for a canal that overlapped the other rivers. It turned the rope into the key between levels, and gave each river its own scene, music and bigger piles.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="mf-upgrades-h">
+    <h2 class="nr-h" id="mf-upgrades-h">Upgrades you can see</h2>
+    <p class="nr-lead">Five tools, three levels each. The magnet grows and turns gold, and the rope goes from old twine to a golden braid.</p>
+    <div class="nr-media">
+      <figure><img src="assets/magnet-fishing/tiers.webp" width="1920" height="840" loading="lazy" decoding="async" alt="The magnet at levels 0 to 3, growing from a small red horseshoe to a large glowing gold one, above four rope coils: plain brown old twine, a cream braid with red twists, a blue and white sailor's braid and a gold and purple golden braid"><figcaption>The magnet and the rope at every level.</figcaption></figure>
     </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-set">
-      <div style="--r:1.6"><img src="assets/magnet-fishing/hub-shallows.webp" width="1920" height="1200" alt="Level 1, the Shallows in the morning: the angler on a wooden dock with a small red magnet on old twine, a lake of lily pads and a sandbar, and a row of pastel houses on the far shore" loading="lazy" decoding="async"><span>Morning</span></div>
-      <div style="--r:1.6"><img src="assets/magnet-fishing/hub-bridge.webp" width="1920" height="1200" alt="Level 2, the Old Bridge at sunset: the angler on a stone quay below a pink arched bridge, a red magnet on a red-twist braid at the angler's feet, and the Town Bell card reading 1 of 3 parts" loading="lazy" decoding="async"><span>Sunset</span></div>
-      <div style="--r:1.6"><img src="assets/magnet-fishing/hub-canal.webp" width="1920" height="1200" alt="Level 3, the Deep Canal at night in purple and yellow: lit windows, lamp posts, a narrowboat and brick walls under the moon, with the angler holding a bigger red magnet on a blue sailor's braid" loading="lazy" decoding="async"><span>Night</span></div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="mf-bell-h">
+    <h2 class="nr-h" id="mf-bell-h">The bell, in three parts</h2>
+    <p class="nr-lead">One part waits in each river. Rebuild all three and the bell rings again at dawn.</p>
+    <div class="nr-media">
+      <figure><img src="assets/magnet-fishing/ending.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="The ending at dawn in the town square: the rebuilt bell with its clapper and yoke, confetti, and a card reading The town bell rings again! with treasures found 15 of 15, 31 clumps untangled, 24 junk recycled and 11 minutes on the river"></figure>
     </div>
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="be-h">
-  <div class="rd-row">
-    <h2 id="be-h">The bell comes back in three parts.</h2>
-    <div class="rd-body">
-      <p>One part in each river, so the next one stays in sight. Rebuild it and the bell rings again at dawn.</p>
+  <section class="nr-col nr-sec" data-nr="proc" id="mf-trailer" aria-labelledby="mf-game-h">
+    <h2 class="nr-h" id="mf-game-h">The finished game</h2>
+    <p class="nr-lead">The whole game in 46 seconds.</p>
+    <div class="nr-media">
+      <figure>
+        <!-- Plays itself, muted, 2 s after the page opens once it is on screen; never under reduced motion (case-spreads.js, Lucy 2026-11-11). -->
+        <video id="mf-trailer-video" data-cx-film="auto" muted controls playsinline preload="none" width="1920" height="1080" poster="assets/magnet-fishing/trailer.webp" aria-label="46-second Magnet Fishing trailer: throw a magnet, pick apart the clutter, upgrade, and rebuild the town bell across three rivers">
+          <source src="assets/magnet-fishing/trailer.mp4" type="video/mp4">
+          <a href="assets/magnet-fishing/trailer.mp4">Watch the Magnet Fishing trailer</a>.
+        </video>
+      </figure>
     </div>
-  </div>
-  <figure class="rd-fig">
-    <img src="assets/magnet-fishing/ending.webp" width="1920" height="1200" alt="The ending at dawn in the town square: the rebuilt bell with its clapper and yoke, confetti, and a card reading The town bell rings again! with treasures found 15 of 15, 31 clumps untangled, 24 junk recycled and 11 minutes on the river" loading="lazy" decoding="async">
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="rs-h">
-  <h2 class="rd-label" id="rs-h">Results</h2>
-  <ul class="rd-stats">
-    <li><span class="rd-num">2<small>nd</small></span><b>of 20 entries</b><p>At JAMKADIUM 2026, on the theme CLUTTER.</p></li>
-    <li><span class="rd-num">29</span><b>automated tests</b><p>The pile rules, the tutorial clump, the rivers and the bell parts.</p></li>
-    <li><span class="rd-num">0</span><b>audio files</b><p>The music, the river and every sound are synthesized at runtime.</p></li>
-  </ul>
-</section>
+  <section class="nr-col nr-sec" data-nr="res" aria-labelledby="mf-res-h">
+    <h2 class="nr-h" id="mf-res-h">Results</h2>
+    <div class="nr-results">
+      <div class="nr-result">
+        <div><h3>Placed at JAMKADIUM 2026.</h3><p>On the theme CLUTTER, with Braxton Hauw.</p></div>
+        <p class="nr-num">2nd<small>of 20 entries</small></p>
+      </div>
+      <div class="nr-result">
+        <div><h3>Playable on itch.io.</h3><p>Three rivers, five tools and a town bell to rebuild.</p></div>
+      </div>
+      <div class="nr-result">
+        <div><h3>No engine, no audio files.</h3><p>Plain JavaScript on one canvas. The music, the river ambience and every sound effect are synthesized as you play.</p></div>
+      </div>
+    </div>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="le-h">
-  <div class="rd-row">
-    <h2 id="le-h">What I learned</h2>
-    <ol class="rd-points">
-      <li><h3>Show progress where the player is already looking.</h3><p>A bigger magnet in the angler’s hand says more than a number in a menu, and a goal split in three keeps the next step close.</p></li>
-    </ol>
-  </div>
-</section>
+  <section class="nr-col nr-sec" data-nr="learn" aria-labelledby="mf-learn-h">
+    <h2 class="nr-h" id="mf-learn-h">What I learned</h2>
+    <ul class="nr-three">
+      <li><h3>Upgrades have to be seen.</h3><p>Drawing the bigger magnet and the new braid in the angler's hand means every throw shows what the coins bought.</p></li>
+      <li><h3>Let a fix become a feature.</h3><p>The stronger rope started as a fix for the overlapping canal. It gave each river its own scene and became the key between levels.</p></li>
+      <li><h3>Split the goal so the next step is always close.</h3><p>Three parts, one per river, keep the next one in sight.</p></li>
+    </ul>
+  </section>
 
-<section class="rd-wrap rd-made" aria-labelledby="ma-h">
-  <h2 class="rd-label" id="ma-h">How it was made</h2>
-  <div class="rd-made-in" style="--n:2">
-    <div><h3>Stack</h3><p>Plain JavaScript modules drawing on one 960 x 600 canvas, with no engine and no dependencies. Every number in the game, from item values to upgrade prices, lives in one data file. The music, the river ambience and every sound effect are synthesized at runtime with the Web Audio API.</p></div>
-    <div><h3>Testing</h3><p>29 automated tests cover the pile rules, the tutorial clump, the rivers and the bell parts. Browser playtests by AI testers before the deadline caught a sale that paid out about fifteen times over, fixed before submission.</p></div>
-  </div>
-  <p class="rd-note">Claude (Anthropic) adapted my artwork into SVG and generated the game code, item text and documentation. OpenAI Codex helped with testing, bug fixes and code improvements. No image-generation model was used, and the game’s credits list every piece.</p>
-</section>
+  <section class="nr-col nr-credit" data-nr="credit" aria-labelledby="mf-credit-h">
+    <h2 class="nr-h" id="mf-credit-h">Credits</h2>
+    <p>Claude (Anthropic) adapted my artwork into SVG and generated the game code, item text and documentation. OpenAI Codex helped with testing, bug fixes and code improvements. No image-generation model was used, and the game's credits list every piece.</p>
+  </section>
 
-<nav class="rd-wrap rd-next" aria-label="Next project">
-  <p class="rd-label">Next project</p>
-  <a class="rd-next-link" href="reptools.html">rep.tools <span aria-hidden="true">→</span></a>
-  <p>Brand and shopping-flow redesign for a 6,900-item replica-fashion catalogue.</p>
-</nav>
+  <nav class="nr-col nr-next" data-nr="next" aria-label="Next project">
+    <p class="nr-next-k">Next project</p>
+    <a class="nr-next-link" href="reptools.html">rep.tools <span aria-hidden="true">→</span></a>
+    <p>Brand and shopping-flow redesign for a 6,900-item replica-fashion catalogue.</p>
+  </nav>
 
 </main>
 
 <footer data-site-footer></footer>
-
-<script>/* reduced motion: films that start on their own stay still */if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("video[autoplay]").forEach(function(v){v.removeAttribute("autoplay");v.pause();});}</script>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>

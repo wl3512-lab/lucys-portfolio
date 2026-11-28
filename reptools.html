@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
 <link rel="stylesheet" href="styles.css?v=224" />
-<!-- The reading layout (2026-11-26): one arc, top to bottom, nothing folded. See case-read.css. -->
-<link rel="stylesheet" href="case-read.css" />
+<!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
+<link rel="stylesheet" href="case-narrative.css?v=2" />
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,165 +31,122 @@
 <!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
+<script defer src="components/cover-reel.js"></script>
 </head>
-<body class="rd-page" data-persona-slug="reptools">
+<body data-persona-slug="reptools">
 <a href="#main" class="skip-link">Skip to the case study</a>
 
 <header data-site-header></header>
 
-<main id="main" class="rd">
+<main id="main" class="nr">
 
-<header class="rd-wrap rd-head">
-  <h1 class="rd-title">rep.tools</h1>
-  <p class="rd-sub">A brand and catalogue redesign for a live replica-fashion shop.</p>
-  <div class="rd-actions">
-    <a class="rd-btn" href="uploads/RepTools_Summary.pdf" target="_blank" rel="noopener noreferrer">Download project summary <small>PDF ↗</small></a>
-    <a class="rd-link" href="https://rep.tools" target="_blank" rel="noopener noreferrer">Visit rep.tools ↗</a>
-    <img class="rd-him" src="assets/with-ai/workshop-him.png" width="106" height="120" alt="" aria-hidden="true">
-  </div>
-</header>
-
-<section class="rd-wrap rd-overview" aria-labelledby="ov-h">
-  <div>
-    <h2 class="rd-label" id="ov-h">Overview</h2>
-    <p>rep.tools is a live catalogue of replica fashion, with tools and a buying guide around it. Most visitors arrive from the founder’s TikTok channel (300k+ followers, over 200 million views). I designed the brand, navigation, catalogue and product-page layouts, and wrote the front end. The founder built and owns the app.</p>
-  </div>
-  <dl class="rd-facts">
-    <div><dt>My role</dt><dd><span>Brand</span><span>UX and IA</span><span>Front end</span></dd></div>
-    <div><dt>Client</dt><dd>The founder</dd></div>
-    <div><dt>Platform</dt><dd><span>Web</span><span>Phone first</span></dd></div>
-    <div><dt>Scale</dt><dd><span>9,384 items</span><span>Oct 2026</span></dd></div>
-  </dl>
-</section>
-
-<figure class="rd-wrap rd-hero">
-  <img src="assets/reptools/live-top.webp" width="1600" height="900" alt="The live rep.tools homepage: the condensed headline Your all-in-one rep toolkit in white and cyan, two buttons, and a fan of QC photos" decoding="async">
-</figure>
-
-<section class="rd-wrap rd-sec" aria-labelledby="pr-h">
-  <div class="rd-row">
-    <div>
-      <h2 id="pr-h">Problems</h2>
-      <p class="rd-intro">rep.tools worked. It just had no face of its own, and it hid the products.</p>
+  <header class="nr-hero" data-nr="hero">
+    <!-- The All Work reel behind the title: loops while in view, rests on its poster off screen and under reduced motion (cover-reel.js). -->
+    <div class="nr-hero-bg"><video data-cover-reel data-cover-always muted loop playsinline preload="none" width="1440" height="960" poster="assets/covers/reptools/reel.webp?v=20261109" aria-hidden="true"><source src="assets/covers/reptools/reel.mp4?v=20261109" type="video/mp4"></video></div>
+    <div class="nr-col">
+      <h1 class="nr-title">Giving a vibe-coded catalogue a brand of its own</h1>
+      <a class="nr-go" href="https://rep.tools" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Visit rep.tools</a>
     </div>
-    <ol class="rd-points">
-      <li><h3>It looked like every vibe-coded site.</h3><p>A gradient lightning-bolt icon, a gradient headline, glowing orbs and pill badges. Bland, and gone from memory a minute later.</p></li>
-      <li><h3>The catalogue sat one click away.</h3><p>rep.tools launched as a landing page. As the catalogue grew to roughly 6,900 items, the thing people came for sat behind Browse Products.</p></li>
-      <li><h3>There were no product pages.</h3><p>An item had nowhere of its own to land.</p></li>
+  </header>
+
+  <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="rt-over-h">
+    <h2 class="nr-h" id="rt-over-h">Overview</h2>
+    <p class="nr-lead">rep.tools is a live replica-fashion catalogue that grew from about 6,900 items in August to 9,384 by October 2026. It worked, but it had no face of its own. I gave it a brand and a logo, then rebuilt its navigation, catalogue and product pages on them.</p>
+    <dl class="nr-facts">
+      <div><dt>My role</dt><dd>Brand<br>UX and IA redesign<br>Front end</dd></div>
+      <div><dt>Platforms</dt><dd>Web, phone first</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+    </dl>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="prob" aria-labelledby="rt-prob-h">
+    <h2 class="nr-h" id="rt-prob-h">Problems</h2>
+    <p class="nr-lead">Three problems shaped the redesign.</p>
+    <ol class="nr-three">
+      <li><h3>1. Forgettable</h3><p>A gradient lightning-bolt icon, a gradient headline, glowing orbs and pill badges: bland, and gone from memory a minute later.</p></li>
+      <li><h3>2. Buried</h3><p>rep.tools launched as a landing page, and the thing people came for sat one click behind Browse Products.</p></li>
+      <li><h3>3. Missing</h3><p>Products had no pages of their own.</p></li>
     </ol>
-  </div>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-label="The question">
-  <p class="rd-hmw">How might a fast-growing catalogue get a face of its own, and put the products first?</p>
-</section>
+  <section class="nr-col nr-sec" data-nr="hmw" aria-labelledby="rt-opp-h">
+    <h2 class="nr-h" id="rt-opp-h">Opportunity</h2>
+    <p class="nr-hmw">How might a working catalogue get a <mark>brand</mark> of its own and put its <mark>products</mark> first?</p>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="go-h">
-  <h2 class="rd-label" id="go-h">Goals</h2>
-  <ul class="rd-goals">
-    <li><h3>Vibe-coded <i aria-hidden="true">→</i> A brand</h3><p>An identity that speaks the audience’s language.</p></li>
-    <li><h3>Landing page <i aria-hidden="true">→</i> Catalogue</h3><p>Land on the products, not a pitch.</p></li>
-    <li><h3>Desktop <i aria-hidden="true">→</i> Phone first</h3><p>Visitors come straight from a video, on a phone.</p></li>
-  </ul>
-</section>
+  <section class="nr-col nr-sec" data-nr="goal" aria-labelledby="rt-goal-h">
+    <h2 class="nr-h" id="rt-goal-h">Goals</h2>
+    <p class="nr-lead">Each problem became a goal.</p>
+    <ul class="nr-three">
+      <li><h3><span class="nr-was">Forgettable</span><span class="nr-to" aria-hidden="true">→</span>Distinct</h3><p>An identity that speaks its audience’s language.</p></li>
+      <li><h3><span class="nr-was">Buried</span><span class="nr-to" aria-hidden="true">→</span>Upfront</h3><p>You land in the catalogue itself.</p></li>
+      <li><h3><span class="nr-was">Missing</span><span class="nr-to" aria-hidden="true">→</span>Built</h3><p>Product pages, for the first time.</p></li>
+    </ul>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="br-h">
-  <div class="rd-row">
-    <h2 id="br-h">The brand speaks the audience’s language.</h2>
-    <div class="rd-body">
-      <p>Visitors arrive already fluent in QC, batches, agents and hauls. So the identity speaks that language: Anton in oversized condensed caps, electric cyan on near-black, and Space Mono for anything that behaves like data.</p>
-      <p>The BATCH logo comes from the same culture: one parametric R, the master RETAIL and nine runs, each with one documented tell. It is built into the site’s code and not released yet.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="rt-brand-h">
+    <h2 class="nr-h" id="rt-brand-h">A brand from the culture</h2>
+    <p class="nr-lead">Most visitors arrive from the founder’s TikTok channel (300k+ followers, over 200 million views), already fluent in QC, batches, agents and hauls. So the identity speaks that language: Anton in oversized condensed caps, electric cyan on near-black, Space Mono for anything that behaves like data.</p>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="rt-logo-h">
+    <h2 class="nr-h" id="rt-logo-h">The BATCH logo</h2>
+    <p class="nr-lead">One parametric R, the master RETAIL and nine runs, each with one documented tell. It is built into the site’s code and not released yet.</p>
+    <div class="nr-media">
+      <figure><img src="assets/reptools/batch-sheet.webp" width="1400" height="710" loading="lazy" decoding="async" alt="The BATCH sheet: the RETAIL master with its favicons, and the nine runs B01 to B09, each with its tell and where it is placed"></figure>
     </div>
-  </div>
-  <figure class="rd-fig">
-    <img src="assets/reptools/batch-sheet.webp" width="1400" height="710" alt="The BATCH sheet: the RETAIL master with its favicons, and the nine runs B01 to B09, each with its tell and where it is placed" loading="lazy" decoding="async">
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="ca-h">
-  <div class="rd-row">
-    <h2 id="ca-h">The homepage is now the product catalogue.</h2>
-    <div class="rd-body">
-      <p>You land in the catalogue itself: category rows you can scroll at once, with filter chips at the top. Product pages exist for the first time.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="rt-ia-h">
+    <h2 class="nr-h" id="rt-ia-h">The homepage is now the catalogue</h2>
+    <p class="nr-lead">You land in the catalogue itself: category rows you can scroll at once, with filter chips at the top. Almost everyone arrives on a phone, straight from a video, so the rows scroll by thumb and the counted category bar stays visible. The five tools already shared one tabbed page; I restyled and regrouped them.</p>
+    <div class="nr-media nr-grid3">
+      <figure><img src="assets/reptools/before-home.webp" width="1400" height="2200" loading="lazy" decoding="async" alt="Before: a marketing landing page. The 6,900-item catalogue is not on it."><figcaption>Before</figcaption></figure>
+      <figure><img src="assets/reptools/after-home.webp" width="1400" height="2020" loading="lazy" decoding="async" alt="After: the same page rebuilt around the product, with the identity carrying the logistics language."><figcaption>After, November 2026</figcaption></figure>
+      <figure><img src="assets/reptools/after-products.webp" width="1400" height="2200" loading="lazy" decoding="async" alt="After: categories as a counted top bar, a five-column grid, and search, price, sort and currency controls"><figcaption>The catalogue after</figcaption></figure>
     </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-set" style="max-width:760px;margin-inline:auto">
-      <div style="--r:.636"><img src="assets/reptools/before-home.webp" width="1400" height="2200" alt="Before: a marketing landing page. The 6,900-item catalogue is not on it." loading="lazy" decoding="async"><span>Before</span></div>
-      <div style="--r:.693"><img src="assets/reptools/after-home.webp" width="1400" height="2020" alt="After: the same page rebuilt around the product, with the identity carrying the logistics language." loading="lazy" decoding="async"><span>After, November 2026</span></div>
-    </div>
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="ph-h">
-  <div class="rd-row">
-    <h2 id="ph-h">Almost everyone arrives on a phone.</h2>
-    <div class="rd-body">
-      <p>They come straight from a video, so the phone is the primary surface. Category rows scroll by thumb, and the counted category bar stays visible.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="rt-welcome-h">
+    <h2 class="nr-h" id="rt-welcome-h">The coupon shows its terms up front</h2>
+    <p class="nr-lead">rep.tools earns when a visitor signs up to KakoBuy through its link, so the welcome pack is the one place the site asks for something. The terms are on the card, two plain ways out sit under the button, and on a phone it rises as a bottom sheet.</p>
+    <div class="nr-media nr-match nr-stack" style="max-width:900px">
+      <figure style="--r:1.135"><img src="assets/reptools/welcome-desktop.webp" width="840" height="740" loading="lazy" decoding="async" alt="The welcome pack on a laptop: four coupon tickets, the code LUDE15 on a stub, an orange claim button and two ways out"></figure>
+      <figure class="nr-tall" style="--r:.462"><img src="assets/reptools/welcome-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The welcome pack on a phone, as a bottom sheet with a handle"></figure>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="ds-h">
-  <div class="rd-row">
-    <h2 id="ds-h">Every page now shares one design system.</h2>
-    <div class="rd-body">
-      <p>I moved the identity into one shared stylesheet and pulled the navigation and footer into partials: 38 files changed. The five tools already shared one tabbed page; I restyled and regrouped them, and the shop, the tools hub and the buying guide went into the same system.</p>
-    </div>
-  </div>
-</section>
-
-<section class="rd-wrap rd-sec" aria-labelledby="wp-h">
-  <div class="rd-row">
-    <h2 id="wp-h">The sign-up coupon shows its terms up front.</h2>
-    <div class="rd-body">
-      <p>rep.tools earns when a visitor signs up to KakoBuy through its link, so the welcome pack is the one place the site asks for something. The terms are on the card, two plain ways out sit under the button, and on a phone it rises as a bottom sheet.</p>
-    </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-panel">
-      <div class="rd-set" style="max-width:720px;margin-inline:auto">
-        <div style="--r:1.135"><img src="assets/reptools/welcome-desktop.webp" width="840" height="740" alt="The welcome pack on a laptop: four coupon tickets, the code LUDE15 on a stub, an orange claim button and two ways out" loading="lazy" decoding="async"><span>Laptop</span></div>
-        <div style="--r:.462"><img src="assets/reptools/welcome-mobile.webp" width="780" height="1688" alt="The welcome pack on a phone, as a bottom sheet with a handle" loading="lazy" decoding="async"><span>Phone</span></div>
+  <section class="nr-col nr-sec" data-nr="res" aria-labelledby="rt-res-h">
+    <h2 class="nr-h" id="rt-res-h">Results</h2>
+    <div class="nr-results">
+      <div class="nr-result">
+        <div><h3>The redesigned catalogue and product pages are live.</h3><p>Next, the founder’s analytics can show catalogue click-through and mobile time-on-site, before and after. <a href="https://rep.tools" target="_blank" rel="noopener noreferrer">Visit rep.tools <span aria-hidden="true">↗</span></a></p></div>
+      </div>
+      <div class="nr-result">
+        <div><h3>Every page shares one design system.</h3><p>The identity lives in one shared stylesheet, and the shop, the tools hub and the buying guide went into the same system.</p></div>
       </div>
     </div>
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="rs-h">
-  <h2 class="rd-label" id="rs-h">Where it stands</h2>
-  <ul class="rd-stats">
-    <li><span class="rd-num">9,384</span><b>items in one system</b><p>Up from 6,907 in August.</p></li>
-    <li><span class="rd-num">38</span><b>files changed</b><p>One shared stylesheet, with the navigation and footer as partials.</p></li>
-    <li><span class="rd-num">1<small>st</small></span><b>product pages</b><p>Before the redesign, items had none.</p></li>
-  </ul>
-  <p class="rd-after">The redesigned catalogue and product pages are live. Next, the founder’s analytics can show catalogue click-through and mobile time-on-site, before and after. <a href="https://rep.tools" target="_blank" rel="noopener noreferrer">Visit rep.tools ↗</a></p>
-</section>
-
-<section class="rd-wrap rd-sec" aria-labelledby="le-h">
-  <div class="rd-row">
-    <h2 id="le-h">What I learned</h2>
-    <ol class="rd-points">
+  <section class="nr-col nr-sec" data-nr="learn" aria-labelledby="rt-learn-h">
+    <h2 class="nr-h" id="rt-learn-h">What I learned</h2>
+    <ul class="nr-three">
       <li><h3>AI-generated default styling makes a site forgettable.</h3><p>The old site ran fine. It just looked like a hundred others, so nothing about it stayed with a visitor.</p></li>
       <li><h3>The homepage should show products right away.</h3><p>The founder’s channel sends a steady, already-invested audience straight at it.</p></li>
-    </ol>
-  </div>
-</section>
+      <li><h3>A brand has to carry the logistics too.</h3><p>Going fully hype-drop would have failed the logistics half, where a tracking number or a price has to be legible at a glance.</p></li>
+    </ul>
+  </section>
 
-<section class="rd-wrap rd-made" aria-labelledby="ma-h">
-  <h2 class="rd-label" id="ma-h">How it was made</h2>
-  <div class="rd-made-in">
-    <div><h3>Direction</h3><p>Two easier directions were on the table. Keeping the SaaS look fixed the structure but left the site looking like a tool for someone else. Going fully hype-drop failed the logistics half, where a tracking number or a price has to be legible at a glance.</p></div>
-    <div><h3>Logo</h3><p>Six numbers describe a version completely, so each run rebuilds exactly from code. RETAIL goes wherever recognition builds: the favicon, the share card, the nav. The batches appear only where someone has already arrived, so the logo never splits at first sight.</p></div>
-    <div><h3>Tools and guide</h3><p>Each of the five tools is a card that carries its own number in Space Mono (3,100 carriers, 25 agents, 86 countries). The buying guide takes a first-time buyer through an order in ten steps.</p></div>
-  </div>
-</section>
+  <section class="nr-col nr-credit" data-nr="credit" aria-labelledby="rt-credit-h">
+    <h2 class="nr-h" id="rt-credit-h">Credits</h2>
+    <p>I designed the brand, navigation, catalogue, and product-page layouts, and wrote the front end. The founder built and owns the app.</p>
+  </section>
 
-<nav class="rd-wrap rd-next" aria-label="Next project">
-  <p class="rd-label">Next project</p>
-  <a class="rd-next-link" href="portfolio-pet.html">Portfolio Pet <span aria-hidden="true">→</span></a>
-  <p>A short game that teaches you when to question AI.</p>
-</nav>
+  <nav class="nr-col nr-next" data-nr="next" aria-label="Next project">
+    <p class="nr-next-k">Next project</p>
+    <a class="nr-next-link" href="portfolio-pet.html">Portfolio Pet <span aria-hidden="true">→</span></a>
+    <p>The dragon who lives in my portfolio: my sketch, my Blender model, and AI drawings checked against it.</p>
+  </nav>
 
 </main>
 

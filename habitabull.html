@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
 <link rel="stylesheet" href="styles.css?v=224" />
-<!-- The reading layout (2026-11-26): one arc, top to bottom, nothing folded. See case-read.css. -->
-<link rel="stylesheet" href="case-read.css" />
+<!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
+<link rel="stylesheet" href="case-narrative.css?v=2" />
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,191 +30,146 @@
 <!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
+<script defer src="components/cover-reel.js"></script>
 </head>
-<body class="rd-page" data-persona-slug="habitabull">
+<body data-persona-slug="habitabull">
 <a href="#main" class="skip-link">Skip to the case study</a>
 
 <header data-site-header></header>
 
-<main id="main" class="rd">
+<main id="main" class="nr">
 
-<header class="rd-wrap rd-head">
-  <h1 class="rd-title">HabitaBull Lifting</h1>
-  <p class="rd-sub">A lifting app for returning after a break.</p>
-  <div class="rd-actions">
-    <a class="rd-btn" href="uploads/HabitaBull_Lifting_Deck.pdf" target="_blank" rel="noopener noreferrer">View the slides <small>PDF ↗</small></a>
-    <a class="rd-link" href="https://habitabull.vercel.app" target="_blank" rel="noopener noreferrer">Open the web version ↗</a>
-    <img class="rd-him" src="assets/with-ai/workshop-him.png" width="106" height="120" alt="" aria-hidden="true">
-  </div>
-</header>
-
-<section class="rd-wrap rd-overview" aria-labelledby="ov-h">
-  <div>
-    <h2 class="rd-label" id="ov-h">Overview</h2>
-    <p>HabitaBull is a lifting app for logging workouts, tracking progress and coming back after a gap. I researched it in 2023 and built a web version in 2026, which is now the design spec for a native iPhone app I am building for the App Store.</p>
-  </div>
-  <dl class="rd-facts">
-    <div><dt>My role</dt><dd><span>Designer</span><span>and developer</span></dd></div>
-    <div><dt>Status</dt><dd>In progress</dd></div>
-    <div><dt>Platforms</dt><dd><span>Web</span><span>iOS, in progress</span></dd></div>
-    <div><dt>Timeline</dt><dd><span>2023 research</span><span>2026 web version</span></dd></div>
-  </dl>
-</section>
-
-<figure class="rd-wrap rd-hero is-narrow" id="hb-walkthrough">
-  <video controls playsinline preload="none" width="1440" height="1080" poster="assets/habitabull/walkthrough.webp" aria-label="Ten-second HabitaBull demo: build a habit with simple workout logging" aria-describedby="hb-cap">
-    <source src="assets/habitabull/walkthrough.mp4" type="video/mp4">
-    <a href="assets/habitabull/walkthrough.mp4">Watch the HabitaBull walkthrough</a>.
-  </video>
-  <figcaption id="hb-cap">Edited walkthrough with demo data.</figcaption>
-</figure>
-
-<section class="rd-wrap rd-sec" aria-labelledby="pr-h">
-  <div class="rd-row">
-    <div>
-      <h2 id="pr-h">Problems</h2>
-      <p class="rd-intro">71–80% of users abandon their fitness app within 3 months of installing it (Dr. Muscle, StriveCloud, 2024).</p>
+  <header class="nr-hero" data-nr="hero">
+    <!-- The All Work reel behind the title: loops while in view, rests on its poster off screen and under reduced motion (cover-reel.js). -->
+    <div class="nr-hero-bg"><video data-cover-reel data-cover-always muted loop playsinline preload="none" width="1440" height="960" poster="assets/habitabull/cover-reel.webp?v=20261001" aria-hidden="true"><source src="assets/habitabull/cover-reel.mp4?v=20261001" type="video/mp4"></video></div>
+    <div class="nr-col">
+      <h1 class="nr-title">Designing and building a lifting app for comebacks</h1>
+      <a class="nr-go" href="#hb-walkthrough"><span aria-hidden="true">↓</span> Watch the 10-second demo</a>
     </div>
-    <ol class="rd-points">
-      <li><h3>People wanted to log first.</h3><p>My first prototype opened with goal-setting and tested badly: people wanted to log a workout first.</p></li>
-      <li><h3>Beginners quit when they feel ranked.</h3><p>A leaderboard ranked by absolute load shames exactly the beginner the study was written for.</p></li>
-      <li><h3>Coming back is where people drop off.</h3><p>Most people quit within three months, so the app has to work hardest on the days you nearly do not come.</p></li>
+  </header>
+
+  <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="hb-over-h">
+    <h2 class="nr-h" id="hb-over-h">Overview</h2>
+    <p class="nr-lead">HabitaBull is a lifting app for logging workouts, tracking progress and returning after a break. I researched it in 2023 and designed and built it in 2026, first for the web, now as a native iPhone app. It is still in progress.</p>
+    <dl class="nr-facts">
+      <div><dt>My role</dt><dd>Designer<br>Developer</dd></div>
+      <div><dt>Platforms</dt><dd>Web<br>iPhone: In progress</dd></div>
+      <div><dt>Year</dt><dd>2023 research<br>2026 build</dd></div>
+    </dl>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="prob" aria-labelledby="hb-prob-h">
+    <h2 class="nr-h" id="hb-prob-h">Problems</h2>
+    <p class="nr-lead">Three problems shaped the app.</p>
+    <ol class="nr-three">
+      <li><h3>1. Quitting</h3><p>71–80% of users abandon their fitness app within 3 months of installing it (Dr. Muscle, StriveCloud, 2024).</p></li>
+      <li><h3>2. Setup</h3><p>My first prototype opened with goal-setting and tested badly: people wanted to log a workout first.</p></li>
+      <li><h3>3. Ranking</h3><p>A leaderboard ranked by absolute load shames the beginner the whole study was written for.</p></li>
     </ol>
-  </div>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-label="The question">
-  <p class="rd-hmw">How might a lifting app keep a beginner coming back, even after a break?</p>
-</section>
+  <section class="nr-col nr-sec" data-nr="hmw" aria-labelledby="hb-opp-h">
+    <h2 class="nr-h" id="hb-opp-h">Opportunity</h2>
+    <p class="nr-hmw">How might a lifting app keep people <mark>coming back</mark> after a break?</p>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="go-h">
-  <h2 class="rd-label" id="go-h">Goals</h2>
-  <ul class="rd-goals">
-    <li><h3>Goals first <i aria-hidden="true">→</i> Log first</h3><p>Open on today’s workout, with last time’s numbers right there.</p></li>
-    <li><h3>Leaderboard <i aria-hidden="true">→</i> Your own schedule</h3><p>Measure people against their own weeks, not anyone else’s weights.</p></li>
-    <li><h3>Missed days <i aria-hidden="true">→</i> Comebacks counted</h3><p>After a gap, say plainly that the gap does not undo anything.</p></li>
-  </ul>
-</section>
+  <section class="nr-col nr-sec" data-nr="goal" aria-labelledby="hb-goal-h">
+    <h2 class="nr-h" id="hb-goal-h">Goals</h2>
+    <p class="nr-lead">Each problem became a goal.</p>
+    <ul class="nr-three">
+      <li><h3><span class="nr-was">Quitting</span><span class="nr-to" aria-hidden="true">→</span>Returning</h3><p>Coming back after a gap counts.</p></li>
+      <li><h3><span class="nr-was">Setup</span><span class="nr-to" aria-hidden="true">→</span>Logging</h3><p>The app opens straight to logging a workout.</p></li>
+      <li><h3><span class="nr-was">Ranking</span><span class="nr-to" aria-hidden="true">→</span>Personal</h3><p>Progress measured against yourself.</p></li>
+    </ul>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="re-h">
-  <div class="rd-row">
-    <h2 id="re-h">Sobriety apps showed me how to keep people coming back.</h2>
-    <div class="rd-body">
-      <p>Studying sobriety apps was an odd move for a fitness project, but I Am Sober had already cracked the retention problem I was working on.</p>
-      <p>I also audited Strava, NTC, Sworkit, Freeletics, 7min and RunAway, ran 6 in-person interviews in Vancouver with people who formerly used, currently use and never used fitness apps, and tested lo-fi prototypes against four tasks in Figma.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="hb-research-h">
+    <h2 class="nr-h" id="hb-research-h">Research outside fitness</h2>
+    <p class="nr-lead">I audited 6 fitness apps, studied sobriety apps and ran 6 in-person interviews in Vancouver, with people who formerly used, currently use and never used fitness apps.</p>
+    <div class="nr-media">
+      <figure><img src="assets/habitabull/slides/slide-08.png" width="1224" height="792" loading="lazy" decoding="async" alt="Desk research: I Am Sober cross-industry motivation analysis"></figure>
+      <figure><img src="assets/habitabull/slides/slide-18.png" width="1224" height="792" loading="lazy" decoding="async" alt="Interview insight clustering: sticky notes organized by theme: things they find important, info, habits, thoughts about apps"></figure>
     </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-set">
-      <div style="--r:1.545"><img src="assets/habitabull/slides/slide-18.png" width="1224" height="792" alt="Interview insight clustering: sticky notes organized by theme: things they find important, info, habits, thoughts about apps" loading="lazy" decoding="async"><span>Interview clustering</span></div>
-      <div style="--r:1.545"><img src="assets/habitabull/slides/slide-08.png" width="1224" height="792" alt="Desk research: I Am Sober cross-industry motivation analysis" loading="lazy" decoding="async"><span>Desk research: I Am Sober</span></div>
-    </div>
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="lo-h">
-  <div class="rd-row">
-    <h2 id="lo-h">The app opens straight to logging a workout.</h2>
-    <div class="rd-body">
-      <p>Today is one button. The steppers work one-handed between sets, with last time’s numbers right there.</p>
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="hb-build-h">
+    <h2 class="nr-h" id="hb-build-h">Straight to the workout</h2>
+    <p class="nr-lead">Today is one button, and the steppers work one-handed between sets, with last time's numbers right there.</p>
+    <div class="nr-media nr-grid3 nr-phones">
+      <figure><img src="assets/habitabull/app/01-today.png" width="780" height="1688" loading="lazy" decoding="async" alt="Today screen: Full body A, the reason you lift, a Start workout button, this week's ring strip, and the goal"></figure>
+      <figure><img src="assets/habitabull/app/04-logging.png" width="780" height="1688" loading="lazy" decoding="async" alt="Logging a set: weight and reps steppers, last time's numbers, and a Log set button"></figure>
     </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-panel">
-      <div class="rd-set is-phones">
-        <div style="--r:.462"><img src="assets/habitabull/app/01-today.png" width="780" height="1688" alt="Today screen: Full body A, the reason you lift, a Start workout button, this week's ring strip, and the goal" loading="lazy" decoding="async"><span>Today</span></div>
-        <div style="--r:.462"><img src="assets/habitabull/app/04-logging.png" width="780" height="1688" alt="Logging a set: weight and reps steppers, last time's numbers, and a Log set button" loading="lazy" decoding="async"><span>Logging a set</span></div>
-        <div style="--r:.462"><img src="assets/habitabull/app/05-rest-timer.png" width="780" height="1688" alt="Rest timer: a 2:00 ring, what is next up, and a Start next set button" loading="lazy" decoding="async"><span>Rest timer</span></div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="hb-then-h">
+    <h2 class="nr-h" id="hb-then-h">No leaderboard</h2>
+    <p class="nr-lead">A monthly challenge measured against your own schedule replaced it. A crew sees who trained on which day, with no weights and no ranking.</p>
+    <div class="nr-media nr-match nr-stack">
+      <figure style="--r:1.545"><img src="assets/habitabull/slides/slide-37.png" width="1224" height="792" loading="lazy" decoding="async" alt="Lo-fi prototype from 2023: leaderboard with community competition by exercise, later replaced by a monthly challenge"><figcaption>2023: the leaderboard.</figcaption></figure>
+      <figure class="nr-tall" style="--r:.462"><img src="assets/habitabull/app/10-crew.png" width="780" height="1688" loading="lazy" decoding="async" alt="Crew screen before joining: Just you, for now. No rankings. No weights. Just who turned up. A monthly challenge of 13 sessions in October."><figcaption>2026: the crew.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="hb-back-h">
+    <h2 class="nr-h" id="hb-back-h">Comebacks are counted on purpose</h2>
+    <p class="nr-lead">Your answer to “Why do you lift?” comes back on the days you do not feel like it. After a gap, the app says the gap does not undo anything.</p>
+    <div class="nr-media nr-grid3 nr-phones">
+      <figure><img src="assets/habitabull/app/02-onboarding-why.png" width="780" height="1688" loading="lazy" decoding="async" alt="Onboarding screen asking Why do you lift, with a free-text answer and five suggested reasons"></figure>
+      <figure><img src="assets/habitabull/app/01d-today-comeback.png" width="780" height="1688" loading="lazy" decoding="async" alt="Today screen after a gap: your reason is shown with the line Still true. The gap does not undo it."></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="hb-brand-h">
+    <h2 class="nr-h" id="hb-brand-h">A bull with an easy smile</h2>
+    <p class="nr-lead">The 2026 bull was redrawn with a closed, easy smile, because the app talks to you most on the days you nearly did not come. One colour pass matched every colour in chroma to the brand cyan, with one action colour per screen.</p>
+    <!-- Capped so the pair stands no taller than the phone pairs above (about 600 px). The mascot is a cut-out: it
+         sits on the project's terracotta, as on the old page (--pose-bg). -->
+    <div class="nr-media nr-match" style="max-width:780px">
+      <figure style="--r:.8375"><img src="assets/habitabull/mascot.png" width="531" height="634" loading="lazy" decoding="async" style="background:#8a4a32" alt="HabitaBull mascot, 2026: a slate-grey bull with pale horns and a closed, easy smile"></figure>
+      <figure style="--r:.462"><img src="assets/habitabull/app/06-pr-celebration.png" width="780" height="1688" loading="lazy" decoding="async" alt="Personal record screen on terracotta: the bull above the words 2.5 lb more than you have ever done"></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="hb-app-h">
+    <h2 class="nr-h" id="hb-app-h">The app in ten seconds</h2>
+    <p class="nr-lead" id="hb-walkthrough-caption">An edited walkthrough, with demo data.</p>
+    <div class="nr-media">
+      <figure>
+        <video id="hb-walkthrough" controls playsinline preload="none" width="1440" height="1080" poster="assets/habitabull/walkthrough.webp" aria-label="Ten-second HabitaBull demo: build a habit with simple workout logging" aria-describedby="hb-walkthrough-caption">
+          <source src="assets/habitabull/walkthrough.mp4" type="video/mp4">
+          <a href="assets/habitabull/walkthrough.mp4">Watch the HabitaBull walkthrough</a>.
+        </video>
+      </figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="res" aria-labelledby="hb-res-h">
+    <h2 class="nr-h" id="hb-res-h">Results</h2>
+    <div class="nr-results">
+      <div class="nr-result">
+        <div><h3>The web version is live.</h3><p>It came first and is the design spec for the native iPhone app, headed for the App Store. <a href="https://habitabull.vercel.app" target="_blank" rel="noopener noreferrer">Open the web version <span aria-hidden="true">↗</span></a></p></div>
+      </div>
+      <div class="nr-result">
+        <div><h3>Every control clears 44 by 44.</h3><p>Three audits checked touch targets and contrast. One deviation is on purpose: missed days on the consistency grid stay below 3:1, so a skipped day is never as loud as a completed one.</p></div>
       </div>
     </div>
-  </figure>
-</section>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="lb-h">
-  <div class="rd-row">
-    <h2 id="lb-h">The leaderboard is gone.</h2>
-    <div class="rd-body">
-      <p>A monthly challenge measured against your own schedule replaced it.</p>
-      <p>The 2023 tutorial came back as a form cue: the bull speaks once, on the set where the mistake usually happens.</p>
-    </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-set" style="max-width:880px;margin-inline:auto">
-      <div style="--r:1.545"><img src="assets/habitabull/slides/slide-37.png" width="1224" height="792" alt="Lo-fi prototype from 2023: leaderboard with community competition by exercise, later replaced by a monthly challenge" loading="lazy" decoding="async"><span>2023 leaderboard</span></div>
-      <div style="--r:.462"><img src="assets/habitabull/app/10-crew.png" width="780" height="1688" alt="Crew screen before joining: Just you, for now. No rankings. No weights. Just who turned up. A monthly challenge of 13 sessions in October." loading="lazy" decoding="async"><span>2026 challenge</span></div>
-    </div>
-  </figure>
-</section>
+  <section class="nr-col nr-sec" data-nr="learn" aria-labelledby="hb-learn-h">
+    <h2 class="nr-h" id="hb-learn-h">What I learned</h2>
+    <ul class="nr-three">
+      <li><h3>Sobriety apps showed me how to keep people coming back.</h3><p><em>I Am Sober</em> had already cracked the retention problem I was working on. Three years on, “why do you lift?” is still the second screen.</p></li>
+      <li><h3>The mascot did real UX work.</h3><p>The bull started as decoration and ended up giving the app a voice. He also had to survive 48px, which is how a grin became a smile and a bunny became a bull.</p></li>
+      <li><h3>Designers should build the thing.</h3><p>The research said beginners quit when they feel ranked, and the leaderboard survived that on paper for three years. It did not survive a week of real sessions.</p></li>
+    </ul>
+  </section>
 
-<section class="rd-wrap rd-sec" aria-labelledby="cb-h">
-  <div class="rd-row">
-    <h2 id="cb-h">Comebacks are counted on purpose.</h2>
-    <div class="rd-body">
-      <p>Your answer to “Why do you lift?” comes back on the days you do not feel like it. After a gap, the app says the gap does not undo anything.</p>
-      <p>A crew sees who trained on which day, with no weights and no ranking.</p>
-    </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-panel">
-      <div class="rd-set is-phones">
-        <div style="--r:.462"><img src="assets/habitabull/app/02-onboarding-why.png" width="780" height="1688" alt="Onboarding screen asking Why do you lift, with a free-text answer and five suggested reasons" loading="lazy" decoding="async"><span>Why do you lift?</span></div>
-        <div style="--r:.462"><img src="assets/habitabull/app/01d-today-comeback.png" width="780" height="1688" alt="Today screen after a gap: your reason is shown with the line Still true. The gap does not undo it." loading="lazy" decoding="async"><span>After a gap</span></div>
-        <div style="--r:.462"><img src="assets/habitabull/app/08-progress.png" width="780" height="1688" alt="Progress: You show up on Wednesdays, a 12-week grid of trained, comeback and missed days, and session counts" loading="lazy" decoding="async"><span>Progress</span></div>
-      </div>
-    </div>
-  </figure>
-</section>
-
-<section class="rd-wrap rd-sec" aria-labelledby="ma-b-h">
-  <div class="rd-row">
-    <h2 id="ma-b-h">The mascot carries the brand.</h2>
-    <div class="rd-body">
-      <p>The 2026 bull was redrawn with a closed, easy smile, because the app talks to you most on the days you nearly did not come.</p>
-      <p>The Oxide pass matched every colour in chroma to the brand cyan, with one action colour per screen.</p>
-    </div>
-  </div>
-  <figure class="rd-fig">
-    <div class="rd-set is-flat" style="max-width:820px;margin-inline:auto;align-items:flex-end">
-      <div style="--r:.838"><img src="assets/habitabull/mascot.png" width="531" height="634" alt="HabitaBull mascot, 2026: a slate-grey bull with pale horns and a closed, easy smile" loading="lazy" decoding="async"></div>
-      <div style="--r:.942"><img src="assets/habitabull/mascot-show.png" width="597" height="634" alt="The bull with one front hoof raised" loading="lazy" decoding="async"></div>
-      <div style="--r:1.079"><img src="assets/habitabull/mascot-cheer.png" width="505" height="468" alt="The bull winking, with a thumbs up" loading="lazy" decoding="async"></div>
-      <div style="--r:1.129"><img src="assets/habitabull/mascot-rest.png" width="632" height="560" alt="The bull lying down with his eyes closed" loading="lazy" decoding="async"></div>
-    </div>
-  </figure>
-</section>
-
-<section class="rd-wrap rd-sec" aria-labelledby="rs-h">
-  <h2 class="rd-label" id="rs-h">Where it stands</h2>
-  <ul class="rd-stats">
-    <li><span class="rd-num">6</span><b>fitness apps audited</b><p>Strava, NTC, Sworkit, Freeletics, 7min and RunAway.</p></li>
-    <li><span class="rd-num">6</span><b>in-person interviews</b><p>Former, current and never users of fitness apps.</p></li>
-    <li><span class="rd-num">21</span><b>colour pairs checked</b><p>Contrast computed for every token pair in use.</p></li>
-  </ul>
-  <p class="rd-after">In progress. I am building HabitaBull as a native iPhone app, headed for the App Store. The web version came first and is its design spec: <a href="https://habitabull.vercel.app" target="_blank" rel="noopener noreferrer">open the web version ↗</a></p>
-</section>
-
-<section class="rd-wrap rd-sec" aria-labelledby="le-h">
-  <div class="rd-row">
-    <h2 id="le-h">What I learned</h2>
-    <ol class="rd-points">
-      <li><h3>The leaderboard problem only showed once real people used the app.</h3><p>The research said beginners quit when they feel ranked, and the leaderboard survived that finding on paper for three years. It did not survive a week of real sessions. That is the strongest argument I have for designers building the thing.</p></li>
-      <li><h3>The mascot did real UX work.</h3><p>The bull started as decoration. By the end he gave the app a voice and a reason to celebrate a PR. He also had to survive 48px, which is how a grin became a smile and a bunny became a bull.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="rd-wrap rd-made" aria-labelledby="ma-h">
-  <h2 class="rd-label" id="ma-h">How it was made</h2>
-  <div class="rd-made-in" style="--n:1">
-    <div><h3>Audits</h3><p>Three audits, each recording what was measured and what changed. Every control clears 44 by 44, and contrast was computed for all 21 token pairs in use. One knowing deviation is written down: the consistency grid’s missed cells stay below 3:1 on purpose, because raising them makes every skipped day as loud as every completed one.</p></div>
-  </div>
-</section>
-
-<nav class="rd-wrap rd-next" aria-label="Next project">
-  <p class="rd-label">Next project</p>
-  <a class="rd-next-link" href="magnet-fishing.html">Magnet Fishing <span aria-hidden="true">→</span></a>
-  <p>2nd place at JAMKADIUM 2026: a calm fishing puzzle inspired by Roblox fishing simulators.</p>
-</nav>
+  <!-- No AI credit yet: the old page states none. Ask Lucy before adding one (the credit sets its own gap; without it, nr-sec does). -->
+  <nav class="nr-col nr-sec nr-next" data-nr="next" aria-label="Next project">
+    <p class="nr-next-k">Next project</p>
+    <a class="nr-next-link" href="magnet-fishing.html">Magnet Fishing <span aria-hidden="true">→</span></a>
+    <p>2nd place at JAMKADIUM 2026: a calm fishing puzzle inspired by Roblox fishing simulators.</p>
+  </nav>
 
 </main>
 

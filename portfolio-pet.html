@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="colors_and_type.css?v=ca8b07af" />
 <link rel="stylesheet" href="styles.css?v=99c19fe6" />
 <!-- The narrative case study (Lucy, 2026-11-26, after aaronjames.design): see the header of case-narrative.css. -->
-<link rel="stylesheet" href="case-narrative.css" />
+<link rel="stylesheet" href="case-narrative.css?v=2" />
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="components/wordmark.js"></script>
 <script defer src="components/site-header.js"></script>
@@ -35,19 +35,16 @@
 
 <main id="main" class="nr">
 
-  <header class="nr-col nr-hero">
-    <h1 class="nr-title">Designing the dragon who lives in my portfolio</h1>
-    <a class="nr-go" href="index.html">Meet him on lucyliu.xyz <span aria-hidden="true">→</span></a>
-    <!-- 15 s muted loop (Lucy, 2026-11-26): loops while in view, rests on its poster off screen and under reduced
-         motion (cover-reel.js, data-cover-always). Controls stay so it can be paused (WCAG 2.2.2). -->
-    <div class="nr-hero-media">
-      <video data-cover-reel data-cover-always muted loop controls playsinline preload="none" width="1280" height="720" poster="assets/portfolio-pet/reel.webp" aria-label="15-second loop: my notebook sketch, the AI-drawn illustration, my Blender model turning in colour and mesh, the rig check, his pixel frames, and him on the lucyliu.xyz home page">
-        <source src="assets/portfolio-pet/reel.mp4" type="video/mp4">
-      </video>
+  <header class="nr-hero" data-nr="hero">
+    <!-- His 15 s reel behind the title, as on the other case studies: loops while in view, rests on its poster off screen and under reduced motion (cover-reel.js). -->
+    <div class="nr-hero-bg"><video data-cover-reel data-cover-always muted loop playsinline preload="none" width="1280" height="720" poster="assets/portfolio-pet/reel.webp" aria-hidden="true"><source src="assets/portfolio-pet/reel.mp4" type="video/mp4"></video></div>
+    <div class="nr-col">
+      <h1 class="nr-title">Designing the dragon who lives in my portfolio</h1>
+      <a class="nr-go" href="index.html"><span aria-hidden="true">→</span> Meet him on lucyliu.xyz</a>
     </div>
   </header>
 
-  <section class="nr-col nr-sec nr-over" aria-labelledby="pp-over-h">
+  <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="pp-over-h">
     <h2 class="nr-h" id="pp-over-h">Overview</h2>
     <p class="nr-lead">Portfolios were starting to look vibe-coded, and I wanted mine to have something only I could make: a small dragon who lives in my desk drawer and moves through every room of the site. I'm a designer, not an animator, so AI did the frame-by-frame labour. The design stayed mine.</p>
     <dl class="nr-facts">
@@ -57,7 +54,7 @@
     </dl>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-prob-h">
+  <section class="nr-col nr-sec" data-nr="prob" aria-labelledby="pp-prob-h">
     <h2 class="nr-h" id="pp-prob-h">Problems</h2>
     <p class="nr-lead">Three things stood in the way.</p>
     <ol class="nr-three">
@@ -67,11 +64,11 @@
     </ol>
   </section>
 
-  <section class="nr-col nr-sec" aria-label="The question">
+  <section class="nr-col nr-sec" data-nr="hmw" aria-label="The question">
     <p class="nr-hmw">How might I use AI as a <mark>workhorse</mark> for animation without letting it replace <mark>my hand</mark>?</p>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-goal-h">
+  <section class="nr-col nr-sec" data-nr="goal" aria-labelledby="pp-goal-h">
     <h2 class="nr-h" id="pp-goal-h">Goals</h2>
     <p class="nr-lead">Each problem became a goal.</p>
     <ul class="nr-three">
@@ -81,7 +78,7 @@
     </ul>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-sketch-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-sketch-h">
     <h2 class="nr-h" id="pp-sketch-h">Sketches first</h2>
     <p class="nr-lead">Before opening any AI tool, I sketched three routes on paper: a rabbit whose tail grips like a hand, a lizard with a hard tail, and the one I kept.</p>
     <div class="nr-media nr-2 nr-wt">
@@ -90,12 +87,12 @@
     </div>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-world-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-world-h">
     <h2 class="nr-h" id="pp-world-h">His world before his style</h2>
     <p class="nr-lead">He lives in a desk drawer on a dark, smoked-glass site. Of six rendering studies, I kept pixel art because it matched the site's rooms.</p>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-move-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-move-h">
     <h2 class="nr-h" id="pp-move-h">His first move</h2>
     <p class="nr-lead">I storyboarded his opening before any frame existed, and it shipped as boarded.</p>
     <ol class="nr-media nr-board">
@@ -107,7 +104,7 @@
     </ol>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-rules-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-rules-h">
     <h2 class="nr-h" id="pp-rules-h">Anatomy rules</h2>
     <p class="nr-lead">I wrote his anatomy down: four toes, nine tail blades, whiskers above the mouth. AI drew concepts to those rules, and I directed every revision.</p>
     <div class="nr-media nr-2">
@@ -116,7 +113,7 @@
     </div>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-model-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-model-h">
     <h2 class="nr-h" id="pp-model-h">A model as the answer key</h2>
     <p class="nr-lead">I modelled his body in Blender; AI wrote the bones and actions. Every pose is set on the model before anything is drawn.</p>
     <div class="nr-media nr-2">
@@ -125,7 +122,7 @@
     </div>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-check-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-check-h">
     <h2 class="nr-h" id="pp-check-h">Checking AI against the model</h2>
     <p class="nr-lead">Each AI drawing is laid over the model from the same camera. Anything that doesn't match goes back.</p>
     <div class="nr-media">
@@ -133,7 +130,7 @@
     </div>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-2d-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-2d-h">
     <h2 class="nr-h" id="pp-2d-h">Back to 2D</h2>
     <p class="nr-lead">Approved drawings become pixel frames in the site's palette. I don't render him straight from Blender: it's too taxing, and it loses the drawing's warmth.</p>
     <div class="nr-media">
@@ -141,7 +138,7 @@
     </div>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-cover-h">
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-cover-h">
     <h2 class="nr-h" id="pp-cover-h">The link preview</h2>
     <p class="nr-lead">My first cover's perspective looked wrong, so I staged the drawer and his hoard at real scale in Blender, then painted the scene back to pixels.</p>
     <div class="nr-media nr-2">
@@ -150,7 +147,7 @@
     </div>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-res-h">
+  <section class="nr-col nr-sec" data-nr="res" aria-labelledby="pp-res-h">
     <h2 class="nr-h" id="pp-res-h">What shipped</h2>
     <ul class="nr-three">
       <li><h3>He's the first thing people meet.</h3><p>He wakes in the hero, guards the About drawer and plays the loading screens.</p></li>
@@ -159,7 +156,7 @@
     </ul>
   </section>
 
-  <section class="nr-col nr-sec" aria-labelledby="pp-learn-h">
+  <section class="nr-col nr-sec" data-nr="learn" aria-labelledby="pp-learn-h">
     <h2 class="nr-h" id="pp-learn-h">What I learned</h2>
     <ul class="nr-three">
       <li><h3>Write the rules down.</h3><p>AI never remembered his toe count. A written anatomy list did.</p></li>
@@ -168,9 +165,9 @@
     </ul>
   </section>
 
-  <div class="nr-col nr-credit"><p>AI image tools drew the master illustration and key poses from my sketch, rules and model poses. Claude and Codex wrote the rig, scene scripts, frame tools and site code. I made the sketches, the Blender model and every motion idea, and approved or rejected every frame. <a href="creature-frames.html">See every saved frame →</a></p></div>
+  <section class="nr-col nr-credit" data-nr="credit" aria-labelledby="pp-credit-h"><h2 class="nr-h" id="pp-credit-h">Credits</h2><p>AI image tools drew the master illustration and key poses from my sketch, rules and model poses. Claude and Codex wrote the rig, scene scripts, frame tools and site code. I made the sketches, the Blender model and every motion idea, and approved or rejected every frame. <a href="creature-frames.html">See every saved frame →</a></p></section>
 
-  <nav class="nr-col nr-next" aria-label="Next project">
+  <nav class="nr-col nr-next" data-nr="next" aria-label="Next project">
     <p class="nr-next-k">Next project</p>
     <a class="nr-next-link" href="chance-ai.html">Chance AI <span aria-hidden="true">→</span></a>
     <p>A team redesign of a live visual-search app: an audit, Visual skills, and a Home I led that promotes both main actions equally.</p>
