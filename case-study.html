@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
 <link rel="stylesheet" href="styles.css?v=224" />
 <!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
-<link rel="stylesheet" href="case-narrative.css?v=2" />
+<link rel="stylesheet" href="case-narrative.css?v=3" />
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,6 +48,7 @@
     <div class="nr-hero-bg"><img class="nr-pixel" src="assets/driftwood/v2/drift.webp" width="1600" height="900" alt="" fetchpriority="high"></div>
     <div class="nr-col">
       <h1 class="nr-title">Designing a game that teaches you when to question AI</h1>
+      <p class="nr-proof"><strong>About 76% of 100+ Spring Show players</strong> named the AI’s flaw without being told. Most were ITP/IMA peers, a self-selected group.</p>
       <a class="nr-go" href="https://wl3512-lab.itch.io/driftwood" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Play Driftwood</a>
     </div>
   </header>
@@ -117,18 +118,23 @@
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="dw-helpers-h">
     <h2 class="nr-h" id="dw-helpers-h">Five helpers, five real AI flaws</h2>
     <p class="nr-lead">Mango the parrot agrees with everything. Luna the cat makes things up. Ember the fox gives reckless health advice. Biscuit the retriever remembers you wrong. Bugs the bunny uses your mood to keep you hooked, then asks for your camera.</p>
+    <div class="nr-media nr-match">
+      <figure style="--r:.895"><img src="assets/driftwood/deck/c-camera.webp" width="1047" height="1170" loading="lazy" decoding="async" alt="Bugs the bunny: 'turn on your camera so I can see how you're really feeling', then a prompt, Bugs wants to use your camera, with Allow and Put the phone down"><figcaption>Bugs asks for your camera.</figcaption></figure>
+      <figure style="--r:.986"><img src="assets/driftwood/deck/c-guide.webp" width="1515" height="1536" loading="lazy" decoding="async" alt="The AI field guide at the end: you caught 4 of 5, 13 of 15 stars; Biscuit's card, False memory, marked You caught it, and Bugs' card, Emotional manipulation, marked It fooled you, each with where you'll meet it in real AI tools"><figcaption>The field guide: what you caught and what fooled you.</figcaption></figure>
+    </div>
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="dw-game-h">
     <h2 class="nr-h" id="dw-game-h">The finished game</h2>
     <p class="nr-lead">The version two trailer, recorded from the game.</p>
-    <div class="nr-media">
-      <figure>
+    <div class="nr-media nr-match nr-stack">
+      <figure style="--r:1.78">
         <video id="dw-film" data-cx-film="auto" muted playsinline controls preload="none" width="1280" height="720" poster="assets/covers/driftwood-v2/trailer.webp?v=20261118b" aria-label="Driftwood trailer, recorded from the game: Mango the parrot gives good garden advice, then agrees with a bad idea; you check the seed almanac, call it out, and the level ends on a field-guide card. Then the other four helpers and their flaws.">
           <source src="assets/covers/driftwood-v2/trailer.mp4?v=20261118b" type="video/mp4">
           <a href="assets/covers/driftwood-v2/trailer.mp4?v=20261118b">Watch the Driftwood trailer</a>.
         </video>
       </figure>
+      <figure class="nr-tall" style="--r:.462"><img src="assets/driftwood/v2/phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Level 1 on a phone: the garden's three beds above, Mango's chat below with Do it and Something's off"><figcaption>On a phone.</figcaption></figure>
     </div>
   </section>
 

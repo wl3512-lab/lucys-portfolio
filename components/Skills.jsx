@@ -176,10 +176,6 @@ function WithAiSection() {
           <canvas className="journey-foreground" aria-hidden="true" />
           <p className="journey-scroll" aria-hidden="true">Scroll to look around <span>↓</span></p>
         </div>
-        <div className="journey-outro">
-          <p className="end-line">That's everything. Come back anytime.</p>
-          <button className="intro-replay end-replay" type="button" onClick={() => window.LucyIntro && window.LucyIntro.replay()}>Replay opening</button>
-        </div>
       </div>
     </div>
   );
@@ -730,8 +726,8 @@ function AboutSection({ open = true }) {
 /* The home page's last screen: lights out (Lucy, 2026-10-22: a conclusion after s0mped, "b, but make it connected to
    About somehow if you pick cabinet"). About's cabinet, closed for the night; components/end-scene.js
    (window.EndSceneMount) draws it and owns the door. Knocking opens About (#about), where the same drawer slides out
-   and he pops up; closing About sends him back down. The room and its line only: the shared footer right under it carries
-   the links (Lucy, 2026-10-31: "Lights out keeps the room and its line; the footer carries the links"). */
+   and he pops up; closing About sends him back down. The room only: the shared footer right under it carries the links
+   (Lucy, 2026-10-31). Its closing line and the replay button were removed on 2026-11-28 at Lucy's request. */
 function EndSection({ workspace = false }) {
   const ref = React.useRef(null);
   React.useEffect(() => { if (window.EndSceneMount && ref.current) window.EndSceneMount(ref.current); }, []);
@@ -742,10 +738,8 @@ function EndSection({ workspace = false }) {
           <canvas className="end-canvas" data-end="canvas" aria-hidden="true" />
           <button type="button" className="end-door" data-end="door" aria-label="Tap the drawer to give him a gift: open About" />
           {workspace ? <a className="journey-about" href="#about" onClick={(e) => { e.preventDefault(); e.currentTarget.closest('.scene-end').querySelector('.end-door').click(); }}>Give him a paperclip for a surprise <span aria-hidden="true">→</span></a> : <>
-          <p className="end-line">That's everything. Come back anytime.</p>
           <p className="end-hint" aria-hidden="true">tap the drawer to give him a gift</p></>}   {/* Lucy, 2026-10-29: "change to tap the drawer to give him a gift" (was "give him a paperclip for About") */}
         </div>
-        {!workspace && <button className="intro-replay end-replay" type="button" onClick={() => window.LucyIntro && window.LucyIntro.replay()}>Replay opening</button>}
       </div>
     </section>
   );

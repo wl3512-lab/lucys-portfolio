@@ -4302,9 +4302,6 @@ body.end-clip .end-door { cursor: none; }
 .journey-about:focus-visible { outline: 2px solid #c4b0ff; outline-offset: 5px; }
 .journey-scroll { display: none; position: absolute; left: 0; right: 0; bottom: 24px; margin: 0; color: var(--fg3); text-align: center; font: 11px/1.4 var(--font-code); letter-spacing: .06em; pointer-events: none; }
 .journey-scroll span { display: block; margin-top: 8px; color: var(--fg-accent); font-size: 20px; }
-.journey-outro { padding: 28px 20px 56px; text-align: center; }
-.journey-outro .end-line { font-size: clamp(20px, 2.1vw, 28px); }
-.journey-outro .end-replay { min-height: 44px; margin-top: 16px; padding: 0 10px; background: none; border: 0; color: var(--fg-accent); font: var(--type-link); letter-spacing: var(--track-link); cursor: pointer; }
 .is-zoom-ready .journey-stage { display: block; height: calc(100svh - 80px); min-height: 520px; padding: 0; overflow: hidden; }
 .is-zoom-ready .journey-computer { position: absolute; left: 0; top: 0; width: min(720px, 80vw); transform-origin: 0 0; will-change: transform; }
 .is-zoom-ready .journey-room { position: absolute; top: 18%; left: 50%; width: min(1000px, 94vw, calc((100svh - 180px) * 1.4)); transform: translateX(-50%); will-change: transform, opacity; }
@@ -4316,7 +4313,4 @@ body.end-clip .end-door { cursor: none; }
   .journey-room { width: 100vw; max-width: none; margin: 8px -20px 0; overflow: hidden; }
   .journey-room .end-stage { width: 160%; margin: -24vw 0 0; left: 56.13%; transform: translateX(-50%); justify-self: auto; }
   .journey-room .end-canvas { margin-bottom: -5vw; clip-path: inset(0 0 5vw 0); }
-  .journey-outro { padding: 12px 20px; }
-  .journey-outro .end-line { font-size: 18px; }
-  .journey-outro .end-replay { margin: 6px auto 0; }
 }

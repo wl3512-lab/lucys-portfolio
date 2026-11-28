@@ -22,7 +22,8 @@
       { text: 'All work', href: 'work.html' },
       { text: 'With AI', href: 'with-ai.html' },
       { text: 'About', href: 'index.html#about' },
-      { text: 'Other work', href: 'other-work.html' }
+      { text: 'Other work', href: 'other-work.html' },
+      { text: 'How I made this site', href: 'portfolio-creature.html' }
     ] },
     { label: 'Selected work', links: [
       { text: 'Chance AI', href: 'chance-ai.html' },
