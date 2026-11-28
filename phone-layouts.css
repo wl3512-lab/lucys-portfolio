@@ -67,7 +67,6 @@
   .pc-heading p { margin: 8px 0 0; font: 400 13px/1.45 var(--font-body); color: #bdc9e3; }
   .pc-heading .pc-kicker { margin: 0 0 10px; font: 10px/1.5 var(--font-code); letter-spacing: .13em; text-transform: uppercase; }
   .pc-heading h1, .pc-heading h2 { margin: 0; font: 600 clamp(32px,10.6vw,44px)/1.1 var(--font-display); letter-spacing: -.035em; }
-  .scene-marquee { display: none; }
   .pc-main { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; padding: 0 0 14px; }
   .pc-stage { position: relative; display: flex; flex: 1 1 auto; min-height: 0; }
   .pc-stage > .story-bar { position: absolute; z-index: 2; top: 6px; left: 14px; right: 14px; }

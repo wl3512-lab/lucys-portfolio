@@ -655,7 +655,7 @@ body.about-locked { overflow: hidden; }
 }
 .marquee-track {
   display: flex; gap: 28px; white-space: nowrap;
-  animation: marquee 22s linear infinite;   /* one speed, never faster on scroll (Lucy, 2026-10-25) */
+  animation: marquee 34s linear infinite;   /* one speed, never faster on scroll (Lucy, 2026-10-25) */
   font-family: var(--font-code);
   font-size: 12px; letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -663,10 +663,15 @@ body.about-locked { overflow: hidden; }
   will-change: transform;
 }
 .marquee-track > * { flex-shrink: 0; }
-.marquee-dot { color: var(--fg-accent); opacity: 0.6; }
+.marquee-track { gap: 40px; align-items: center; }
+.marquee-tool { display: inline-flex; align-items: center; gap: 10px; color: var(--fg2); }
+.marquee-tool svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+.marquee-tool > span { color: var(--fg3); }
+.marquee-tool.is-word > span { font-weight: 700; color: var(--fg2); }   /* no mark to show: the name is the mark */
 @media (max-width: 640px) {
   .scene-marquee { padding: 9px 0; }
-  .marquee-track { gap: 18px; font-size: 9.5px; letter-spacing: 0.12em; animation-duration: 26s; }
+  .marquee-track { gap: 24px; font-size: 9.5px; letter-spacing: 0.12em; animation-duration: 26s; }
+  .marquee-tool svg { width: 14px; height: 14px; }
 }
 @keyframes marquee { to { transform: translateX(-33.333%); } }
 

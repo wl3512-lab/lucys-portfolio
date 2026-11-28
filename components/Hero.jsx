@@ -269,20 +269,20 @@ function Hero() {
 }
 
 function Marquee() {
-  // A spec line, not a tagline: the facts a recruiter scans for, in the order they ask.
-  // Kept to five so the strip loops without reading as filler.
-  var items = [
-    'Available Summer 2027',
-    'NYU IMA \u201929',
-    'New York',
-    'Design + code, one person',
-    'wl3512@nyu.edu',
-  ];
-  var all = [...items, ...items, ...items];
+  // Her tools, moving (Lucy, 2026-11-28, of the facts strip: "this is useless", "replace w" the tools row). The same
+  // marks and names as HeroTools (components/tool-icons.js); decorative, since the hero's list is the one read aloud.
+  var tools = typeof ToolIcons !== 'undefined' ? ToolIcons : [];
+  if (!tools.length) return null;
+  var all = [...tools, ...tools, ...tools];
   return (
     <div className="scene-marquee" aria-hidden="true">
       <div className="marquee-track">
-        {all.map((t, i) => <React.Fragment key={i}><span>{t}</span><span className="marquee-dot">✶</span></React.Fragment>)}
+        {all.map((t, i) => (
+          <span className={'marquee-tool' + (t.path ? '' : ' is-word')} key={i}>
+            {t.path && <svg viewBox="0 0 24 24" focusable="false"><path d={t.path} /></svg>}
+            <span>{t.name}</span>
+          </span>
+        ))}
       </div>
     </div>
   );
