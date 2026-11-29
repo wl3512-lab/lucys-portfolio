@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8">
+<!-- Source of assets/chance-ai/old-*-marked.webp: the three problem screenshots, marked up.
+     Render: node render.cjs (writes the three WebPs at 720 x 1561). -->
+<style>
+  @font-face { font-family: Switzer; src: url(../../../assets/fonts/switzer-700.woff2); font-weight: 700; }
+  body { margin: 0; background: #0b0d14; }
+  .ph { position: relative; width: 720px; height: 1561px; overflow: hidden; }
+  .ph > img { position: absolute; inset: 0; width: 720px; height: 1561px; }
+  .ph svg { position: absolute; inset: 0; }
+  .tag { position: absolute; font: 700 40px/1.15 Switzer, system-ui, sans-serif; color: #fdfbf7; background: #e0383e;
+         padding: 16px 22px; border-radius: 18px; box-shadow: 0 6px 0 rgba(90,10,14,.55), 0 10px 30px rgba(10,12,20,.35); max-width: 560px; }
+  .tag b { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #fdfbf7; color: #e0383e; margin-right: 12px; font-size: 32px; vertical-align: 3px; }
+  .n { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: #e0383e; color: #fdfbf7;
+       font: 700 32px/58px Switzer, system-ui, sans-serif; text-align: center; box-shadow: 0 4px 0 rgba(90,10,14,.55); }
+</style>
+<svg width="0" height="0"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e0383e"/></marker>
+</defs></svg>
+
+<!-- 1. Chatbot -->
+<div class="ph" id="p1"><img src="../../../assets/chance-ai/old-result.webp">
+  <svg width="720" height="1561" fill="none" stroke="#e0383e" stroke-width="8" stroke-linecap="round">
+    <rect x="14" y="880" width="692" height="480" rx="40" transform="rotate(-1 360 1120)"/>
+    <ellipse cx="410" cy="1452" rx="310" ry="64" transform="rotate(-1.5 410 1452)"/>
+    <path d="M300 300 C 240 500, 200 700, 220 860" marker-end="url(#ah)"/>
+    <path d="M640 640 C 720 900, 720 1200, 660 1380" marker-end="url(#ah)"/>
+  </svg>
+  <div class="tag" style="left:40px;top:170px"><b>1</b>A wall of text comes before the answer</div>
+  <div class="tag" style="left:200px;top:540px;max-width:460px">An ask bar that looks like ChatGPT</div>
+</div>
+
+<!-- 2. Overwhelming -->
+<div class="ph" id="p2"><img src="../../../assets/chance-ai/old-product.webp">
+  <svg width="720" height="1561" fill="none" stroke="#e0383e" stroke-width="7" stroke-linecap="round">
+    <rect x="34" y="218" width="652" height="460" rx="40"/>
+    <rect x="34" y="738" width="652" height="460" rx="40"/>
+    <rect x="22" y="1222" width="676" height="58" rx="26"/>
+    <path d="M706 240 L706 1360" stroke-width="9" stroke-dasharray="4 22" marker-end="url(#ah)"/>
+  </svg>
+  <div class="tag" style="left:30px;top:24px;max-width:650px"><b>2</b>A long scroll of info nobody asked for, that most people won't read</div>
+</div>
+
+<!-- 3. Lopsided -->
+<div class="ph" id="p3"><img src="../../../assets/chance-ai/old-home.webp">
+  <svg width="720" height="1561" fill="none" stroke="#e0383e" stroke-width="8" stroke-linecap="round">
+    <ellipse cx="360" cy="786" rx="350" ry="72" transform="rotate(-1 360 786)"/>
+    <ellipse cx="360" cy="1462" rx="96" ry="64"/>
+    <ellipse cx="370" cy="1080" rx="370" ry="128" transform="rotate(1 370 1080)" stroke-dasharray="2 18"/>
+    <path d="M420 520 C 470 600, 470 650, 430 705" marker-end="url(#ah)"/>
+    <path d="M690 470 C 760 900, 740 1300, 470 1450" marker-end="url(#ah)"/>
+    <path d="M200 1222 C 180 1210, 170 1200, 180 1190" marker-end="url(#ah)"/>
+  </svg>
+  <div class="tag" style="left:30px;top:150px;max-width:640px"><b>3</b>Two Snap to know buttons, and the carousel never explains what it does</div>
+  <div class="tag" style="left:30px;top:1230px;max-width:520px">Icons that don't show what a visual skill is, and clutter Home</div>
+</div>
