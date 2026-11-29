@@ -27,6 +27,30 @@
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
 <script defer src="components/cover-reel.js"></script>
+<!-- His Blender model, turnable (Lucy, 28 Nov 2026: "make this interactive 360 rotate w button to change for colour to mesh"): the same viewer as portfolio-creature.html. -->
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script defer src="components/rig-viewer.js"></script>
+<style>
+  .pp-rig { display: block; margin: 0; max-width: 720px; }
+  .pp-rig .rig-stage { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(ellipse 60% 55% at 50% 55%, #121736 0%, #090b1e 70%); overflow: hidden; }
+  .pp-rig .rig-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .4s; }
+  .pp-rig canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity .4s; touch-action: pan-y; }
+  .pp-rig canvas:active { cursor: grabbing; }
+  .pp-rig canvas:focus-visible { outline: 2px solid var(--blue-300); outline-offset: -2px; }
+  .pp-rig.rig-ready canvas { opacity: 1; }
+  .pp-rig.rig-ready .rig-stage img { opacity: 0; }
+  .pp-rig .rig-hint { position: absolute; left: 12px; bottom: 10px; margin: 0; color: var(--fg3); font: var(--type-label); letter-spacing: var(--track-label); pointer-events: none; opacity: 0; transition: opacity .4s; }
+  .pp-rig.rig-ready:not(.rig-touched) .rig-hint { opacity: 1; }
+  .pp-rig.rig-loading .rig-stage::after { content: "Loading the mesh"; position: absolute; right: 12px; bottom: 10px; color: var(--fg3); font: var(--type-label); letter-spacing: var(--track-label); }
+  .pp-rig .rig-controls { display: none; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pp-rig.rig-ready .rig-controls { display: flex; }
+  .pp-rig .rig-modes { display: flex; gap: 4px; }
+  .pp-rig .media-btn[aria-pressed="true"] { color: var(--fg1); text-decoration-color: var(--blue-300); }
+  .pp-rig .rig-actions { display: flex; gap: 8px; margin-left: auto; }
+  .pp-rig .rig-actions .media-btn { min-width: 44px; justify-content: center; }
+  .pp-rig [data-rig="in"], .pp-rig [data-rig="out"] { font-size: 20px; letter-spacing: 0; text-decoration: none; }
+  @media (max-width: 760px) { .pp-rig .rig-actions { margin-left: 0; } }
+</style>
 </head>
 <body data-persona-slug="portfolio-pet">
 <a href="#main" class="skip-link">Skip to the case study</a>
@@ -46,7 +70,7 @@
 
   <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="pp-over-h">
     <h2 class="nr-h" id="pp-over-h">Overview</h2>
-    <p class="nr-lead">Portfolios were starting to look vibe-coded, and I wanted mine to have something only I could make: a small dragon who lives in my desk drawer and moves through every room of the site. I'm a designer, not an animator, so AI did the frame-by-frame labour. The design stayed mine.</p>
+    <p class="nr-lead">People often assume anything made with AI is slop, because there is so much of it online. Using AI isn't a shortcut: it takes just as much effort, and with enough of it, what you make can be great. He is my proof: a small dragon who lives in my desk drawer and moves through every room of the site. AI did the frame-by-frame work; every design decision was mine.</p>
     <dl class="nr-facts">
       <div><dt>My role</dt><dd>Concept<br>Character design<br>Blender modelling<br>Motion direction</dd></div>
       <div><dt>Tools</dt><dd>Pencil and paper<br>Blender<br>Claude, Codex</dd></div>
@@ -80,7 +104,7 @@
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-sketch-h">
     <h2 class="nr-h" id="pp-sketch-h">Sketches first</h2>
-    <p class="nr-lead">Before opening any AI tool, I sketched three routes on paper: a rabbit whose tail grips like a hand, a lizard with a hard tail, and the one I kept.</p>
+    <p class="nr-lead">Before opening any AI tool, I sketched out different ideas.</p>
     <div class="nr-media nr-2 nr-wt">
       <figure><img src="assets/portfolio-pet/sketch-routes.webp" width="1600" height="940" loading="lazy" alt="A notebook page of pencil sketches: a rabbit-like creature with exaggerated ears and a tail that grips like a hand, and a lizard-headed creature with curled horns and a hard, clawed tail"><figcaption>v0: the routes I didn't take.</figcaption></figure>
       <figure><img src="assets/portfolio-pet/sketch-v1.webp" width="1000" height="1275" loading="lazy" alt="A notebook page titled Portfolio Pet Mock V1: a pencil sketch of a seated dragon, annotated reindeer horns, webbed ears, whiskers like an axolotl, spots on his back and a leaf-like tail with blades"><figcaption>Mock V1, the one I kept: my first sketch, before any AI. October 2026.</figcaption></figure>
@@ -88,20 +112,18 @@
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-world-h">
-    <h2 class="nr-h" id="pp-world-h">His world before his style</h2>
-    <p class="nr-lead">He lives in a desk drawer on a dark, smoked-glass site. Of six rendering studies, I kept pixel art because it matched the site's rooms.</p>
+    <h2 class="nr-h" id="pp-world-h">I chose pixels over a realistic render.</h2>
+    <p class="nr-lead">I didn't like how realistic he looked as a 3D render. Pixel art lets him glitch and drop to a lower frame rate at times, which I like, and I grew up playing pixel games.</p>
+    <div class="nr-media">
+      <figure style="max-width: 640px"><img src="assets/portfolio-pet/satin-test.webp" width="1536" height="1024" loading="lazy" alt="A realistic 3D-look study of the dragon: a soft, matte ivory body with lavender spots, lavender horns and blue webbed ears, seated on a grey background"><figcaption>A realistic look I tested and set aside (an AI-generated study).</figcaption></figure>
+    </div>
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-move-h">
     <h2 class="nr-h" id="pp-move-h">His first move</h2>
-    <p class="nr-lead">I storyboarded his opening before any frame existed, and it shipped as boarded.</p>
-    <ol class="nr-media nr-board">
-      <li><figure><img src="assets/portfolio-pet/sb-1-clip.webp" width="600" height="400" loading="lazy" alt="Pixel frame: the dragon creeps toward a paperclip lying on a dark floor"><figcaption>1 · A paperclip lies on the screen, just its shadow under it.</figcaption></figure></li>
-      <li><figure><img src="assets/portfolio-pet/sb-2-roll.webp" width="600" height="400" loading="lazy" alt="Pixel frame: the dragon curled on his back, rolling with the paperclip held to his chest"><figcaption>2 · He jumps on it and rolls around, holding it to his chest.</figcaption></figure></li>
-      <li><figure><img src="assets/portfolio-pet/sb-3-tail.webp" width="600" height="400" loading="lazy" alt="Pixel frame: the dragon sitting up with the paperclip gripped in his tail blades"><figcaption>3 · He holds it by his tail and waddles off.</figcaption></figure></li>
-      <li><figure><img src="assets/portfolio-pet/sb-4-hero.webp" width="600" height="400" loading="lazy" alt="The home page hero: Lucy Liu, product designer, with the pixel dragon seated in the room"><figcaption>4 · The hero loads.</figcaption></figure></li>
-      <li><figure><img src="assets/portfolio-pet/sb-5-drawer.webp" width="600" height="400" loading="lazy" alt="The About drawer: the dragon climbing out of an open blue drawer with the bent paperclip key in his mouth, under a pixel sign reading looking for a summer 2027 internship"><figcaption>5 · In About, the clip is in his desk, bent into a key.</figcaption></figure></li>
-    </ol>
+    <div class="nr-media">
+      <figure><img src="assets/with-ai/figjam-flow.webp" width="1600" height="427" loading="lazy" alt="My FigJam flow for his opening, five steps joined by arrows: a paperclip lies on the screen with only its shadow; he runs and jumps onto it and rolls around holding it to his chest; he holds it by his tail and waddles off screen; the hero loads and he hides; in About he is in the desk and the paperclip is there, bent. Three sticky notes above hold earlier versions"><figcaption>My storyboard for his opening, in FigJam.</figcaption></figure>
+    </div>
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-rules-h">
@@ -114,12 +136,27 @@
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-model-h">
-    <h2 class="nr-h" id="pp-model-h">A model as the answer key</h2>
+    <h2 class="nr-h" id="pp-model-h">A model with Blender</h2>
     <p class="nr-lead">I modelled his body in Blender; AI wrote the bones and actions. Every pose is set on the model before anything is drawn.</p>
-    <div class="nr-media nr-2">
-      <figure><img src="assets/portfolio-pet/model-colour.webp" width="976" height="792" loading="lazy" alt="The Blender model in colour, three-quarter view: ivory body, lavender horns, cobalt fin ears and tail blades"></figure>
-      <figure><img src="assets/portfolio-pet/model-mesh.webp" width="976" height="792" loading="lazy" alt="The same pose as a lavender wireframe mesh, showing the quad edges of the body, paws, horns and tail blades"></figure>
-    </div>
+    <figure class="nr-media pp-rig" data-rig-viewer data-src="assets/creature-process/rig/creature.glb" data-edges="assets/creature-process/rig/edges.rigw">
+      <div class="rig-stage">
+        <img src="assets/portfolio-pet/model-colour.webp" width="976" height="792" loading="lazy" alt="The Blender model in colour, three-quarter view: ivory body, lavender horns, cobalt fin ears and tail blades">
+        <canvas tabindex="0" role="img" aria-label="His Blender model in 3D. Drag or use the arrow keys to turn him around; scroll, pinch or plus and minus to zoom."></canvas>
+        <p class="rig-hint" aria-hidden="true">Drag to turn him</p>
+      </div>
+      <div class="rig-controls">
+        <div class="rig-modes" role="group" aria-label="Show the model as">
+          <button type="button" class="media-btn" data-rig-mode="colour" aria-pressed="true">Colour</button>
+          <button type="button" class="media-btn" data-rig-mode="mesh" aria-pressed="false">Mesh</button>
+        </div>
+        <div class="rig-actions" role="group" aria-label="Camera">
+          <button type="button" class="media-btn" data-rig="in" aria-label="Zoom in">+</button>
+          <button type="button" class="media-btn" data-rig="out" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="media-btn" data-rig="turn">Turn 360&deg;</button>
+          <button type="button" class="media-btn" data-rig="reset">Reset</button>
+        </div>
+      </div>
+    </figure>
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-check-h">
@@ -143,7 +180,7 @@
     <p class="nr-lead">My first cover's perspective looked wrong, so I staged the drawer and his hoard at real scale in Blender, then painted the scene back to pixels.</p>
     <div class="nr-media nr-2">
       <figure><video data-cover-reel data-cover-always muted loop controls playsinline preload="none" width="1200" height="814" poster="assets/portfolio-pet/blender-desk.webp" aria-label="7-second loop in Blender: the camera orbits the open drawer with the WORK, ABOUT and WITH AI tabs, the dragon gripping a fan of blades, paperclips, a gem and a keychain"><source src="assets/portfolio-pet/blender-desk.mp4" type="video/mp4"></video><figcaption>In Blender.</figcaption></figure>
-      <figure><img class="nr-pixel" src="assets/portfolio-pet/cover-2d.webp" width="1200" height="630" loading="lazy" alt="The lucyliu.xyz link preview: the pixel dragon in an open desk drawer among paperclips, a gem, a paintbrush and a s0mped keychain, with Lucy Liu, product designer, available summer 2027"><figcaption>Painted back to 2D.</figcaption></figure>
+      <figure><img class="nr-pixel" src="assets/portfolio-pet/cover-2d.webp" width="1200" height="630" loading="lazy" alt="The lucyliu.xyz link preview: the pixel dragon in an open desk drawer among paperclips, a gem, a paintbrush and a s0mped keychain, with Lucy Liu, product designer, available summer 2027"><figcaption>Rendered back to pixel style.</figcaption></figure>
     </div>
   </section>
 
@@ -159,7 +196,7 @@
   <section class="nr-col nr-sec" data-nr="learn" aria-labelledby="pp-learn-h">
     <h2 class="nr-h" id="pp-learn-h">What I learned</h2>
     <ul class="nr-three">
-      <li><h3>Write the rules down.</h3><p>AI never remembered his toe count. A written anatomy list did.</p></li>
+      <li><h3>Write the rules down.</h3><p>His written anatomy list is the check for every frame: the AI tests each drawing against it, toes and tail blades included, before I see it.</p></li>
       <li><h3>Check with geometry, then taste.</h3><p>The model catches wrong poses and missing parts. Claws and spines still need my eye.</p></li>
       <li><h3>AI scales the work, not the choices.</h3><p>It drew thousands of frames, but every pose, scene and rejection was my call.</p></li>
     </ul>
