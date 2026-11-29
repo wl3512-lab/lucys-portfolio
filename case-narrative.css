@@ -151,3 +151,18 @@
   .nr-media > figure > video { width: auto; max-width: 100%; max-height: 66vh; margin-inline: auto; }
   .nr-media.nr-phones figcaption, .nr-media > figure:only-child figcaption { text-align: center; }
 }
+
+/* The hero is the whole first screen again, and its words come in after the page opens (Lucy, 2026-11-28: "make the
+   hero ... take up most of screen and text gets animated in first, i dont like how u can read overview when u js load
+   on"). The cover settles from a slight zoom; the title rises out of a mask, then the button. CSS only, once. */
+.nr-hero { min-height: 100vh; min-height: 100svh; }
+@keyframes nr-hero-bg { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes nr-hero-in { from { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
+@keyframes nr-hero-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nr-hero-bg { animation: nr-hero-bg 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+  .nr-hero .nr-title { animation: nr-hero-in 1s cubic-bezier(.2, .7, .2, 1) .25s both; }
+  .nr-hero .nr-go { animation: nr-hero-fade .7s cubic-bezier(.2, .7, .2, 1) .8s both; }
+  .nr-hero .nr-go-2 { animation-delay: .9s; }
+  .nr-hero .nr-col > :not(.nr-title):not(.nr-go) { animation: nr-hero-fade .7s cubic-bezier(.2, .7, .2, 1) .6s both; }
+}
