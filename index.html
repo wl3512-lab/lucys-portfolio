@@ -37,7 +37,7 @@
 <style>@font-face { font-family: Anybody; font-style: normal; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url('assets/fonts/anybody-variable-latin.woff2') format('woff2'); }</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
-<link rel="stylesheet" href="styles.css?v=225" />
+<link rel="stylesheet" href="styles.css?v=226" />
 <link rel="stylesheet" href="intro-reel.css?v=17" />
 <link rel="stylesheet" href="project-layouts.css?v=5" />
 <style>
@@ -56,7 +56,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY" }
 }
 </script>
-<link rel="stylesheet" href="phone-layouts.css?v=11" />
+<link rel="stylesheet" href="phone-layouts.css?v=12" />
 </head>
 <body>
 
@@ -265,7 +265,7 @@ setTimeout(function() {
 <!-- The hero as his room (plain JS, defer): the opening's stage, lit letters, him on the deck. -->
 <script defer src="components/hero-creature.js"></script>
 <script defer src="components/hero-room.js"></script>
-<!-- Her tools for the hero's strip (Hero.jsx HeroTools): names and Simple Icons marks, plain JS, before Hero.jsx -->
+<!-- Her tools for About's Tools fact (Skills.jsx ToolList): names and marks, plain JS, before the components -->
 <script defer src="components/tool-icons.js"></script>
 <!-- Standout work is retired from the home page (2026-10-31; Lucy: "remove standout work section? and only in hero to
      simplify website"): the hero shows the three projects. Its projector (projection-room.js, navette-remote.js,
@@ -292,9 +292,9 @@ setTimeout(function() {
 <script type="text/babel" src="components/FlowingMenu.jsx?v=4"></script>
 <script type="text/babel" src="components/Nav.jsx"></script>
 <script type="text/babel" src="components/MorphingText.jsx?v=2"></script>
-<script type="text/babel" src="components/Hero.jsx?v=13"></script>
+<script type="text/babel" src="components/Hero.jsx?v=14"></script>
 <script type="text/babel" src="components/ProjectRow.jsx"></script>
-<script type="text/babel" src="components/Skills.jsx?v=30"></script>
+<script type="text/babel" src="components/Skills.jsx?v=31"></script>
 <script type="text/babel" src="components/LaserFlow.jsx"></script>
 <script type="text/babel" src="components/AsciiText.jsx"></script>
 <script type="text/babel" src="components/Waves.jsx"></script>
@@ -707,9 +707,8 @@ function App() {
         <Hero />
         {/* Standout work is retired (Lucy, 2026-10-31: "remove standout work section? and only in hero to simplify
             website"): the hero carries the three projects. Capabilities left home the same day (Lucy, "7" on
-            "Capabilities Layouts"): her tools run in the hero, and the With AI band follows the marquee on laptops and
-            phones too. The night drive keeps its own page, capabilities.html. */}
-        <Marquee />
+            "Capabilities Layouts"). Her tools left home on 2026-11-28 for About's facts ("def not on hero"), strip and
+            all, so the With AI band follows the hero. */}
         <WithAiSection />
         {/* Off hours left home on 2026-11-11 (Lucy: "removr offhours on hero main website page"); off-hours.html stays,
             reached from About's drawer. OffHoursSection stays in Skills.jsx, unmounted. */}

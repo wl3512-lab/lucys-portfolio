@@ -933,6 +933,12 @@ body.about-locked { overflow: hidden; }
 .dr-side dd { margin: 0; font: 400 clamp(13px, 1.55vh, 15px)/1.4 var(--font-body); color: var(--dr-mist); text-wrap: pretty; }
 .dr-sub { display: block; margin-top: 4px; font: 400 10.5px/1.4 var(--font-code); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dr-fg2); }
 .dr-side a.about-link:hover, .dr-side a.about-link:focus-visible { color: var(--dr-blue); }
+/* Her tools, About's last fact (Skills.jsx ToolList; Lucy, 2026-11-28, "I": names in even columns, an icon each). */
+.dr-tools { --ti-hole: var(--dr-navy); list-style: none; margin: 2px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 2px clamp(12px, 1.3vw, 22px); }
+.dr-tools-fact { container-type: inline-size; }   /* two columns when they fit beside the stage, else one */
+@container (max-width: 209px) { .dr-tools { grid-template-columns: max-content; } }
+.dr-tools li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.dr-tools svg { flex: none; width: 15px; height: 15px; fill: var(--dr-lav); color: var(--dr-lav); }
 .dr-side a:focus-visible { outline: 2px solid var(--dr-blue); outline-offset: 3px; border-radius: 2px; }
 .dr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .dr-stage {   /* the engine's fit() sets the width to what the screen leaves; this is the no-JS size. No box: the room is the overlay. */

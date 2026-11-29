@@ -560,6 +560,26 @@ const TICKET_TERMS = [
    is a window with a bar to drag and a grip to resize. Contact is no section any more (Lucy,
    2026-10-22: "remove the [contact] at the end and only keep it in the dropdown menu"), so
    Booking mails her, with the subject set. */
+// Her tools, as About's last fact (Lucy, 2026-11-28: she picked "I", "Names in even columns", with an icon for every
+// tool, Codex added; docs in components/tool-icons.js). Laptops: two even columns in the right-hand facts; phones: three
+// under the Resume / CV / Email links. Moved here from the strip under the hero, which left home ("def not on hero").
+function ToolList() {
+  var tools = typeof ToolIcons !== 'undefined' ? ToolIcons : [];
+  if (!tools.length) return null;
+  return (
+    <ul className="dr-tools" aria-label="Tools I use">
+      {tools.map((t) => (
+        <li key={t.name}>
+          {t.path
+            ? <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={t.path} /></svg>
+            : <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: t.svg }} />}
+          {t.name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function AboutSection({ open = true }) {
   const [file, setFile] = React.useState(null);
   const triggerRef = React.useRef(null), fileCloseRef = React.useRef(null);
@@ -699,6 +719,7 @@ function AboutSection({ open = true }) {
               <a href="mailto:wl3512@nyu.edu?subject=Summer%202027" className="about-link">Summer 2027</a>
               <span className="dr-sub"><a href="mailto:wl3512@nyu.edu" className="about-link">wl3512@nyu.edu</a></span>
             </dd></div>
+            <div className="dr-tools-fact"><dt>Tools</dt><dd><ToolList /></dd></div>
           </dl>
         </div>
         <div className="dr-phone-dock dr-direct">
@@ -711,6 +732,7 @@ function AboutSection({ open = true }) {
             <a href="assets/Lucy_Liu_CV.pdf" target="_blank" rel="noopener noreferrer">CV →</a>
             <a href="mailto:wl3512@nyu.edu">Email →</a>
           </div>
+          <div className="dr-phone-tools"><h3>Tools</h3><ToolList /></div>
           <div className="dr-phone-file dr-card" id="dr-phone-file" role="dialog" aria-labelledby="dr-phone-file-title" hidden={file === null}>
             <button ref={fileCloseRef} className="dr-phone-file-close" type="button" aria-label="Close file" onClick={closeFile}>×</button>
             <span className="dr-phone-file-index">{file === null ? '' : String(file + 1).padStart(2, '0') + ' / FILE'}</span>

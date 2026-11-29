@@ -3,7 +3,7 @@
 /* The centred hero (Lucy's pick 2026-10-31, layout 5 of the "Work in the Hero" look test,
    https://claude.ai/artifact/SANt1mQX9md6oJvA6ovDec): the lit name and a still role line at the top on
    one axis, him in the middle of his room below them, and
-   under the stage a band with her tools (HeroTools), the three covers, two links and the availability line. The covers are the cards' stills (DEFAULT_PROJECTS in index.html),
+   under the stage a band with the three covers, two links and the availability line. The covers are the cards' stills (DEFAULT_PROJECTS in index.html),
    whole at their own shapes; each is one link to its case study. */
 // The covers (Lucy, 2026-11-10: "remake covers for hero, the covers rn are too detailed for small view"): one mark
 // each on its brand colour, no words, from assets/hero-covers/hero-covers.source.html.
@@ -13,74 +13,8 @@ const HERO_WORK = [
   { title: 'HabitaBull Lifting', href: 'habitabull.html', cover: 'assets/hero-covers/habitabull.webp?v=20261110', w: 900, h: 600 },
 ];
 
-/* Her tools, between him and the covers (Lucy, 2026-10-31, "7" on "Capabilities Layouts": "or no capabilites and put a
-   carasol of apps i use in between standout work cards and dragon on hero"; home has no Capabilities section since).
-   The marks and names are components/tool-icons.js (window.ToolIcons). Since 2026-11-15 (Lucy: "b on laptop and a on
-   phones, but give the toolkit on computer more space, move the standout workstuff ... down a little") nothing moves on
-   its own: laptops show every tool at once, still, in centred rows at the top of the band, which pushes the covers
-   down; phones get one row that scrolls sideways (a swipe, or the arrows, which step about a screen of tools). One real
-   list, read once by screen readers. */
-function HeroTools() {
-  const tools = typeof ToolIcons !== 'undefined' ? ToolIcons : [];
-  const view = React.useRef(null);
-  const [ends, setEnds] = React.useState({ start: true, end: false });
-  const sync = React.useCallback(() => {
-    const v = view.current;
-    if (!v) return;
-    const max = v.scrollWidth - v.clientWidth;
-    setEnds({ start: v.scrollLeft <= 12, end: max <= 12 || v.scrollLeft >= max - 12 });   // scroll-snap may rest a few px in
-  }, []);
-  React.useEffect(() => {
-    sync();
-    window.addEventListener('resize', sync, { passive: true });
-    return () => window.removeEventListener('resize', sync);
-  }, [sync]);
-  // Laptops: one straight row along the front of the stage when it fits (Lucy, 2026-11-20: she drew an arch, then
-  // picked D, "the desk dragons on isnt curved", so it stays straight like his floor). Narrow laptops, where one row
-  // would not fit, keep the two centred rows; phones keep the sideways row.
-  const list = React.useRef(null);
-  React.useLayoutEffect(() => {
-    const ul = list.current, box = ul && ul.closest('.hero-tools');
-    if (!box) return;
-    const wide = matchMedia('(min-width: 641px)');
-    const lay = () => {
-      box.classList.toggle('is-line', wide.matches);
-      if (wide.matches && ul.scrollWidth > ul.clientWidth + 1) box.classList.remove('is-line');
-      box.style.setProperty('--line-shift', '0px');                // centre the row on the screen, not on its parent
-      if (box.classList.contains('is-line')) { const r = box.getBoundingClientRect(); box.style.setProperty('--line-shift', (document.documentElement.clientWidth / 2 - (r.left + r.width / 2)).toFixed(1) + 'px'); }
-    };
-    lay();
-    const ro = new ResizeObserver(lay);
-    const band = ul.closest('.hero-work'); if (band) ro.observe(band);
-    wide.addEventListener('change', lay);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
-    return () => { ro.disconnect(); wide.removeEventListener('change', lay); };
-  }, [tools.length]);
-  if (!tools.length) return null;
-  const step = (dir) => {
-    const v = view.current;
-    if (!v) return;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    v.scrollBy({ left: dir * v.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
-  };
-  return (
-    <div className="hero-tools">
-      <button type="button" className="hero-tools-arrow" aria-label="Previous tools" disabled={ends.start} onClick={() => step(-1)}>‹</button>
-      <div className="hero-tools-view" ref={view} onScroll={sync} role="region" aria-label="Tools I use" tabIndex={0}>
-        <ul className="hero-tools-list" ref={list}>
-          {tools.map((t) => (
-            <li className={'hero-tool' + (t.path ? '' : ' is-word')} key={t.name}>
-              {t.path && <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={t.path} /></svg>}
-              <span>{t.name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <button type="button" className="hero-tools-arrow" aria-label="More tools" disabled={ends.end} onClick={() => step(1)}>›</button>
-    </div>
-  );
-}
-
+/* Her tools left the hero on 2026-11-28 (Lucy, of its row: "remove it here"; then "def not on hero"): the strip that
+   carried them for a day went too, and they are About's last fact (Skills.jsx ToolList). */
 /* The page does not scroll until the hero is up (components/hero-gate.js): hero:ready, once, when his room is lit with
    him in it, or at once when there is no room to wait for. */
 function heroReady() {
@@ -246,7 +180,6 @@ function Hero() {
         </div>
         {/* The band under the stage: the work, the two ways on, and when and where she is. */}
         <div className="hero-work">
-          <HeroTools />
           <ul className="hero-covers" aria-label="Selected work">
             {HERO_WORK.map((w) => (
               <li key={w.href}>
@@ -268,25 +201,4 @@ function Hero() {
   );
 }
 
-function Marquee() {
-  // Her tools, moving (Lucy, 2026-11-28, of the facts strip: "this is useless", "replace w" the tools row). The same
-  // marks and names as HeroTools (components/tool-icons.js); decorative, since the hero's list is the one read aloud.
-  var tools = typeof ToolIcons !== 'undefined' ? ToolIcons : [];
-  if (!tools.length) return null;
-  var all = [...tools, ...tools, ...tools];
-  return (
-    <div className="scene-marquee" aria-hidden="true">
-      <div className="marquee-track">
-        {all.map((t, i) => (
-          <span className={'marquee-tool' + (t.path ? '' : ' is-word')} key={i}>
-            {t.path && <svg viewBox="0 0 24 24" focusable="false"><path d={t.path} /></svg>}
-            <span>{t.name}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 window.Hero = Hero;
-window.Marquee = Marquee;
