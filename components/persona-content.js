@@ -28,7 +28,7 @@ window.PERSONA_CONTENT = {
       dim: ["reflection"]
     },
     browsing: {
-      blurb: "Short version: a site for people buying replica fashion through Chinese shopping agents. It looked like every other dark startup page and hid its own 6,900-item catalogue behind a button. Now you land straight in the shop.",
+      blurb: "Short version: a site for people overseas buying products from China through shopping agents. It looked like every other dark startup page and hid its own 6,900-item catalogue behind a button. Now you land straight in the shop.",
       order: ["direction", "ia", "problem", "system", "reflection"],
       emphasize: ["direction", "ia"],
       dim: ["system", "reflection"]
