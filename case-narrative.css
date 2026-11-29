@@ -80,6 +80,7 @@
 .nr-media img, .nr-media video { background: var(--navy); }
 .nr-media figcaption { margin-top: 10px; font: 400 14px/1.6 var(--font-body); color: var(--nr-dim); }
 .nr-media.nr-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nr-near) var(--nr-g); align-items: start; }
+.nr-media.nr-grid3.nr-grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }   /* four phone screens in one row */
 .nr-pixel { image-rendering: pixelated; }
 /* Portfolio Pet: two pictures side by side (a wide one beside a tall one, same height), and a five-frame storyboard */
 .nr-media.nr-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nr-g); align-items: start; }
@@ -118,7 +119,7 @@
   .nr .nr-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nr .nr-three { grid-template-columns: 1fr; gap: 28px; }
   .nr-media.nr-grid3 { grid-template-columns: 1fr; }
-  .nr-media.nr-grid3.nr-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nr-media.nr-grid3.nr-phones, .nr-media.nr-grid3.nr-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nr-media.nr-2, .nr-media.nr-2.nr-wt { grid-template-columns: 1fr; }
   .nr-media.nr-2.nr-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nr .nr-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
