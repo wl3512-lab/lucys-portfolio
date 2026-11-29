@@ -171,3 +171,8 @@
 /* Four problems and goals: two by two (rep.tools). */
 .nr .nr-three.nr-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .nr .nr-three.nr-four { grid-template-columns: 1fr; } }
+
+/* a paragraph beside its marked-up picture, so a narrow picture fills the column */
+.nr .nr-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--nr-g); align-items: center; }
+.nr .nr-side > .nr-media { margin-top: 0; }
+@media (max-width: 760px) { .nr .nr-side { grid-template-columns: 1fr; } }
