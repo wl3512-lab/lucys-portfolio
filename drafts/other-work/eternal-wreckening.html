@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script>(function(){document.documentElement.classList.remove('theme-light');document.documentElement.style.colorScheme='dark';try{sessionStorage.removeItem('lucy.theme');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#050710" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
+<link rel="icon" href="favicon.ico?v=4" sizes="32x32" />
+<link rel="icon" type="image/png" href="favicon.png?v=4" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" />
+<title>Eternal Wreckening | Lucy Liu</title>
+<meta name="description" content="Eternal Wreckening: I designed a four-versus-one mobile horror concept you play by turning, shaking and tapping the phone." />
+<meta property="og:title" content="Eternal Wreckening | Lucy Liu" />
+<meta property="og:description" content="Eternal Wreckening: I designed a four-versus-one mobile horror concept you play by turning, shaking and tapping the phone." />
+<meta property="og:url" content="https://lucyliu.xyz/eternal-wreckening.html" />
+<meta property="og:image" content="https://lucyliu.xyz/assets/other-work/eternal-wreckening.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="colors_and_type.css?v=ca8b07af" />
+<link rel="stylesheet" href="styles.css?v=2b48da25" />
+<!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
+<link rel="stylesheet" href="case-narrative.css?v=793081fb" />
+<!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
+     [data-wordmark] logo. Same engine as the home nav and loader. -->
+<link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="components/wordmark.js?v=81f293f1"></script>
+<!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
+<script defer src="components/site-header.js?v=3a4711be"></script>
+<script defer src="components/site-footer.js?v=c2f866ab"></script>
+</head>
+<body data-persona-slug="eternal-wreckening">
+<a href="#main" class="skip-link">Skip to the case study</a>
+
+<header data-site-header></header>
+
+<main id="main" class="nr">
+
+  <header class="nr-hero" data-nr="hero">
+    <div class="nr-hero-bg"><img src="assets/other-work/eternal-wreckening.webp" width="1440" height="960" alt="" aria-hidden="true"></div>
+    <div class="nr-col">
+      <h1 class="nr-title">Designing a horror game you play with your whole body</h1>
+      <a class="nr-go" href="#ew-move-h"><span aria-hidden="true">↓</span> See the controls</a>
+    </div>
+  </header>
+
+  <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="ew-over-h">
+    <h2 class="nr-h" id="ew-over-h">Overview</h2>
+    <p class="nr-lead">Eternal Wreckening is a four-versus-one mobile horror concept: four Guardians against one Entity, played by turning, shaking and tapping the phone. It is a Figma prototype and storyboard.</p>
+    <dl class="nr-facts">
+      <div><dt>My role</dt><dd>Game concept<br>Controls and interface<br>Characters</dd></div>
+      <div><dt>Tools</dt><dd>Figma<br>InDesign<br>Photoshop</dd></div>
+      <div><dt>Year</dt><dd>2024<br>8 weeks</dd></div>
+    </dl>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="prob" aria-labelledby="ew-prob-h">
+    <h2 class="nr-h" id="ew-prob-h">Problems</h2>
+    <p class="nr-lead">Horror runs on presence, and phones keep you at a distance.</p>
+    <ol class="nr-three">
+      <li><h3>1. Thumbs</h3><p>Mobile games only use your thumbs.</p></li>
+      <li><h3>2. Distance</h3><p>Keep the player's body outside the game and you can't manufacture dread.</p></li>
+      <li><h3>3. Darkness</h3><p>A dark, painterly scene can swallow the controls.</p></li>
+    </ol>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="hmw" aria-labelledby="ew-opp-h">
+    <h2 class="nr-h" id="ew-opp-h">Opportunity</h2>
+    <p class="nr-hmw">How might a phone game let you <mark>feel</mark> the threat, not just see it?</p>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="goal" aria-labelledby="ew-goal-h">
+    <h2 class="nr-h" id="ew-goal-h">Goals</h2>
+    <p class="nr-lead">Each problem became a goal.</p>
+    <ul class="nr-three">
+      <li><h3><span class="nr-was">Thumbs</span><span class="nr-to" aria-hidden="true">→</span>Body</h3><p>Turn, shake and tap the phone.</p></li>
+      <li><h3><span class="nr-was">Distance</span><span class="nr-to" aria-hidden="true">→</span>Presence</h3><p>The threat reaches your hands.</p></li>
+      <li><h3><span class="nr-was">Darkness</span><span class="nr-to" aria-hidden="true">→</span>Readable</h3><p>Round means you can touch it.</p></li>
+    </ul>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="ew-move-h">
+    <h2 class="nr-h" id="ew-move-h">Three sizes of movement</h2>
+    <p class="nr-lead">Turn the phone to look around. When the Entity grabs you, shake it to break free. Tap with both thumbs to sprint until the energy runs out and the phone buzzes.</p>
+    <div class="nr-media nr-grid3">
+      <figure><img src="assets/eternal-wreckening/slides/slide-06.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="Large movement: the gyroscope replaces right-thumb camera control, sketched as a player turning with the phone"><figcaption>Large: turn and tilt.</figcaption></figure>
+      <figure><img src="assets/eternal-wreckening/slides/slide-07.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="Medium movement: shake to escape, sketched as a player shaking the phone"><figcaption>Medium: shake to escape.</figcaption></figure>
+      <figure><img src="assets/eternal-wreckening/slides/slide-08.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="Small movement: two-thumb tapping drains an energy bar, and the phone vibrates at exhaustion"><figcaption>Small: tap until it buzzes.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="ew-match-h">
+    <h2 class="nr-h" id="ew-match-h">Four Guardians, one Entity</h2>
+    <p class="nr-lead">Guardians find five Abyssal Amulets and throw the gems into the portal to close it. The Entity starts weaker, with less visibility, then keeps gaining power. Each role gets its own guide.</p>
+    <div class="nr-media">
+      <figure><img src="assets/eternal-wreckening/slides/slide-09.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="Low-fidelity storyboard of the Guardian and Entity game loops, from spawn to the portal"></figure>
+      <figure><img src="assets/eternal-wreckening/frames/frame-22.jpg" width="1600" height="739" loading="lazy" decoding="async" alt="Guardian guide: find and put the gems in the portal to close it, before Entities find you"></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="ew-gadget-h">
+    <h2 class="nr-h" id="ew-gadget-h">Gadgets you can read at a glance</h2>
+    <p class="nr-lead">Before each match, Guardians pick three gadgets, and the equip icon takes the colour of the one selected.</p>
+    <div class="nr-media nr-grid3">
+      <figure><img src="assets/eternal-wreckening/frames/frame-06.jpg" width="1600" height="739" loading="lazy" decoding="async" alt="Stun gadget card: a blinding burst for four seconds once two gems are placed"></figure>
+      <figure><img src="assets/eternal-wreckening/frames/frame-07.jpg" width="1600" height="739" loading="lazy" decoding="async" alt="Amplify gadget card: 30 seconds of heightened hearing that surfaces the Entity within 100 meters"></figure>
+      <figure><img src="assets/eternal-wreckening/frames/frame-08.jpg" width="1600" height="739" loading="lazy" decoding="async" alt="Mask gadget card: the Entity's detection range cut by 10 percent"></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="ew-mood-h">
+    <h2 class="nr-h" id="ew-mood-h">Mood without losing the controls</h2>
+    <p class="nr-lead">I hand-drew every environment and character with one painterly brush. Every interactive icon sits on a circular base, and each hand has its own zone on the screen.</p>
+    <div class="nr-media">
+      <figure><img src="assets/eternal-wreckening/slides/slide-12.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="Control layout: the joystick bottom-left for movement, the action button top-right within thumb reach"></figure>
+      <figure><img src="assets/eternal-wreckening/slides/slide-13.jpg" width="2000" height="1342" loading="lazy" decoding="async" alt="Typography and art style: Martyric headings for atmosphere, Blood Crow for body text, beside the painted environments"></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="learn" aria-labelledby="ew-learn-h">
+    <h2 class="nr-h" id="ew-learn-h">What I learned</h2>
+    <ul class="nr-three">
+      <li><h3>Physical mechanics need physical playtesting.</h3><p>I reasoned the gyroscope and shake through on paper. A shake under threat feels nothing like a shake while you're calm.</p></li>
+      <li><h3>Teach new controls without breaking the horror.</h3><p>A low-stakes scripted encounter could teach each mechanic through play.</p></li>
+      <li><h3>The Entity needs its own design pass.</h3><p>Most of my visual and interaction work sat with the Guardian's view.</p></li>
+    </ul>
+  </section>
+
+  <nav class="nr-col nr-sec nr-next" data-nr="next" aria-label="Next project">
+    <p class="nr-next-k">Next project</p>
+    <a class="nr-next-link" href="case-study.html">Driftwood <span aria-hidden="true">→</span></a>
+    <p>An AI-literacy game. Grow a garden with AI animal helpers and catch the moment their advice goes wrong.</p>
+  </nav>
+
+</main>
+
+<footer data-site-footer></footer>
+
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script>/* edit-mode loader: press E (localhost or ?edit only) */if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==="file:"||/[?\&]edit(=|\&|$)/.test(location.search)){var s=document.createElement("script");s.src="edit-mode.js";document.body.appendChild(s)}</script>
+</body>
+</html>
