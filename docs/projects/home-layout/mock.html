@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap">
+<style>
+  body { margin: 0; background: #05070f; color: #ebf3ff; font-family: var(--font-body); }
+  .scr { width: 1440px; height: 900px; position: relative; overflow: hidden; box-sizing: border-box; }
+  .room { background: radial-gradient(ellipse at 50% 40%, #33407a 0%, #1d2550 45%, #0b0f24 80%); position: relative; }
+  .room::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(#0d1230, #070a1a); }
+  .name { font: 700 120px/1 'Syne', sans-serif; letter-spacing: -.01em; color: #e4e9ff; text-shadow: 0 6px 0 #26306a; margin: 0; }
+  .role { font: 700 34px/1 'Syne', sans-serif; margin-top: 18px; } .role b { color: #7fa8ff; font-weight: 700; }
+  .line { font-size: 18px; color: rgba(235,243,255,.82); margin-top: 18px; }
+  .dragon { image-rendering: pixelated; position: relative; z-index: 2; display: block; }
+  .covers { display: flex; gap: 32px; justify-content: center; }
+  .cv { display: grid; gap: 10px; font-size: 17px; color: rgba(235,243,255,.82); }
+  .cv img { display: block; }
+  .links { display: flex; gap: 44px; justify-content: center; font: 500 22px var(--font-body); }
+  .avail { font: 11px var(--font-code, monospace); letter-spacing: .14em; text-transform: uppercase; color: #6f7fae; text-align: center; }
+  .tag { position: absolute; top: 14px; left: 18px; z-index: 9; font: 700 14px var(--font-body); background: #ffd84a; color: #111; padding: 6px 10px; }
+  .cue { position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; font: 12px var(--font-code, monospace); letter-spacing: .14em; color: #6f7fae; z-index: 3; }
+</style></head><body>
+
+<!-- A: the hero is his again (big), the work is the very next screen -->
+<section class="scr room" id="A1"><span class="tag">A · screen 1</span>
+  <div style="position:relative;z-index:2;text-align:center;padding-top:70px">
+    <h1 class="name">Lucy Liu</h1><div class="role"><b>product</b> designer</div>
+    <div class="line">Design, code and user testing, mostly for AI products.</div>
+  </div>
+  <img class="dragon" src="../../../assets/hero/still.webp" style="width:768px;margin:-10px auto 0">
+  <div class="cue">Selected work ↓</div>
+</section>
+<section class="scr" id="A2" style="padding:80px 120px;display:flex;flex-direction:column;gap:40px;justify-content:center"><span class="tag">A · screen 2</span>
+  <div class="avail" style="text-align:left">Selected work</div>
+  <div class="covers" style="gap:28px">
+    <div class="cv"><img src="../../../assets/hero-covers/chance-ai.webp" style="width:384px"><span>Chance AI · team lead, app redesign</span></div>
+    <div class="cv"><img src="../../../assets/hero-covers/driftwood-tomato.webp" style="width:384px;height:256px;object-fit:cover;background:#000"><span>Driftwood · game about trusting AI</span></div>
+    <div class="cv"><img src="../../../assets/hero-covers/habitabull.webp" style="width:384px"><span>HabitaBull · lifting app for comebacks</span></div>
+  </div>
+  <div class="links"><span>All work →</span><span>With AI ↓</span></div>
+  <div class="avail">Available summer 2027 · New York / Vancouver</div>
+</section>
+
+<!-- B: split, him big on the left, the work stacked on the right -->
+<section class="scr room" id="B" style="display:grid;grid-template-columns:56% 44%;align-items:center"><span class="tag">B</span>
+  <div style="position:relative;z-index:2;text-align:center">
+    <h1 class="name" style="font-size:96px">Lucy Liu</h1><div class="role" style="font-size:28px"><b>product</b> designer</div>
+    <img class="dragon" src="../../../assets/hero/still.webp" style="width:640px;margin:10px auto 0">
+  </div>
+  <div style="position:relative;z-index:2;display:grid;gap:18px;padding-right:80px">
+    <div class="line" style="margin:0 0 6px">Design, code and user testing, mostly for AI products.</div>
+    <div class="cv" style="grid-template-columns:200px 1fr;align-items:center"><img src="../../../assets/hero-covers/chance-ai.webp" style="width:200px"><span>Chance AI</span></div>
+    <div class="cv" style="grid-template-columns:200px 1fr;align-items:center"><img src="../../../assets/hero-covers/driftwood-tomato.webp" style="width:200px;height:133px;object-fit:cover;background:#000"><span>Driftwood</span></div>
+    <div class="cv" style="grid-template-columns:200px 1fr;align-items:center"><img src="../../../assets/hero-covers/habitabull.webp" style="width:200px"><span>HabitaBull Lifting</span></div>
+    <div class="links" style="justify-content:flex-start;font-size:19px;margin-top:6px"><span>All work →</span><span>With AI ↓</span></div>
+  </div>
+</section>
+
+<!-- C: him big, the covers sit on his floor as a smaller row, one screen -->
+<section class="scr room" id="C"><span class="tag">C</span>
+  <div style="position:relative;z-index:2;text-align:center;padding-top:56px">
+    <h1 class="name" style="font-size:104px">Lucy Liu</h1><div class="role" style="font-size:30px"><b>product</b> designer</div>
+  </div>
+  <img class="dragon" src="../../../assets/hero/still.webp" style="width:560px;margin:0 auto">
+  <div style="position:absolute;left:0;right:0;bottom:30px;z-index:3;display:grid;gap:16px">
+    <div class="line" style="text-align:center;margin:0">Design, code and user testing, mostly for AI products.</div>
+    <div class="covers" style="gap:22px">
+      <div class="cv"><img src="../../../assets/hero-covers/chance-ai.webp" style="width:210px"><span>Chance AI</span></div>
+      <div class="cv"><img src="../../../assets/hero-covers/driftwood-tomato.webp" style="width:210px;height:140px;object-fit:cover;background:#000"><span>Driftwood</span></div>
+      <div class="cv"><img src="../../../assets/hero-covers/habitabull.webp" style="width:210px"><span>HabitaBull Lifting</span></div>
+    </div>
+    <div class="links" style="font-size:19px"><span>All work →</span><span>With AI ↓</span></div>
+  </div>
+</section>
+</body></html>

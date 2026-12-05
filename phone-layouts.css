@@ -32,6 +32,8 @@
   .scene-hero[data-room] .hero-cover-title { font-size: 12.5px; line-height: 1.25; }
   .scene-hero[data-room] .hero-links { gap: 30px; margin-top: 26px; }
   .scene-hero[data-room] .hero-go { font-size: 19px; gap: 8px; }
+  .scene-hero[data-room] .hero-spike { font-size: 14px; }
+  .hero-cover-note { display: none; }
   .scene-hero[data-room] .hero-avail { margin-top: 14px; font-size: 10px; letter-spacing: .12em; }
   /* one row that scrolls sideways (Lucy, 2026-11-15, "a on phones"): a swipe, or the arrows; the next tool is cut by
      the faded edge so there is plainly more */
@@ -175,3 +177,23 @@
 .story-seg:focus-visible, .story-pause:focus-visible { outline: 2px solid var(--fg-accent); outline-offset: -2px; }
 /* Standout's story bar, its tap zone, the hero-to-projector overlap and the phone scenes (Hero -> projector -> road)
    went with the projector (2026-10-31); the Standout section itself is retired from the home page the same day. */
+
+/* P2 (Lucy, 2026-12-03, of docs/projects/home-layout/phone.html: "i liek this"): phones get layout A too. Screen 1 is his
+   room, the name and him big; screen 2 is the work, each cover full width with its title and one line. */
+@media (max-width: 640px) {
+  .scene-hero[data-room] { height: auto; min-height: 0; }
+  .scene-hero[data-room] .hero-content.hero-a { height: auto; }
+  .scene-hero[data-room] .hero-stage { flex: none; height: max(560px, 100svh) !important; }
+  .scene-hero[data-room] .hero-room-frame { height: 100%; }
+  .scene-hero[data-room] .hero-work { display: flex; flex-direction: column; align-items: stretch; padding: 72px 20px max(48px, env(safe-area-inset-bottom, 0px)); }
+  .hero-work-label { display: block; margin: 0 0 20px; font: 500 26px/1.1 var(--font-ui); letter-spacing: -0.01em; color: var(--fg1); text-align: left; }
+  .scene-hero[data-room] .hero-covers { flex-direction: column; gap: 32px; }
+  .scene-hero[data-room] .hero-cover { width: 100%; gap: 8px; }
+  .scene-hero[data-room] .hero-cover img { width: 100%; height: auto; }
+  .scene-hero[data-room] .hero-cover-title { font-size: 17px; color: var(--fg1); }
+  .scene-hero[data-room] .hero-cover-note { display: block; font-size: 14px; }
+  .scene-hero[data-room] .hero-work .hero-links { margin-top: 36px; justify-content: flex-start; }
+  .scene-hero[data-room] .hero-avail { text-align: left; }
+  .hero-next { display: inline-flex; gap: 8px; position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 3;
+    font: 500 15px/1.4 var(--font-ui); color: var(--hero-ink); text-decoration: none; padding: 12px; white-space: nowrap; }
+}

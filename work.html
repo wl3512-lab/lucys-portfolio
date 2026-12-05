@@ -141,7 +141,7 @@ a.wi-end:focus-visible { outline:2px solid var(--blue-300); outline-offset:-6px;
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="components/wordmark.js"></script>
+<script defer src="components/wordmark.js?v=2"></script>
 <!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
@@ -196,7 +196,7 @@ a.wi-end:focus-visible { outline:2px solid var(--blue-300); outline-offset:-6px;
         <a href="case-study.html" aria-labelledby="wf-driftwood wf-driftwood-go" aria-describedby="wf-driftwood-d wf-driftwood-m">
           <span class="cap-idx" aria-hidden="true">FILE 02</span>
           <div class="wi-face">
-            <span class="plate"><video class="cover-img" style="--r:1440 / 960" src="assets/covers/driftwood/reel.mp4?v=20261115" poster="assets/covers/driftwood/reel.webp?v=20261115" muted playsinline preload="none" aria-hidden="true" data-cover-reel-hover width="1440" height="960"></video></span>
+            <span class="plate"><video class="cover-img" style="--r:1440 / 960" src="assets/covers/driftwood/reel.mp4?v=20261203" poster="assets/covers/driftwood/reel.webp?v=20261115" muted playsinline preload="none" aria-hidden="true" data-cover-reel-hover width="1440" height="960"></video></span>
             <div class="cover-cap">
               <h2 class="cap-title" id="wf-driftwood">Driftwood</h2>
               <p class="cap-desc" id="wf-driftwood-d">An AI-literacy game. Grow a garden with AI animal helpers and catch the moment their advice goes wrong.</p>
@@ -252,24 +252,11 @@ a.wi-end:focus-visible { outline:2px solid var(--blue-300); outline-offset:-6px;
         </a>
       </li>
 
-            <li class="cover-item">
-        <a href="portfolio-pet.html" aria-labelledby="wf-portfolio-pet wf-portfolio-pet-go" aria-describedby="wf-portfolio-pet-d wf-portfolio-pet-m">
-          <span class="cap-idx" aria-hidden="true">FILE 06</span>
-          <div class="wi-face">
-            <span class="plate"><img class="cover-img" style="--r:1440 / 960" src="assets/portfolio-pet/work-cover.webp" alt="Three panels: Lucy's pencil sketch of the dragon in a notebook, her Blender model of him in profile, and the finished pixel-art dragon" width="1440" height="960" loading="lazy" decoding="async" /></span>
-            <div class="cover-cap">
-              <h2 class="cap-title" id="wf-portfolio-pet">Portfolio Pet</h2>
-              <p class="cap-desc" id="wf-portfolio-pet-d">The dragon who lives in my portfolio: sketched by hand, modelled in Blender, drawn by AI and checked against my model.</p>
-              <p class="cap-meta" id="wf-portfolio-pet-m">Character Design · Blender + AI · 2026</p>
-              <span class="wi-go" id="wf-portfolio-pet-go">Open the file <b aria-hidden="true">→</b></span>
-            </div>
-          </div>
-        </a>
-      </li>
+      <!-- Portfolio Pet moved to Other work (Lucy, 2026-12-03, from the Figma portfolio talk: lead with the case studies). -->
       </ul>
   </div>
   <!-- Lucy, 2026-11-28: link "How I made this site" from All Work and the footer. -->
-  <p class="wk-made"><a class="link-caps" href="portfolio-creature.html">How I made this site <span aria-hidden="true">→</span></a></p>
+  <p class="wk-made"><a class="link-caps" href="portfolio-pet.html">How I made this site <span aria-hidden="true">→</span></a></p>
 
   <!-- OTHER WORK (2026-10-31): the projects that are not files in the cabinet, a plain list, no covers. -->
 

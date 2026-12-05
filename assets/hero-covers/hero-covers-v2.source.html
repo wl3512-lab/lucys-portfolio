@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Hero covers v2 (Lucy, 2026-12-03: the tomato and the bull "dont show any results at all"; HabitaBull "should be a
+     bunch of the screens" like Chance AI's; Driftwood should tell you what it is). Each .c is 900 x 600, shot at 2x
+     by element screenshot into hero-covers/<id>.webp. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Switzer; font-weight: 400; src: url(../fonts/switzer-400.woff2) format('woff2'); }
+@font-face { font-family: Switzer; font-weight: 600; src: url(../fonts/switzer-600.woff2) format('woff2'); }
+@font-face { font-family: Pixelify; src: url(../fonts/pixelify-sans.woff2) format('woff2'); }
+body { margin: 0; background: #222; display: grid; gap: 40px; padding: 40px; justify-content: start; }
+.c { position: relative; width: 900px; height: 600px; overflow: hidden; font-family: Switzer, sans-serif; }
+.head { position: absolute; top: 34px; left: 30px; display: flex; gap: 14px; align-items: center; z-index: 5; }
+.head img { width: 52px; height: 52px; border-radius: 13px; }
+.head b { display: block; font: 600 26px/1.1 Switzer; letter-spacing: -.01em; }
+.head span { display: block; font: 400 15px/1.3 Switzer; opacity: .8; margin-top: 3px; }
+.phone { position: absolute; width: 236px; aspect-ratio: 780 / 1688; padding: 9px; border-radius: 42px; background: #121418;
+  box-shadow: 0 30px 60px rgba(40,12,0,.35), 0 0 0 1.5px rgba(255,255,255,.12) inset; }
+.phone img { display: block; width: 100%; height: 100%; border-radius: 34px; object-fit: cover; }
+
+/* HabitaBull: the app's terracotta, four real screens, the progress (the result) in the middle */
+#habitabull { background: radial-gradient(ellipse at 60% 30%, #eaa07f 0%, #d27a58 45%, #b25d3f 100%); color: #2a120a; }
+#habitabull .p1 { left: 46px; top: 182px; transform: rotate(-4deg); }
+#habitabull .p2 { left: 300px; top: 112px; width: 262px; z-index: 2; }
+#habitabull .p3 { left: 604px; top: 170px; transform: rotate(4deg); }
+#habitabull .tag { position: absolute; right: 30px; top: 40px; font: 600 15px Switzer; background: #2a120a; color: #ffd9c6;
+  padding: 8px 14px; border-radius: 99px; }
+
+/* Driftwood: the game itself. The garden with Mango's bad advice, and the card you win when you catch the flaw. */
+#driftwood { background: linear-gradient(#a9dff0 0%, #9fd8ec 55%, #8cc98a 55.2%, #74b46f 100%); color: #20311d; }
+#driftwood .head span { opacity: .85; }
+#driftwood .game { position: absolute; left: 30px; top: 118px; width: 610px; border: 6px solid #2e2216; border-radius: 6px;
+  box-shadow: 8px 8px 0 rgba(30,40,20,.35); background: #2e2216; }
+#driftwood .game img { display: block; width: 100%; }
+#driftwood .card { position: absolute; right: 30px; top: 70px; width: 262px; transform: rotate(4deg); z-index: 3;
+  box-shadow: 10px 12px 0 rgba(30,40,20,.35); border-radius: 10px; overflow: hidden; }
+#driftwood .card img { display: block; width: 100%; }
+#driftwood .q { position: absolute; left: 30px; bottom: 28px; font: 600 17px/1.3 Switzer; max-width: 560px; color: #1c2c18; }
+</style></head><body>
+
+<section class="c" id="habitabull">
+  <div class="head"><img src="../habitabull/icon-512.png" alt=""><div><b>HabitaBull Lifting</b><span>Lifting app · designed and built</span></div></div>
+  <div class="tag">Live on the web</div>
+  <div class="phone p1"><img src="../habitabull/app/04-logging.png" alt=""></div>
+  <div class="phone p2"><img src="../habitabull/app/08-progress.png" alt=""></div>
+  <div class="phone p3"><img src="../habitabull/app/06-pr-celebration.png" alt=""></div>
+</section>
+
+<section class="c" id="driftwood">
+  <div class="head"><div><b>Driftwood</b><span>A game about when to trust AI</span></div></div>
+  <div class="game"><img src="../driftwood/v2/drift.webp" alt=""></div>
+  <div class="card"><img src="parts/busted.webp" alt=""></div>
+  <div class="q">76% of 100+ players caught the AI's flaw without being told.</div>
+</section>
+
+<script src="../with-ai/edit-mode/edit-mode.js"></script>
+</body></html>

@@ -103,7 +103,7 @@ All in `colors_and_type.css` unless noted.
 
 - **Header**: `components/site-header.js` on every page but home, home's `FlowingMenu.jsx` on home; the same logo,
   MENU and menu. Past the top (on home, past the hero) it takes a frosted backing so nothing runs under the logo.
-- **Footer**: `components/site-footer.js`, one contact strip on every page. Nothing above it repeats its links
+- **Footer**: `components/site-footer.js` on every page: a hello line, four columns of muted links (Pages, Selected work, Off hours, Let's connect; two by two on phones), then "Lucy Liu · New York". Nothing above it repeats its links
   (home's Lights out keeps only the room and its line).
 - **Solid button** `.btn-notch`: notched corners, signal blue, Syne 17/700, dark text; a `<small>` names the file
   (`View UX deck <small>PDF ↗</small>`). For decks, downloads, play and view-live. The case studies' `.cx-deck` is

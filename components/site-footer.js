@@ -23,15 +23,14 @@
       { text: 'With AI', href: 'with-ai.html' },
       { text: 'About', href: 'index.html#about' },
       { text: 'Other work', href: 'other-work.html' },
-      { text: 'How I made this site', href: 'portfolio-creature.html' }
+      { text: 'How I made this site', href: 'portfolio-pet.html' }
     ] },
     { label: 'Selected work', links: [
       { text: 'Chance AI', href: 'chance-ai.html' },
       { text: 'Driftwood', href: 'case-study.html' },
       { text: 'HabitaBull Lifting', href: 'habitabull.html' },
       { text: 'Magnet Fishing', href: 'magnet-fishing.html' },
-      { text: 'rep.tools', href: 'reptools.html' },
-      { text: 'Portfolio Pet', href: 'portfolio-pet.html' }
+      { text: 'rep.tools', href: 'reptools.html' }
     ] },
     { label: 'Off hours', links: [
       { text: 'Demon Nights', href: 'live-visuals-nyc.html' },

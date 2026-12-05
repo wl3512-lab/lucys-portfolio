@@ -47,9 +47,10 @@ const WITH_AI_CARD = {
 // has to go somewhere).
 // Each tile is the same window as on With AI's desktop (Lucy, 2026-11-13: "think of how with ai ui changes on home
 // screen ... so its not confusing"): the same cover, and its link opens the desktop with that window in front.
+// Edit Mode took the Internship agent's place on 29 November 2026 (Lucy: "okay swap").
 const WITH_AI_TILES = [
   { title: 'Today', cover: 'assets/covers/withai-today/reel.webp', app: 'today', icon: 'assets/with-ai/icons/today.svg' },
-  { title: 'Internship agent', cover: 'assets/covers/withai-agent/reel.webp', app: 'agent', icon: 'assets/with-ai/icons/agent.svg' },
+  { title: 'Edit Mode', cover: 'assets/covers/withai-editmode/reel.webp', app: 'edit', icon: 'assets/with-ai/icons/edit-mode.svg' },
   { title: 'HabitaBull', cover: 'assets/covers/withai-habitabull/reel.webp', app: 'bull', icon: 'assets/habitabull/icon-512.png' },
   { title: 'Driftwood', cover: 'assets/covers/withai-driftwood/tomato.webp', app: 'fox', icon: 'icons/fox.svg' },
 ];
@@ -91,7 +92,7 @@ function WithAiBand({ creature, drive, room = false }) {
           <div className="wat-monitor" aria-hidden="true">
             <div className="wat-monitor-bar"><svg viewBox="0 0 13 18"><path d="M9.5 6v8.2a2.5 2.5 0 0 1-5 0V3.6a3.3 3.3 0 0 1 6.6 0V14a4.6 4.6 0 0 1-9.2 0V6.5" fill="none" stroke="#0b1030" strokeWidth="1.6" strokeLinecap="round" /></svg><b>With AI</b></div>
             <div className="wat-monitor-desk">
-              <span className="wat-monitor-folders"><img src="assets/with-ai/icons/today.svg" alt="" /><img src="assets/with-ai/icons/agent.svg" alt="" /><img src="assets/with-ai/icons/notes.svg" alt="" /></span>
+              <span className="wat-monitor-folders"><img src="assets/with-ai/icons/today.svg" alt="" /><img src="assets/with-ai/icons/edit-mode.svg" alt="" /><img src="assets/with-ai/icons/notes.svg" alt="" /></span>
               <ul className="wat-tiles">
                 {WITH_AI_TILES.map((t) => (
                   <li className="wat-tile" key={t.title}>
@@ -111,7 +112,7 @@ function WithAiBand({ creature, drive, room = false }) {
               {room && <div className="wat-mini-desktop">
                 <b className="wat-mini-title">With AI</b>
                 <span className="wat-mini-app"><img src="assets/covers/withai-today/reel.webp" alt="" loading="lazy" /><span>Today</span></span>
-                <span className="wat-mini-app"><img src="assets/covers/withai-agent/reel.webp" alt="" loading="lazy" /><span>Agent</span></span>
+                <span className="wat-mini-app"><img src="assets/covers/withai-editmode/reel.webp" alt="" loading="lazy" /><span>Edit Mode</span></span>
               </div>}
             </div>
           </div>
@@ -174,7 +175,7 @@ function WithAiSection() {
           <div className="journey-computer"><WithAiBand room /></div>
           <div className="journey-room"><EndSection workspace /></div>
           <canvas className="journey-foreground" aria-hidden="true" />
-          <p className="journey-scroll" aria-hidden="true">Scroll to look around <span>↓</span></p>
+          <p className="journey-scroll" aria-hidden="true">Scroll to meet my dragon. He’ll show you About me <span>↓</span></p>
         </div>
       </div>
     </div>

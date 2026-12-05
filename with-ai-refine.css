@@ -762,6 +762,7 @@ main [id] { scroll-margin-top: 96px; }
   .dk-app-today { background: #b49eec; color: #14112a; font: 700 13px/1 -apple-system, system-ui, sans-serif; letter-spacing: -.02em; }
   .dk-app-agent { background: #4e93e2; }
   .dk-app-agent svg { width: 62%; height: 62%; }
+  .dk-app-edit { background: #2c2c2c; }
   .dk-app-drift { background: #173726; }
   .dk-app-drift img { width: 62%; height: auto; image-rendering: pixelated; }
   .dk-app-crt { position: relative; background: #0b1030; }
@@ -868,6 +869,22 @@ main [id] { scroll-margin-top: 96px; }
 .dk-project figcaption { margin-top: 10px; color: var(--fg3); font: 11px/1.5 var(--font-code); }
 .dk-pet-portrait { display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse, #1b2470, #0b1030 75%); }
 .dk-pet-portrait img { width: min(100%, 512px); height: auto; image-rendering: pixelated; }
+/* Edit Mode (Lucy, 29 November 2026, in place of the Internship agent window): the tool itself, working, on a copy of
+   the home hero in an iframe (assets/with-ai/edit-mode/). Its own panels show when the frame is 900px or wider. */
+.em-demo { margin: 0 0 32px; }
+.em-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.em-hint { margin: 0; max-width: 60ch; color: var(--fg1); font: 500 15px/1.5 var(--font-body); }
+.em-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.em-fig { margin: 0; }
+.em-frame { height: clamp(460px, 64vh, 640px); overflow: hidden; border: 1px solid #232a52; border-radius: 6px;
+  background: #0b1030 url("assets/with-ai/edit-mode-demo.webp") center / contain no-repeat; }
+.em-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.em-copy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.em-copy p { margin-bottom: 16px; }
+@media (max-width: 760px) {
+  .em-frame { height: min(520px, 64svh); }
+  .em-copy { grid-template-columns: 1fr; gap: 8px; }
+}
 .dk-details { margin-bottom: 32px; color: var(--fg2); font-size: 14px; line-height: 1.65; }
 .dk-details > summary { min-height: 44px; cursor: pointer; color: var(--fg-accent); }
 .dk-details p { max-width: 70ch; }
@@ -1127,5 +1144,6 @@ main [id] { scroll-margin-top: 96px; }
 .tour-say { display: inline; padding: 0; margin: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--fg1); cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; text-decoration-color: rgba(114,173,255,.28); transition: color .2s, text-decoration-color .2s; }
 .tour-say[aria-selected="true"], .tour-say:hover { color: var(--fg-accent); text-decoration-color: var(--fg-accent); }
 .tour-say:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 3px; border-radius: 2px; }
+.tour-keep { white-space: nowrap; }
 .dk-body .tour-line p { font-size: clamp(20px, 2.2vw, 30px); }
 @media (max-width: 760px) { .tour-line p, .dk-body .tour-line p { font-size: clamp(20px, 6vw, 26px); } }

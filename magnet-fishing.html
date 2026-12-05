@@ -21,11 +21,11 @@
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
 <link rel="stylesheet" href="styles.css?v=224" />
 <!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
-<link rel="stylesheet" href="case-narrative.css?v=4" />
+<link rel="stylesheet" href="case-narrative.css?v=5" />
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="components/wordmark.js"></script>
+<script defer src="components/wordmark.js?v=2"></script>
 <!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
@@ -43,38 +43,24 @@
     <div class="nr-hero-bg"><img src="assets/magnet-fishing/cover.webp" width="1280" height="720" decoding="async" fetchpriority="high" alt="Magnet Fishing's cover: the glossy red and gold Magnet Fishing logo over a pastel riverside town, and a gold magnet on a golden rope lifting the town bell out of a heap of river junk"></div>
     <div class="nr-col">
       <h1 class="nr-title">Turning clutter into a calm fishing puzzle</h1>
+      <p class="nr-proof"><strong>2nd of 20 entries</strong> at JAMKADIUM 2026, made with Braxton Hauw on the theme CLUTTER.</p>
       <a class="nr-go" href="https://wl3512-lab.itch.io/magnet-fishing" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Play on itch.io</a>
     </div>
   </header>
 
   <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="mf-over-h">
     <h2 class="nr-h" id="mf-over-h">Overview</h2>
-    <p class="nr-lead">I love the fishing simulators on Roblox, so I read CLUTTER as junk you fish out of a river. For JAMKADIUM 2026, Braxton Hauw and I made a calm fishing puzzle. You throw a magnet, pick apart the junk it pulls up, upgrade your tools and rebuild the town bell across three rivers. It placed 2nd of 20 entries.</p>
+    <p class="nr-lead">I love the fishing simulators on Roblox, so I read CLUTTER as junk you fish out of a river. For JAMKADIUM 2026, a 48-hour game jam, Braxton Hauw and I made a calm fishing puzzle. You throw a magnet, pick apart the junk it pulls up, upgrade your tools and rebuild the town bell across three rivers.</p>
     <dl class="nr-facts">
       <div><dt>My role</dt><dd>Art direction<br>Build<br>With Braxton Hauw</dd></div>
-      <div><dt>Tools</dt><dd>JavaScript, Canvas<br>Web Audio API<br>Claude, Codex</dd></div>
+      <div><dt>Tools</dt><dd>Figma<br>JavaScript, Canvas<br>Web Audio API<br>Claude, Codex</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
     </dl>
   </section>
 
   <section class="nr-col nr-sec" data-nr="prob" aria-labelledby="mf-prob-h">
-    <h2 class="nr-h" id="mf-prob-h">Problems</h2>
-    <p class="nr-lead">The theme was CLUTTER, and cleaning up clutter is one move repeated: throw the magnet, pull up a clump, pick it apart, throw again. The problem was keeping that one move interesting.</p>
-  </section>
-
-  <section class="nr-col nr-sec" data-nr="hmw" aria-labelledby="mf-opp-h">
-    <h2 class="nr-h" id="mf-opp-h">Opportunity</h2>
-    <p class="nr-hmw">How might we make <mark>one repeated move</mark> stay <mark>interesting</mark>?</p>
-  </section>
-
-  <section class="nr-col nr-sec" data-nr="goal" aria-labelledby="mf-goal-h">
-    <h2 class="nr-h" id="mf-goal-h">Goals</h2>
-    <p class="nr-lead">We layered the move: strategy inside each pull, and levels inside each river.</p>
-    <ul class="nr-three">
-      <li><h3>Every pile is a puzzle.</h3><p>A piece comes free only when nothing above it overlaps it.</p></li>
-      <li><h3>Upgrades change how you clean.</h3><p>Work Gloves pull off rusty pieces, the Cleaning Brush scrubs off grime to show what's inside, and the Metal Detector makes treasure glint.</p></li>
-      <li><h3>Every river is a sub-level.</h3><p>Bigger piles, optional goals like recycling 2 in the first 4 pulls, and one part of the town bell.</p></li>
-    </ul>
+    <h2 class="nr-h" id="mf-prob-h">The challenge</h2>
+    <p class="nr-lead">The theme was CLUTTER, and cleaning up is one move repeated: throw the magnet, pull up a clump, pick it apart, throw again. Our job was keeping that move interesting, so we layered it: a puzzle in every pull, tools that change how you clean, and three rivers that each work as a level.</p>
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="mf-clump-h">
@@ -130,11 +116,8 @@
     <h2 class="nr-h" id="mf-res-h">Results</h2>
     <div class="nr-results">
       <div class="nr-result">
-        <div><h3>Placed at JAMKADIUM 2026.</h3><p>On the theme CLUTTER, with Braxton Hauw.</p></div>
+        <div><h3>Placed at JAMKADIUM 2026.</h3><p>On the theme CLUTTER, with Braxton Hauw. A complete game from first throw to ending, playable in the browser on itch.io.</p></div>
         <p class="nr-num">2nd<small>of 20 entries</small></p>
-      </div>
-      <div class="nr-result">
-        <div><h3>We shipped a complete game from first throw to ending.</h3><p>Three rivers, five tools and a town bell to rebuild, playable in the browser on itch.io.</p></div>
       </div>
       <div class="nr-result">
         <div><h3>The art makes it calm; the mini games make it a game.</h3><p>My art direction makes it calm: hand-drawn junk, and each river at its own time of day. But a calm scene alone is an experience you watch. As a UX designer I treated the game as psychology: small goals, rewards you can see, and a reason to throw once more. The mini games inside each pull (the overlap puzzle, rust, grime, hidden treasure) are what turn the scene into something you keep playing.</p></div>
@@ -146,8 +129,7 @@
     <h2 class="nr-h" id="mf-learn-h">What I learned</h2>
     <ul class="nr-three">
       <li><h3>Upgrades have to be seen.</h3><p>Drawing the bigger magnet and the new braid in the angler's hand means every throw shows what the coins bought.</p></li>
-      <li><h3>Testing showed where the game needed depth.</h3><p>In the jam’s last days, UX testing showed players wanted more to aim for in each pull. So I added optional goals for the first four pulls (a bonus if you hit one, nothing lost if you miss), shop cards that show each upgrade’s before and after, a short skippable welcome, and quicker collecting for ordinary pieces.</p></li>
-      <li><h3>Split the goal so the next step is always close.</h3><p>Three parts, one per river, keep the next one in sight.</p></li>
+      <li><h3>Testing showed where the game needed depth.</h3><p>Near the end of the jam, UX testing showed players wanted more to aim for in each pull. So I added optional goals for the first four pulls (a bonus if you hit one, nothing lost if you miss), shop cards that show each upgrade’s before and after, a short skippable welcome, and quicker collecting for ordinary pieces.</p></li>
     </ul>
   </section>
 

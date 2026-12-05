@@ -67,8 +67,8 @@
     var v = 0.5 + 0.5 * Math.cos(a);
     return {
       v: v,
-      wdth: Math.round(60 + v * 90),     // Anybody wdth 50..150
-      wght: Math.round(200 + v * 650),   // Anybody wght 100..900
+      wdth: Math.round(85 + v * 65),     // Anybody wdth 50..150; floor 85 so a thin u still reads (it read as "lcy liu")
+      wght: Math.round(340 + v * 510),   // Anybody wght 100..900
       gem: +(0.78 + v * 0.5).toFixed(3)  // navette scale: heavier stem, bigger stone
     };
   }

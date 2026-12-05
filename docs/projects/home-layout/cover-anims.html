@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover animations</title>
+<link rel="stylesheet" href="../../../colors_and_type.css">
+<style>
+  body { margin: 0; background: #05070f; color: #ebf3ff; font-family: var(--font-body); padding: 40px 32px 80px; }
+  h1 { font: 500 28px var(--font-ui); margin: 0 0 6px; }
+  .sub { color: #8090b8; margin: 0 0 32px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 28px; }
+  .card { background: #0b0f1f; border: 1px solid #1c2342; border-radius: 10px; padding: 18px 18px 22px; cursor: pointer; }
+  .card header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .card h2 { font: 500 19px var(--font-ui); margin: 0; }
+  .card h2 b { color: #ffd84a; font-weight: 500; margin-right: 8px; }
+  .card p { margin: 0; font-size: 13px; color: #8090b8; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; perspective: 900px; }
+  .cv { display: grid; gap: 6px; }
+  .pic { position: relative; aspect-ratio: 3 / 2; }
+  .pic img, .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  .pic canvas { image-rendering: pixelated; }
+  .t { font-size: 14px; color: #ebf3ff; } .n { font-size: 12px; color: #8090b8; }
+  .cv { --d: calc(var(--i) * .14s); }
+  .ease { --e: cubic-bezier(.16,1,.3,1); }
+
+  /* the text in every card rises after its picture */
+  .t, .n { opacity: 0; transform: translateY(10px); }
+  .go .t, .go .n { opacity: 1; transform: none; transition: opacity .6s var(--e, ease) calc(var(--d) + .45s), transform .7s cubic-bezier(.16,1,.3,1) calc(var(--d) + .45s); }
+  .go .n { transition-delay: calc(var(--d) + .55s); }
+
+  /* 1 wipe up (what's built now) */
+  [data-a="wipe"] .pic img { clip-path: inset(100% 0 0 0); }
+  [data-a="wipe"].go .pic img { clip-path: inset(0); transition: clip-path 1s cubic-bezier(.77,0,.18,1) var(--d); }
+
+  /* 2 fade and rise */
+  [data-a="rise"] .pic { opacity: 0; transform: translateY(40px); }
+  [data-a="rise"].go .pic { opacity: 1; transform: none; transition: opacity .8s ease var(--d), transform 1s cubic-bezier(.16,1,.3,1) var(--d); }
+
+  /* 3 pixel resolve: canvas, see script */
+
+  /* 4 card flip */
+  [data-a="flip"] .pic { transform: rotateY(-95deg); transform-origin: left center; opacity: 0; }
+  [data-a="flip"].go .pic { transform: none; opacity: 1; transition: transform 1s cubic-bezier(.2,.9,.2,1.15) var(--d), opacity .2s linear var(--d); }
+
+  /* 5 iris open */
+  [data-a="iris"] .pic img { clip-path: circle(0% at 50% 50%); }
+  [data-a="iris"].go .pic img { clip-path: circle(75% at 50% 50%); transition: clip-path 1.1s cubic-bezier(.65,0,.35,1) var(--d); }
+
+  /* 6 focus pull: from blurry and big */
+  [data-a="focus"] .pic img { filter: blur(18px) brightness(1.6); transform: scale(1.25); opacity: 0; }
+  [data-a="focus"].go .pic img { filter: none; transform: none; opacity: 1; transition: filter 1.1s ease var(--d), transform 1.4s cubic-bezier(.16,1,.3,1) var(--d), opacity .5s ease var(--d); }
+
+  /* 7 dealt like cards from below */
+  [data-a="deal"] .pic { transform: translate(calc((1 - var(--i)) * 110%), 140%) rotate(calc((var(--i) - 1) * -18deg)); opacity: 0; }
+  [data-a="deal"].go .pic { transform: none; opacity: 1; transition: transform .9s cubic-bezier(.2,.9,.25,1.12) var(--d), opacity .3s ease var(--d); }
+
+  /* 8 glitch in (like his exit in the opening) */
+  [data-a="glitch"] .pic { opacity: 0; }
+  [data-a="glitch"].go .pic { animation: glitch .7s steps(1, end) var(--d) both; }
+  @keyframes glitch {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; transform: translateX(-14px); clip-path: inset(10% 0 55% 0); filter: hue-rotate(90deg) saturate(3); }
+    20%  { transform: translateX(10px); clip-path: inset(45% 0 20% 0); filter: hue-rotate(-60deg); }
+    30%  { opacity: 0; }
+    40%  { opacity: 1; transform: translateX(6px); clip-path: inset(0 0 70% 0); filter: invert(1); }
+    52%  { transform: translateX(-8px); clip-path: inset(30% 0 0 0); filter: none; }
+    64%  { transform: translateX(3px); clip-path: inset(0 0 20% 0); filter: saturate(4); }
+    78%  { transform: none; clip-path: inset(0); filter: contrast(1.6); }
+    100% { opacity: 1; transform: none; clip-path: inset(0); filter: none; }
+  }
+
+  /* 9 blinds */
+  [data-a="blinds"] .pic img { -webkit-mask: repeating-linear-gradient(#000 0 0, transparent 0 20%); mask: repeating-linear-gradient(#000 0 0, transparent 0 20%); }
+  [data-a="blinds"].go .pic img { animation: blinds .9s cubic-bezier(.65,0,.35,1) var(--d) both; }
+  @property --b { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+  @keyframes blinds { from { --b: 0%; } to { --b: 20%; } }
+  [data-a="blinds"] .pic img { -webkit-mask: repeating-linear-gradient(#000 0 var(--b), transparent var(--b) 20%); mask: repeating-linear-gradient(#000 0 var(--b), transparent var(--b) 20%); }
+
+  /* 10 printer: stepped scan top to bottom with a bright line */
+  [data-a="print"] .pic img { clip-path: inset(0 0 100% 0); }
+  [data-a="print"].go .pic img { clip-path: inset(0); transition: clip-path 1.1s steps(14, end) var(--d); }
+  [data-a="print"] .pic::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #9fd0ff; box-shadow: 0 0 14px #6fb0ff; opacity: 0; }
+  [data-a="print"].go .pic::after { animation: scan 1.1s steps(14, end) var(--d) both; }
+  @keyframes scan { 0% { top: 0; opacity: 1; } 99% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+  /* 11 grow from its corner, a window opening */
+  [data-a="window"] .pic { clip-path: inset(0 100% 100% 0 round 6px); }
+  [data-a="window"].go .pic { clip-path: inset(0 0 0 0 round 0); transition: clip-path .8s steps(8, end) var(--d); }
+
+  /* 12 split: two halves slide together */
+  [data-a="split"] .pic img.a { clip-path: inset(0 50% 0 0); transform: translateY(-110%); opacity: 0; }
+  [data-a="split"] .pic img.b { clip-path: inset(0 0 0 50%); transform: translateY(110%); opacity: 0; }
+  [data-a="split"].go .pic img.a, [data-a="split"].go .pic img.b { transform: none; opacity: 1; transition: transform .9s cubic-bezier(.16,1,.3,1) var(--d), opacity .3s ease var(--d); }
+
+  @media (prefers-reduced-motion: reduce) { .card * { transition: none !important; animation: none !important; } }
+</style></head>
+<body>
+<h1>Cover animations</h1>
+<p class="sub">Each card replays every 4 seconds. Click a card to replay it now.</p>
+<div class="grid" id="grid"></div>
+
+<script>
+const COVERS = [
+  ['../../../assets/hero-covers/chance-ai.webp', 'Chance AI', 'Team lead, app redesign'],
+  ['../../../assets/hero-covers/driftwood-tomato.webp', 'Driftwood', 'A game about when to trust AI'],
+  ['../../../assets/hero-covers/habitabull.webp', 'HabitaBull Lifting', 'A lifting app built for comebacks'],
+];
+const ANIMS = [
+  ['wipe', 'Wipe up', 'What is built now'],
+  ['rise', 'Fade and rise', 'Quiet, classic'],
+  ['pixel', 'Pixel resolve', 'Blocky to sharp, like his room'],
+  ['flip', 'Card flip', 'Swings open from the left edge'],
+  ['iris', 'Iris open', 'A circle opens from the middle'],
+  ['focus', 'Focus pull', 'Blurry and big, settles into focus'],
+  ['deal', 'Dealt cards', 'Thrown in from below like a hand'],
+  ['glitch', 'Glitch in', 'Like his glitch out in the opening'],
+  ['blinds', 'Blinds', 'Five slats open'],
+  ['print', 'Scan print', 'A stepped scanline prints it down'],
+  ['window', 'Pixel window', 'Opens from its corner in steps'],
+  ['split', 'Split', 'Two halves slide together'],
+];
+const grid = document.getElementById('grid');
+ANIMS.forEach(([key, name, note], k) => {
+  const card = document.createElement('section');
+  card.className = 'card'; card.dataset.a = key;
+  card.innerHTML = `<header><h2><b>${k + 1}</b>${name}</h2><p>${note}</p></header><div class="row">` +
+    COVERS.map(([src, t, n], i) => `<div class="cv" style="--i:${i}"><div class="pic">` +
+      (key === 'pixel' ? `<canvas width="300" height="200"></canvas>` :
+       key === 'split' ? `<img class="a" src="${src}" alt=""><img class="b" src="${src}" alt="">` :
+       `<img src="${src}" alt="">`) +
+      `</div><span class="t">${t}</span><span class="n">${n}</span></div>`).join('') + `</div>`;
+  grid.appendChild(card);
+});
+
+// pixel resolve: draw at a few block sizes in steps, then full
+const imgs = {};
+COVERS.forEach(([src]) => { const im = new Image(); im.src = src; imgs[src] = im; });
+function pixel(card) {
+  card.querySelectorAll('canvas').forEach((cv, i) => {
+    const ctx = cv.getContext('2d'), im = imgs[COVERS[i][0]], W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    const steps = [60, 30, 16, 8, 4, 2, 1];
+    steps.forEach((b, s) => setTimeout(() => {
+      if (!im.complete) return;
+      const w = Math.max(1, Math.ceil(W / b)), h = Math.max(1, Math.ceil(H / b));
+      ctx.imageSmoothingEnabled = false;
+      const off = document.createElement('canvas'); off.width = w; off.height = h;
+      off.getContext('2d').drawImage(im, 0, 0, w, h);
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(off, 0, 0, w, h, 0, 0, W, H);
+    }, i * 140 + s * 110));
+  });
+}
+function play(card) {
+  card.classList.remove('go');
+  void card.offsetWidth;
+  requestAnimationFrame(() => {
+    card.classList.add('go');
+    if (card.dataset.a === 'pixel') pixel(card);
+  });
+}
+const cards = [...document.querySelectorAll('.card')];
+cards.forEach(c => c.addEventListener('click', () => play(c)));
+window.addEventListener('load', () => { cards.forEach(play); setInterval(() => cards.forEach(play), 4000); });
+</script>
+<script src="../../../assets/with-ai/edit-mode/edit-mode.js"></script>
+</body></html>

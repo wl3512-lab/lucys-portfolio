@@ -14,6 +14,11 @@
       "source": "/loop.html",
       "destination": "/work.html",
       "permanent": false
+    },
+    {
+      "source": "/portfolio-creature.html",
+      "destination": "/portfolio-pet.html",
+      "permanent": false
     }
   ],
   "rewrites": [

@@ -91,7 +91,7 @@
   function loadBoard() {
     if (dataReq) return dataReq;
     dataReq = fetch(BASE + 'heist.json?v=drawn-contacts-v1').then((r) => { if (!r.ok) throw new Error('heist.json ' + r.status); return r.json(); }).then((d) => {
-      D = d; F = d.frames; IM = d.images; HFPS = d.sequence.motion.fps; HEIST = F.length / HFPS; retime(); buildCues();
+      D = d; F = d.frames; IM = d.images; HFPS = d.sequence.motion.fps; if (SHORT) shorten(d); HEIST = F.length / HFPS; retime(); buildCues();
       CW = d.sheets.medium.sprites.cell[0]; CH = d.sheets.medium.sprites.cell[1];
       S = 256 / d.sequence.camera.ortho_scale; IMG_PX_PER_U = 960 / d.sequence.camera.ortho_scale;
       LIFT_Y = Math.cos(d.sequence.camera.elevation_deg * Math.PI / 180);
@@ -527,7 +527,12 @@
   // on the empty stage, then the hand-over: the lights go down, the name's shadow flips to
   // light (FLIP) and flies onto the hero's name (FLY), and the overlay fades onto the site (OUT).
   // The heist waits for its frames, up to WAIT_FRAMES seconds, then goes to the hand-over.
-  const UP = 0.9, LEAD = 0.5, HOLD = 0.4, DOWN = 0.7, FLIP = 0.32, FLY = 0.95, OUT = 0.4, WAIT_FRAMES = 2.5;
+  // SHORT (Lucy, 2026-12-02, after the Figma portfolio panel: reviewers give a site 15 to 20 s): "make it shorter. i
+  // want the dragon now to be animated to leap on the paper clip and roll and glitch out, 2 secs". The board's track is
+  // cut to the crouch, the pounce onto the clip, the hug and the roll, then he glitches out where the roll ends (the
+  // run-away's fade, played in place); no pickup, look back or run. /hell keeps the whole heist (its turn is timed in it).
+  const SHORT = !HELL;
+  const UP = SHORT ? 0.45 : 0.9, LEAD = SHORT ? 0.2 : 0.5, HOLD = SHORT ? 0.25 : 0.4, DOWN = 0.7, FLIP = 0.32, FLY = 0.95, OUT = 0.4, WAIT_FRAMES = 2.5;
   // The heist plays its board frames at RATE x 24 fps: 1.25 shows all 266 in about 8.9 s instead of 11.1 s.
   const RATE = 1.25, STEP_MS = 1000 / (24 * RATE);
   // The pounce/roll retain their original grab pace. Only reach, pinch, lift and the look-back
@@ -536,6 +541,16 @@
   const GRAB_FROM = 'k03-crouch', GRAB_TO = 'k09-lift-look-back', GRAB_RATE = 1.7, HOLD_MAX = 6, START_MAX = 4;
   const PICKUP_FROM = 'k06-k08a-', PICKUP_RATE = 3.1, PICKUP_HOLD = 2;
   const PICK = /^(?:k08a-k08|k08-k09)-(\d+)/;   // the pickup's in-betweens, named for their count
+  const SHORT_FROM = 'k02-k03-6inout-02', SHORT_TO = 'k06-k08a-14inout-01', SHORT_OUT = 8;
+  function shorten(d) {
+    const all = d.frames, a = all.findIndex((f) => f.img === SHORT_FROM), b = all.findIndex((f) => f.img === SHORT_TO);
+    const tail = all.findIndex((f, i) => i > b && !f.img && i > 0 && all[i - 1].img);   // the empty stage after he has gone
+    if (a < 0 || b < 0 || tail < 0) return;
+    const last = all[b - 1], out = [];
+    for (let k = 1; k <= SHORT_OUT; k++) out.push(Object.assign({}, last, { fade: k / SHORT_OUT, fx: { glitch: 0.3 } }));
+    F = all.slice(a, b).concat(out, all.slice(tail));
+    d.prints = (d.prints || []).filter((p) => p.frame >= a && p.frame < b).map((p) => Object.assign({}, p, { frame: p.frame - a }));
+  }
   let DUR = [], REAL = 10;   // DUR[i]: how long board frame i shows, ms (0: skipped); REAL: the heist's length, s
   function retime() {
     const a = F.findIndex((f) => f.img === GRAB_FROM), p = F.findIndex((f) => (f.img || '').startsWith(PICKUP_FROM)), lead = F.findIndex((f) => f.img);   // lead: the empty stage before he hops in

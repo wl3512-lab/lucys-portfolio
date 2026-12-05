@@ -8,9 +8,9 @@
 // The covers (Lucy, 2026-11-10: "remake covers for hero, the covers rn are too detailed for small view"): one mark
 // each on its brand colour, no words, from assets/hero-covers/hero-covers.source.html.
 const HERO_WORK = [
-  { title: 'Chance AI', href: 'chance-ai.html', cover: 'assets/hero-covers/chance-ai.webp?v=20261124', w: 900, h: 600 },
-  { title: 'Driftwood', href: 'case-study.html', cover: 'assets/hero-covers/driftwood-tomato.webp', w: 900, h: 600 },
-  { title: 'HabitaBull Lifting', href: 'habitabull.html', cover: 'assets/hero-covers/habitabull.webp?v=20261110', w: 900, h: 600 },
+  { title: 'Chance AI', note: 'Team lead, app redesign', href: 'chance-ai.html', cover: 'assets/hero-covers/chance-ai.webp?v=20261124', reel: 'assets/covers/hero-chance-ux/reel.mp4?v=4', w: 900, h: 600 },
+  { title: 'Driftwood', note: 'A game about when to trust AI', href: 'case-study.html', cover: 'assets/hero-covers/driftwood-v2.webp?v=1', reel: 'assets/covers/driftwood/reel.mp4?v=2', w: 900, h: 600 },
+  { title: 'HabitaBull Lifting', note: 'A lifting app built for comebacks', href: 'habitabull.html', cover: 'assets/hero-covers/habitabull-v2.webp?v=1', reel: 'assets/covers/hero-habitabull-ux/reel.mp4?v=6', w: 900, h: 600 },
 ];
 
 /* Her tools left the hero on 2026-11-28 (Lucy, of its row: "remove it here"; then "def not on hero"): the strip that
@@ -33,6 +33,14 @@ function Hero() {
     if (!band) return;
     e.preventDefault();
     if (window.__lenis) window.__lenis.scrollTo(band, { offset: -80 });
+    else band.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
+  const toWork = (e) => {
+    const band = document.getElementById('hero-work');
+    if (!band) return;
+    e.preventDefault();
+    if (window.__lenis) window.__lenis.scrollTo(band);
     else band.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
@@ -61,6 +69,41 @@ function Hero() {
   // toolkit on computer more space, move the standout workstuff ... down a little"), so the room keeps the height it had
   // without them: the stage is one screen less the rest of the band (styles.css, --hero-band-rest) and the hero grows by
   // the tools' rows. On phones the tools lie on his floor and the hero stays one screen.
+  // The work screen animates in as it comes into view (Lucy, 2026-12-03: "can they animate in the 3 projects and
+  // texts"): the label, each cover (its picture wipes up, then its title and line), the links, availability. Each
+  // piece once; a row that arrives together staggers left to right. Nothing hides without this script or under
+  // reduced motion (the hiding CSS needs .can-reveal).
+  React.useEffect(() => {
+    const band = heroRef.current && heroRef.current.querySelector('.hero-work');
+    if (!band || typeof IntersectionObserver !== 'function') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = Array.from(band.querySelectorAll('.hero-work-label, .hero-cover, .hero-links, .hero-avail'));
+    band.classList.add('can-reveal');
+    const io = new IntersectionObserver((entries) => {
+      const arriving = entries.filter((e) => e.isIntersecting).map((e) => e.target)
+        .sort((a, b) => (a.getBoundingClientRect().top - b.getBoundingClientRect().top) || (a.getBoundingClientRect().left - b.getBoundingClientRect().left));
+      arriving.forEach((el, i) => {
+        el.style.setProperty('--rv-d', (i * 0.12) + 's');
+        el.classList.add('is-in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    items.forEach((el) => io.observe(el));
+    return () => { io.disconnect(); band.classList.remove('can-reveal'); items.forEach((el) => el.classList.remove('is-in')); };
+  }, []);
+
+  // Each cover plays its recap on hover or focus (Lucy, 2026-12-03: covers "that play quick recap on hover", showing
+  // "the final iteration and design/outcome"): assets/covers/hero-<slug>/reel.mp4, made by
+  // `node scripts/cover-reel.mjs --cover=hero-<slug>` from reel.source.html and covers/recap.js. Each reel opens and
+  // ends on the still cover, so the swap is invisible. Nothing loads or plays until a cover is hovered.
+  React.useEffect(() => {
+    const root = heroRef.current;
+    if (!root || typeof window.CoverReel !== 'function') return;
+    const offs = Array.from(root.querySelectorAll('.hero-cover-reel')).map((v) =>
+      window.CoverReel(v, v.closest('.hero-cover'), { arrival: false, activeClass: 'is-scroll-active' }));
+    return () => offs.forEach((off) => off());
+  }, []);
+
   React.useLayoutEffect(() => {
     const section = heroRef.current;
     const work = section && section.querySelector('.hero-work');
@@ -111,7 +154,8 @@ function Hero() {
     const creature = typeof HeroCreature !== 'undefined' ? lives : tucked;
     // The room ends at the stage's bottom edge (frame), so the band of work below it is page, not room,
     // and he draws as large as fits under the name and role (clear), up to the heist's room pixel.
-    try { r = HeroRoom.mount(section, room, type, { creature, onReady: heroReady, frame: stage, clear: head, grow: 2 }); } catch (e) { heroReady(); return; }
+    // grow 1 (was 2): on phones he is one room-pixel step smaller (Lucy, 2026-12-03: "size down dragon a little on phone ui").
+    try { r = HeroRoom.mount(section, room, type, { creature, onReady: heroReady, frame: stage, clear: head, grow: 1 }); } catch (e) { heroReady(); return; }
     // the words are drawn in the page's faces: draw them again once those have loaded
     if (document.fonts) document.fonts.ready.then(() => r && r.relayout());
     window.__heroRoom = r;   // test hook for scripts/hero-check.mjs
@@ -164,7 +208,7 @@ function Hero() {
             role inside it, never the h1's own box). */}
         <div className="hero-stage">
           <div ref={stageRef} className="hero-room-frame" aria-hidden="true" />
-          <h1 ref={headRef} className="hero-heading hero-name" aria-label="Lucy Liu, product designer">
+          <h1 ref={headRef} className="hero-heading hero-name" aria-label="Lucy Liu, product designer. Design, code and user testing, mostly for AI products.">
             <span className="hero-lit hero-lit--name" data-lit="">
               <span className="hero-lit-line"><span className="bl" />Lucy</span>{' '}
               <span className="hero-lit-line"><span className="bl" />Liu</span>
@@ -175,17 +219,27 @@ function Hero() {
               <span className="hero-name-morph">product</span>
               <span className="hero-role-noun">designer</span>
             </span>
+            {/* what she does, in one line (Lucy, 2026-12-02, after the Figma portfolio panel: a reviewer should know
+                your strength and range in 30 to 60 s); inside the h1 so the room stands him below it */}
+            <span className="hero-spike" aria-hidden="true">Design, code and user testing, mostly for AI products.</span>
           </h1>
+          <a className="hero-next" href="#hero-work" onClick={toWork}>Selected work <span aria-hidden="true">↓</span></a>
           {/* on his floor, below his feet and above the stage's edge */}
         </div>
         {/* The band under the stage: the work, the two ways on, and when and where she is. */}
-        <div className="hero-work">
+        <div className="hero-work" id="hero-work" data-landing="0">
+          {/* Layout A (Lucy, 2026-12-02): on laptops the band is its own screen after his, the covers big */}
+          <p className="hero-work-label">Selected work</p>
           <ul className="hero-covers" aria-label="Selected work">
             {HERO_WORK.map((w) => (
               <li key={w.href}>
                 <a className="hero-cover" href={w.href}>
-                  <img src={w.cover} alt="" width={w.w} height={w.h} decoding="async" />
+                  <span className="hero-cover-pic">
+                    <img src={w.cover} alt="" width={w.w} height={w.h} decoding="async" />
+                    {w.reel && <video className="hero-cover-reel" src={w.reel} poster={w.cover} muted playsInline preload="none" aria-hidden="true" tabIndex={-1} data-cover-reel-hover="" />}
+                  </span>
                   <span className="hero-cover-title">{w.title}</span>
+                  {w.note && <span className="hero-cover-note">{w.note}</span>}
                 </a>
               </li>
             ))}

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><title>driftwood recap</title>
+<style>
+@font-face { font-family: Switzer; font-weight: 400; src: url(../../fonts/switzer-400.woff2) format('woff2'); }
+@font-face { font-family: Switzer; font-weight: 600; src: url(../../fonts/switzer-600.woff2) format('woff2'); }
+html,body{margin:0;width:720px;height:480px;overflow:hidden;background:#05070f}
+#stage{position:relative;width:720px;height:480px;overflow:hidden;font-family:Switzer,sans-serif}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5}
+.shot{position:absolute;inset:0}
+.is-phones .media{position:absolute;right:24px;top:0;bottom:0;width:340px;display:flex;gap:14px;align-items:center;justify-content:center}
+.phone{width:188px;aspect-ratio:780/1688;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 0 0 4px #15171c,0 20px 44px rgba(0,0,0,.35);flex:none}
+.phone img,.wide img{width:100%;height:100%;object-fit:cover;display:block}
+.is-phones .text{position:absolute;left:36px;top:0;bottom:0;width:300px;display:flex;flex-direction:column;justify-content:center}
+.is-wide .media{position:absolute;left:40px;right:40px;top:30px;display:flex;justify-content:center}
+.wide{width:560px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.is-wide .text{position:absolute;left:80px;right:80px;top:356px}
+.is-wide .num{grid-row:span 2}
+.num{font:400 15px/1 Switzer;letter-spacing:.08em;opacity:.6;margin-bottom:12px}
+.ttl{font:600 36px/1.05 Switzer;letter-spacing:-.01em;margin-bottom:10px}
+.is-wide .ttl{font-size:30px;margin-bottom:4px}
+.ln{font:400 21px/1.3 Switzer;opacity:.85}
+.is-out{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px}
+.kick{font:400 16px Switzer;letter-spacing:.08em;opacity:.65;margin-bottom:14px}
+.big{font:600 84px/1 Switzer;letter-spacing:-.02em;margin-bottom:16px}
+.is-out .ln{font-size:24px;max-width:28ch}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:currentColor;opacity:0;transform-origin:left;z-index:6}
+</style></head><body><div id="stage"></div>
+<script>window.RECAP = { bg: '#050b16', ink: '#ebf3ff', cover: '../../hero-covers/driftwood-tomato.webp',
+ shots: [
+  { wide: '../../driftwood/v2/drift.webp', title: 'Five AI helpers', line: 'Each gives good advice, then drifts into a real AI failure.' },
+  { wide: '../../driftwood/v2/reveal.webp', title: 'Catch it, name it', line: 'Bad advice hurts the garden. Name the flaw, then pick a rule.' },
+  { wide: '../../driftwood/v2/almanac.webp', title: 'A field guide', line: 'Each level ends on a card: what you caught, what fooled you.' },
+  { phones: ['../../driftwood/v2/phone.webp'], title: 'On phones and laptops', line: 'Five garden levels, no account, every line written by hand so it works offline.' } ],
+ out: { kick: 'DRIFTWOOD · IMA Spring Show', big: '76%', line: 'of 100+ players named the AI’s flaw without being told.' } };</script><script src="../recap.js"></script></body></html>

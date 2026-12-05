@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edit Mode demo</title>
+<!-- With AI's Edit Mode window (Lucy, 29 November 2026: the Internship agent window became "a small able to use
+     version of" her edit tool). A copy of the home page's hero for visitors to move around; with-ai.html shows it in
+     an iframe and loads it only when that window opens. Edit Mode itself is the published file
+     (github.com/wl3512-lab/edit-mode), copied here unchanged. Nothing here touches the real site. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&display=swap">
+<style>
+@font-face { font-family: 'Switzer'; src: url('../../fonts/switzer-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+:root { color-scheme: dark; --void: #050710; --fg1: #ebf3ff; --ink: rgba(235, 243, 255, .82); --fg3: rgba(160, 200, 255, .72); --blue: #a0c8ff; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; background: radial-gradient(ellipse 70% 62% at 50% 40%, #182064 0%, #0b1030 46%, var(--void) 100%); color: var(--fg1);
+  font: 500 14px/1.4 'Switzer', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* The hero sits between Edit Mode's two 240px panels and above its toolbar. */
+.hero { position: absolute; inset: 0 256px 64px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(8px, 2.2vh, 16px); text-align: center; }
+.name { margin: 0; font: 700 clamp(40px, 9vh, 64px)/.95 'Syne', 'Switzer', sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+.role { margin: -4px 0 0; font: 600 clamp(15px, 3vh, 21px)/1.1 'Syne', 'Switzer', sans-serif; color: var(--ink); }
+.him { display: block; width: clamp(144px, 30vh, 220px); height: auto; image-rendering: pixelated; }
+.covers { display: flex; gap: 12px; justify-content: center; }
+.covers figure { margin: 0; width: clamp(92px, 17vh, 128px); }
+.covers img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.covers figcaption { margin-top: 6px; font-size: 12px; line-height: 1.25; color: var(--ink); }
+.links { display: flex; gap: 22px; margin: 2px 0 0; font: 600 16px/1.2 'Syne', 'Switzer', sans-serif; color: var(--fg1); }
+.when { margin: 0; font: 11px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .04em; color: var(--fg3); }
+@media (max-width: 899px) { .hero { inset: 0 16px 60px; } }
+@media (max-width: 420px) { .covers { gap: 8px; } .covers figure { width: 28vw; } .links { gap: 16px; font-size: 14px; } }
+</style>
+<script>
+  // Edit Mode turns on here anywhere, not only on localhost.
+  window.EDIT_MODE_FORCE = true;
+  // It asks a dev server for layer names and posts saves and notes to it. This page has none, so answer here:
+  // no request leaves the page, saves stay in this browser (Restore saved), and notes are copied, not written.
+  (function () {
+    var real = window.fetch && window.fetch.bind(window);
+    if (!real) return;
+    window.fetch = function (url, opts) {
+      if (typeof url === 'string' && url.indexOf('/__edit-mode/') === 0) {
+        var save = url.indexOf('/__edit-mode/save') === 0;
+        return Promise.resolve(new Response(save ? '{}' : 'none', { status: save ? 200 : 404, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return real(url, opts);
+    };
+  })();
+</script>
+</head>
+<body>
+<main class="hero" data-layer-name="Hero">
+  <h1 class="name" data-layer-name="Name">Lucy Liu</h1>
+  <p class="role" data-layer-name="Role">product designer</p>
+  <img class="him" data-layer-name="Creature" src="../../hero/still.webp" width="256" height="171" alt="The ivory and blue creature who lives on my site">
+  <div class="covers" data-layer-name="Covers">
+    <figure data-layer-name="Chance AI"><img src="../../hero-covers/chance-ai.webp" width="900" height="600" alt="Chance AI's cover"><figcaption>Chance AI</figcaption></figure>
+    <figure data-layer-name="Driftwood"><img src="../../hero-covers/driftwood-tomato.webp" width="900" height="600" alt="Driftwood's cover"><figcaption>Driftwood</figcaption></figure>
+    <figure data-layer-name="HabitaBull"><img src="../../hero-covers/habitabull.webp" width="900" height="600" alt="HabitaBull's cover"><figcaption>HabitaBull</figcaption></figure>
+  </div>
+  <p class="links" data-layer-name="Links"><span>All work →</span><span>With AI →</span></p>
+  <p class="when" data-layer-name="Availability">Available summer 2027</p>
+</main>
+<script src="edit-mode.js"></script>
+<script>
+(function () {
+  var M = window.EditMode;
+  if (!M) return;
+  // Small frames and touch screens: no side panels (the page would have no room), larger handles, a slimmer bar.
+  var FIT = '@media (max-width: 899px) { .side { display: none !important; } .bar [data-act="players"], .bar [data-act="pdesign"], .bar i { display: none; } .bar { bottom: 10px; } .bar button { white-space: nowrap; padding: 0 8px; } }' +
+    '@media (pointer: coarse) { .hd { width: 16px; height: 16px; margin: -8px 0 0 -8px; } .bar button { height: 36px; } }';
+  function fit() {
+    var host = document.querySelector('edit-mode-ui'), root = host && host.shadowRoot;
+    if (!root || root.querySelector('style[data-demo]')) return;
+    var s = document.createElement('style'); s.setAttribute('data-demo', ''); s.textContent = FIT; root.appendChild(s);
+  }
+  // Tell the page around this frame when E turns it on or off, so its own button stays right.
+  function tell() { try { if (window.parent !== window) window.parent.postMessage('edit-mode:changed', location.origin); } catch (e) {} }
+  addEventListener('keyup', function (e) { if (e.key === 'e' || e.key === 'E') { fit(); tell(); } });
+  // Open on: Edit Mode on, with the name selected, so the handles and the size badge show at once.
+  function pick(el) {
+    var r = el.getBoundingClientRect();
+    var o = { bubbles: true, cancelable: true, composed: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, button: 0, buttons: 1, pointerId: 1, isPrimary: true, pointerType: 'mouse' };
+    el.dispatchEvent(new PointerEvent('pointerdown', o));
+    o.buttons = 0;
+    el.dispatchEvent(new PointerEvent('pointerup', o));
+    el.dispatchEvent(new MouseEvent('click', o));
+  }
+  function start() {
+    M.enable(); fit(); tell();
+    var name = document.querySelector('.name');
+    if (name) pick(name);
+  }
+  var imgs = [].map.call(document.images, function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); });
+  Promise.all(imgs).then(function () { return document.fonts ? document.fonts.ready : null; }).then(start, start);
+})();
+</script>
+</body>
+</html>

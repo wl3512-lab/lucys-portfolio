@@ -25,11 +25,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&display=swap">
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
 <link rel="stylesheet" href="styles.css?v=224" />
-<link rel="stylesheet" href="with-ai-refine.css?v=26" />
+<link rel="stylesheet" href="with-ai-refine.css?v=27" />
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="components/wordmark.js"></script>
+<script defer src="components/wordmark.js?v=2"></script>
 <!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
@@ -52,8 +52,8 @@
 <header data-site-header></header>
 
 <main id="main" tabindex="-1" class="dk-main">
-  <!-- One computer: click to select a project, then open it. Today, Internship agent and the creature open inside
-       the screen. The single Notes file has Process, Decisions and Results tabs. Phone apps open in one tap. -->
+  <!-- One computer: click to select a project, then open it. Today, Edit Mode and the creature open inside
+       the screen (Edit Mode replaced the Internship agent window on 29 November 2026; the agent stays in Notes). The single Notes file has Process, Decisions and Results tabs. Phone apps open in one tap. -->
   <div class="dk dk--page" id="builds" data-desktop>
       <div class="dk-screen">
       <div class="dk-bar"><svg aria-hidden="true" class="dk-clip" viewBox="0 0 13 18"><path d="M9.5 6v8.2a2.5 2.5 0 0 1-5 0V3.6a3.3 3.3 0 0 1 6.6 0V14a4.6 4.6 0 0 1-9.2 0V6.5" fill="none" stroke="#0b1030" stroke-width="1.6" stroke-linecap="round"/></svg><b>With AI</b><nav class="dk-menus" aria-label="Open notes"><button type="button" class="dk-menu" data-open="d-bench">Notes</button></nav><span class="dk-r" aria-hidden="true"><span data-dk-clock></span></span></div>
@@ -61,7 +61,7 @@
         <h1 class="visually-hidden">Lucy’s AI workspace</h1>
         <ul class="dk-icons" aria-label="Builds: choose one to bring its window to the front">
           <li><button class="dk-fold" type="button" data-w="today" aria-controls="dk-w-today"><span class="dk-app dk-app-today" aria-hidden="true"><img src="assets/with-ai/icons/today.svg" alt="" width="54" height="54"></span><span class="dk-name">Today</span></button></li>
-          <li><button class="dk-fold" type="button" data-w="internship-agent" aria-controls="dk-w-internship-agent"><span class="dk-app dk-app-agent" aria-hidden="true"><img src="assets/with-ai/icons/agent.svg" alt="" width="54" height="54"></span><span class="dk-name">Internship agent</span></button></li>
+          <li><button class="dk-fold" type="button" data-w="edit-mode" aria-controls="dk-w-edit-mode"><span class="dk-app dk-app-edit" aria-hidden="true"><img src="assets/with-ai/icons/edit-mode.svg" alt="" width="54" height="54"></span><span class="dk-name">Edit Mode</span></button></li>
           <li><button class="dk-fold" type="button" data-w="habitabull" aria-controls="dk-w-habitabull"><span class="dk-app" aria-hidden="true"><img src="assets/habitabull/icon-512.png" alt="" width="54" height="54" loading="lazy"></span><span class="dk-name">HabitaBull</span></button></li>
           <li><button class="dk-fold" type="button" data-w="driftwood" aria-controls="dk-w-driftwood"><span class="dk-app dk-app-drift" aria-hidden="true"><img src="icons/fox.svg" alt="" width="34" height="34" loading="lazy"></span><span class="dk-name">Driftwood</span></button></li>
           <li><button class="dk-fold" type="button" data-w="creature" aria-controls="dk-w-creature"><span class="dk-app dk-app-crt" aria-hidden="true"><img src="assets/creature-process/workshop/still.webp" alt="" width="256" height="171" loading="lazy"></span><span class="dk-name">This site</span></button></li>
@@ -74,9 +74,9 @@
           <span class="dk-tb" aria-hidden="true"><i></i><i></i><i></i><b>today</b></span>
           <a class="dk-open" href="#today"><span class="dk-media"><video muted playsinline preload="none" poster="assets/covers/withai-today/reel.webp" src="assets/covers/withai-today/reel.mp4" aria-label="The Today planner, a short preview"></video></span><span class="dk-cap"><span class="dk-t"><strong>Today</strong><em>Planner</em></span><span class="dk-line">My classes, inbox and calendar in one place.</span><span class="dk-go">Open project <span aria-hidden="true">↓</span></span></span></a>
         </div>
-        <div class="dk-win" id="dk-w-internship-agent" data-w="internship-agent" style="--x:50;--y:3%;z-index:2">
-          <span class="dk-tb" aria-hidden="true"><i></i><i></i><i></i><b>internship-agent</b></span>
-          <a class="dk-open" href="#build-agent"><span class="dk-media"><video muted playsinline preload="none" poster="assets/covers/withai-agent/reel.webp" src="assets/covers/withai-agent/reel.mp4" aria-label="The internship agent, a short preview"></video></span><span class="dk-cap"><span class="dk-t"><strong>Internship agent</strong><em>Agent</em></span><span class="dk-line">Finds roles and tailors my résumé. I review every one.</span><span class="dk-go">Open project <span aria-hidden="true">↓</span></span></span></a>
+        <div class="dk-win" id="dk-w-edit-mode" data-w="edit-mode" style="--x:50;--y:3%;z-index:2">
+          <span class="dk-tb" aria-hidden="true"><i></i><i></i><i></i><b>edit mode</b></span>
+          <a class="dk-open" href="#build-edit-mode"><span class="dk-media"><video muted playsinline preload="none" poster="assets/covers/withai-editmode/reel.webp" src="assets/covers/withai-editmode/reel.mp4" aria-label="Edit Mode, a short preview"></video></span><span class="dk-cap"><span class="dk-t"><strong>Edit Mode</strong><em>Design tool</em></span><span class="dk-line">Drag, resize and comment on a page, then hand it to AI.</span><span class="dk-go">Try it <span aria-hidden="true">↓</span></span></span></a>
         </div>
         <div class="dk-win" id="dk-w-creature" data-w="creature" style="--x:17;--y:41%;z-index:3">
           <span class="dk-tb" aria-hidden="true"><i></i><i></i><i></i><b>this site</b></span>
@@ -111,8 +111,7 @@
           <p class="dk-step-sub">Hand-drawn flows, a FigJam flow and <a href="https://github.com/wl3512-lab/today-planner-plans/blob/main/docs/superpowers/plans/2026-09-17-session-planner.md" target="_blank" rel="noopener">a build plan <span aria-hidden="true">↗</span></a>.</p></div></li>
       <li><div class="dk-thumb dk-ex"><figure class="shot dk-ex-item" style="--r:1.6000"><div class="shot-frame"><img src="assets/with-ai/internships.webp" alt="The internship workflow with grouped controls, a segmented navigation bar and a Run agent button, using an invented student." width="1600" height="1000" loading="lazy" decoding="async"></div><figcaption>The internship agent</figcaption></figure></div>
         <div class="dk-step-h"><span class="dk-step-n">02</span><h3>Constrain</h3></div>
-        <div class="dk-step-b"><p>Set clear limits. The agent fills forms, checks facts and stops before submitting.</p>
-          <p class="dk-step-sub">I keep the final say: I approve what goes out and make the final design decisions.</p></div></li>
+        <div class="dk-step-b"><p>Set clear limits. The agent fills forms, checks facts and stops before submitting, and I keep the final say.</p></div></li>
       <li><div class="dk-thumb dk-ex"><figure class="shot dk-ex-item" style="--r:0.7500"><div class="shot-frame"><img src="assets/driftwood/spring-show.jpg" alt="A visitor plays Driftwood on a laptop at the IMA Spring Show 2026." width="1050" height="1400" loading="lazy" decoding="async"></div><figcaption>Driftwood at the Spring Show</figcaption></figure></div>
         <div class="dk-step-h"><span class="dk-step-n">03</span><h3>Evaluate</h3></div>
         <div class="dk-step-b"><p>Test the code. Get a second review. Try it with people.</p>
@@ -133,7 +132,7 @@
       <div class="decision-title"><p class="eyebrow">01 · Today / context</p><h3>Keep help tied to the assignment.</h3></div>
       <div class="decision-copy"><p>A second model’s review caught a missing assignment link. I required the brief, materials, and source to stay together, with the helper limited to that assignment.</p><a href="#today" data-open-tour="2">Explore the study session <span aria-hidden="true">↑</span></a></div>
     </article>
-    <article class="decision">
+    <article class="decision" id="build-agent">
       <div class="decision-title"><p class="eyebrow">02 · Internship agent / control</p><h3>Leave the final action with me.</h3></div>
       <div class="decision-copy"><p>The agent can tailor my résumé and fill a form. It must ask about missing facts and stop before submitting, so I can review what goes out.</p><a href="https://github.com/wl3512-lab/internship-agent" target="_blank" rel="noopener">Inspect the plugin <span aria-hidden="true">↗</span></a></div>
     </article>
@@ -188,7 +187,7 @@
     </div>
     <div class="tour" data-tour>
       <div class="tour-nav tour-line" role="tablist" aria-label="Today walkthrough" hidden>
-        <p><span aria-hidden="true">Today helps me </span><button class="tour-say" id="tour-tab-0" type="button" role="tab" aria-controls="tour-panel-0" aria-selected="true">find the assignment</button><span aria-hidden="true">, </span><button class="tour-say" id="tour-tab-1" type="button" role="tab" aria-controls="tour-panel-1" aria-selected="false" tabindex="-1">make time for it</button><span aria-hidden="true"> and </span><button class="tour-say" id="tour-tab-2" type="button" role="tab" aria-controls="tour-panel-2" aria-selected="false" tabindex="-1">start with context</button><span aria-hidden="true">.</span></p>
+        <p><span aria-hidden="true">Today helps me </span><span class="tour-keep"><button class="tour-say" id="tour-tab-0" type="button" role="tab" aria-controls="tour-panel-0" aria-selected="true">find the assignment</button><span aria-hidden="true">, </span></span><button class="tour-say" id="tour-tab-1" type="button" role="tab" aria-controls="tour-panel-1" aria-selected="false" tabindex="-1">make time for it</button><span aria-hidden="true"> and </span><span class="tour-keep"><button class="tour-say" id="tour-tab-2" type="button" role="tab" aria-controls="tour-panel-2" aria-selected="false" tabindex="-1">start with context</button><span aria-hidden="true">.</span></span></p>
       </div>
       <div class="tour-panels">
         <div class="tour-panel" id="tour-panel-0" data-tour-panel>
@@ -209,14 +208,21 @@
   </section>
           </div>
         </section>
-        <section class="dk-win dk-doc" id="dk-d-notes" data-w="d-notes" aria-label="Internship agent" data-project="internship-agent">
-          <div class="dk-tb"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><b>Internship agent</b><button class="dk-x" type="button" aria-label="Close Internship agent">Close</button></div>
+        <section class="dk-win dk-doc" id="dk-d-editmode" data-w="d-editmode" aria-label="Edit Mode" data-project="edit-mode">
+          <div class="dk-tb"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><b>Edit Mode</b><button class="dk-x" type="button" aria-label="Close Edit Mode">Close</button></div>
           <div class="dk-body">
-  <section class="sec wrap dk-project" id="build-agent" aria-labelledby="agent-project-title">
-    <div class="sec-head"><div><p class="eyebrow">Internship agent · Design + code</p><h2 class="sec-title" id="agent-project-title">Ready for my review.</h2></div><p class="sec-lede">Finds roles, tailors my résumé from existing sentences, and fills the form. I review every application before sending.</p></div>
-    <div class="dk-project-grid">
-      <figure class="shot"><div class="shot-frame"><img src="assets/with-ai/internships.webp" width="1600" height="1000" loading="lazy" alt="The internship workflow with grouped controls, a segmented navigation bar and a Run agent button, using an invented student."></div><figcaption>Internships screen · Demo data</figcaption></figure>
-      <div class="dk-project-copy"><h3>The boundary</h3><p>It stops before submit. Missing facts come back to me; résumé tailoring can only select and reorder my own sentences.</p><h3>Checked in code</h3><p>186 automated tests using a fictional student, checked 9 October 2026.</p><a class="build-link" href="https://github.com/wl3512-lab/internship-agent" target="_blank" rel="noopener">Explore the code <span aria-hidden="true">↗</span></a></div>
+  <!-- Edit Mode (Lucy, 29 November 2026: "should intership agent be replaced w a small able to use version of ht, editing
+       figma thing i built", then "okay swap"). A working copy of the tool on a copy of the home hero, in an iframe
+       that loads only when this window first shows (the script at the end of the page). -->
+  <section class="sec wrap dk-project" id="build-edit-mode" aria-labelledby="edit-project-title">
+    <div class="sec-head"><div><p class="eyebrow">Edit Mode · Design tool</p><h2 class="sec-title" id="edit-project-title">I built a Figma-style edit layer for my pages.</h2></div><p class="sec-lede">Press E on a page I am building to drag, resize and comment on anything. I copy the exact sizes or my notes to Claude, and it applies them to the code.</p></div>
+    <div class="em-demo" data-em-demo>
+      <div class="em-bar"><p class="em-hint">Try it: drag my name, or pull a corner of a cover to resize it.</p><div class="em-btns"><button type="button" class="media-btn" data-em="toggle" aria-pressed="true" hidden>Turn Edit Mode off</button><button type="button" class="media-btn" data-em="reset" hidden>Start over</button></div></div>
+      <figure class="em-fig"><div class="em-frame"><iframe data-src="assets/with-ai/edit-mode/index.html" title="Edit Mode demo: a copy of my home page’s hero to move around" allow="clipboard-write"></iframe></div><figcaption>A copy of my home page’s hero to try it on. Nothing you change here touches the site.</figcaption></figure>
+    </div>
+    <div class="dk-project-copy em-copy">
+      <div><h3>Why I built it</h3><p>Asking AI to move something “a little left” takes rounds. I put it where I want it and copy its exact box, or pin a note on it, and Claude changes the code to match. I refit this site’s home hero this way on 20 November, at my own window.</p></div>
+      <div><h3>Safe and checked</h3><p>One file with no dependencies, off unless I'm editing. 74 automated checks in Chrome, run 29 November 2026.</p><a class="build-link" href="https://github.com/wl3512-lab/edit-mode" target="_blank" rel="noopener">Explore the code <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
           </div>
@@ -371,6 +377,44 @@
 
   dlg.addEventListener('click', function (e) { if (e.target !== big) dlg.close(); });
   dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+})();
+</script>
+<script>
+/* Edit Mode window: the demo loads only when its window first shows (it is hidden until then), and the two buttons
+   drive the tool inside it. The demo turns itself on and tells this page when E turns it off or on. */
+(function () {
+  var box = document.querySelector('[data-em-demo]');
+  var frame = box && box.querySelector('iframe');
+  if (!frame) return;
+  var toggle = box.querySelector('[data-em="toggle"]');
+  var reset = box.querySelector('[data-em="reset"]');
+  function em() { try { return frame.contentWindow && frame.contentWindow.EditMode; } catch (e) { return null; } }
+  function sync() {
+    var M = em(), on = !!(M && M.isOn());
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? 'Turn Edit Mode off' : 'Turn Edit Mode on';
+  }
+  function load() { if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src')); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    });
+    io.observe(box);
+  } else load();
+  frame.addEventListener('load', function () {
+    if (!em()) return;
+    toggle.hidden = false; reset.hidden = false;
+    sync();
+  });
+  window.addEventListener('message', function (e) {
+    if (e.source === frame.contentWindow && e.data === 'edit-mode:changed') sync();
+  });
+  toggle.addEventListener('click', function () { var M = em(); if (M) { M.toggle(); sync(); } });
+  reset.addEventListener('click', function () {
+    var w = frame.contentWindow;
+    try { var p = w.location.pathname; w.localStorage.removeItem('edit-mode:' + p); w.localStorage.removeItem('edit-mode-notes:' + p); } catch (e) {}
+    try { w.location.reload(); } catch (e) { frame.setAttribute('src', frame.getAttribute('data-src')); }
+  });
 })();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>

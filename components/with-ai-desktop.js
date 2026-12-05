@@ -155,7 +155,7 @@
       b.addEventListener('click', function () { openDoc(byKey(b.getAttribute('data-open')), null, b); });
     });
 
-    // A link to anything inside a note opens the note there (the Today and Internship agent windows, the notes' own
+    // A link to anything inside a note opens the note there (the Today and Edit Mode windows, the notes' own
     // cross-links). It runs after the window's own handler, which may have kept a press on a back window.
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -171,7 +171,7 @@
       if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
       var current = phoneNote();
       if (e.key === 'Tab' && current) {
-        var items = [].slice.call(current.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex="0"]')).filter(function (el) {
+        var items = [].slice.call(current.querySelectorAll('a[href], button, input, select, textarea, summary, iframe, [tabindex="0"]')).filter(function (el) {
           return !el.disabled && el.getClientRects().length;
         });
         var first = items[0], last = items[items.length - 1], active = document.activeElement;

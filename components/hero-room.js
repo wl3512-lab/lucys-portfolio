@@ -210,6 +210,9 @@
         var ay = Math.round(tb0 * dpr / K) - BOX[1];
         at.y = Math.max(st.HZ + 6 - BOX[3], Math.min(at.y, ay));
       }
+      // Phones (Lucy, 2026-12-03: "make shadow look like its coming from dragon"): the footlights sit just either side
+      // of his body, so his shadow climbs the cyc straight up from behind him instead of landing out to the sides.
+      if (rp.portrait && !mine) { var bc = at.x + (BOX[0] + BOX[2]) / 2; lamps[0].x = lamps[0].tx = lamps[0].home = bc - W * 0.1; lamps[1].x = lamps[1].tx = lamps[1].home = bc + W * 0.1; }
       if (mine) { var sb = section.getBoundingClientRect(); at = { x: Math.round((mine.left - sb.left) * dpr / K - BOX[0]), y: Math.round((mine.top - sb.top) * dpr / K - BOX[1]) }; }
       if (cbox) {   // the layer's box is his drawing's box (snapped to his pixels when sized by hand)
         var bw = (BOX[2] - BOX[0]) * K / dpr, bh = (BOX[3] - BOX[1]) * K / dpr;
@@ -277,6 +280,7 @@
     // His shadow and the letters' climb the cyc: silhouettes scaled up from each lamp below the stage.
     function shadows() {
       var spr = spriteReady(), HZ = st.HZ, Ly = st.Ly, s = (Ly - HZ) / Math.max(1, Ly - st.FEET);
+      if (st.portrait) s = Math.min(s, 1.3);   // phones: a shadow close behind him, not a giant one up the wall
       for (var li = 0; li < 2; li++) {
         var S = SH2[li]; S.fill(0);
         if (!spr && !tb) continue;

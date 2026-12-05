@@ -21,13 +21,13 @@
 <link rel="stylesheet" href="colors_and_type.css?v=ca8b07af" />
 <link rel="stylesheet" href="styles.css?v=99c19fe6" />
 <!-- The narrative case study (Lucy, 2026-11-26, after aaronjames.design): see the header of case-narrative.css. -->
-<link rel="stylesheet" href="case-narrative.css?v=4" />
+<link rel="stylesheet" href="case-narrative.css?v=5" />
 <link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="components/wordmark.js"></script>
+<script defer src="components/wordmark.js?v=2"></script>
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
 <script defer src="components/cover-reel.js"></script>
-<!-- His Blender model, turnable (Lucy, 28 Nov 2026: "make this interactive 360 rotate w button to change for colour to mesh"): the same viewer as portfolio-creature.html. -->
+<!-- His Blender model, turnable (Lucy, 28 Nov 2026: "make this interactive 360 rotate w button to change for colour to mesh"): the same viewer With AI uses. -->
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script defer src="components/rig-viewer.js"></script>
 <style>
@@ -73,7 +73,7 @@
     <p class="nr-lead">People often assume anything made with AI is slop, because there is so much of it online. Using AI isn't a shortcut: it takes just as much effort, and with enough of it, what you make can be great. He is my proof: a small dragon who lives in my desk drawer and moves through every room of the site. AI did the frame-by-frame work; every design decision was mine.</p>
     <dl class="nr-facts">
       <div><dt>My role</dt><dd>Concept<br>Character design<br>Blender modelling<br>Motion direction</dd></div>
-      <div><dt>Tools</dt><dd>Pencil and paper<br>Blender<br>Claude, Codex</dd></div>
+      <div><dt>Tools</dt><dd>Figma<br>Pencil and paper<br>Blender<br>Claude, Codex</dd></div>
       <div><dt>Year</dt><dd>2026</dd></div>
     </dl>
   </section>
@@ -137,7 +137,7 @@
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-model-h">
     <h2 class="nr-h" id="pp-model-h">A model with Blender</h2>
-    <p class="nr-lead">I modelled his body in Blender; AI wrote the bones and actions. Every pose is set on the model before anything is drawn.</p>
+    <p class="nr-lead">I modelled his body in Blender; AI wrote the rig, 51 bones and nine named actions. Every pose is set on the model before anything is drawn.</p>
     <figure class="nr-media pp-rig" data-rig-viewer data-src="assets/creature-process/rig/creature.glb" data-edges="assets/creature-process/rig/edges.rigw">
       <div class="rig-stage">
         <img src="assets/portfolio-pet/model-colour.webp" width="976" height="792" loading="lazy" alt="The Blender model in colour, three-quarter view: ivory body, lavender horns, cobalt fin ears and tail blades">
@@ -162,6 +162,7 @@
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-check-h">
     <h2 class="nr-h" id="pp-check-h">Checking AI against the model</h2>
     <p class="nr-lead">Each AI drawing is laid over the model from the same camera. Anything that doesn't match goes back.</p>
+    <p>I started checking after the first four drawer drawings all showed him standing on the floor, ignoring the model. Approved drawings overlap the model by 0.55 to 0.63, because the drawn style is chubbier, so the check catches wrong poses and missing parts, not style.</p>
     <div class="nr-media">
       <figure style="max-width: 640px"><img src="assets/portfolio-pet/rig-check.webp" width="640" height="480" loading="lazy" alt="A rejected AI drawing of the dragon picking a lock, laid over the cyan outline of the Blender model: the head, frill and tail fan the AI drew in the wrong places are red, and the parts of the model it left out are yellow"><figcaption>A rejected take of him picking a lock. Red is what the AI invented; yellow is what it left out.</figcaption></figure>
     </div>
@@ -170,6 +171,7 @@
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-2d-h">
     <h2 class="nr-h" id="pp-2d-h">Back to 2D</h2>
     <p class="nr-lead">Approved drawings become pixel frames in the site's palette. I don't render him straight from Blender: it's too taxing, and it loses the drawing's warmth.</p>
+    <p>On 18 October I tried rendering the model as pixels; on 20 October I went back to drawn 2D. His climb back into the drawer is 47 frames: drawn key poses carried by the model's own movement.</p>
     <div class="nr-media">
       <figure><img class="nr-pixel" src="assets/portfolio-pet/wake-strip.webp" width="2416" height="326" loading="lazy" alt="Six pixel frames of the dragon waking: head down asleep, lifting, opening his eyes, and sitting up alert"></figure>
     </div>
@@ -182,6 +184,29 @@
       <figure><video data-cover-reel data-cover-always muted loop controls playsinline preload="none" width="1200" height="814" poster="assets/portfolio-pet/blender-desk.webp" aria-label="7-second loop in Blender: the camera orbits the open drawer with the WORK, ABOUT and WITH AI tabs, the dragon gripping a fan of blades, paperclips, a gem and a keychain"><source src="assets/portfolio-pet/blender-desk.mp4" type="video/mp4"></video><figcaption>In Blender.</figcaption></figure>
       <figure><img class="nr-pixel" src="assets/portfolio-pet/cover-2d.webp" width="1200" height="630" loading="lazy" alt="The lucyliu.xyz link preview: the pixel dragon in an open desk drawer among paperclips, a gem, a paintbrush and a s0mped keychain, with Lucy Liu, product designer, available summer 2027"><figcaption>Rendered back to pixel style.</figcaption></figure>
     </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-site-h">
+    <h2 class="nr-h" id="pp-site-h">The site he lives in</h2>
+    <p class="nr-lead">I direct the design, test it with people, and build it with AI. The site is plain HTML, CSS and React 18 with no bundler, deployed to Vercel through one script.</p>
+    <ul class="nr-three">
+      <li><h3>One deploy script.</h3><p>It precompiles the JSX (visitors skip about 3 MB of Babel), stops if a required file is missing and skips large media nothing links to. Deploying around it once shipped blank pages.</p></li>
+      <li><h3>Options before anything is built.</h3><p>For a big change I compare look tests labelled A, B and C at full size and pick one, sometimes adding my own. Big changes are archived on a FigJam board.</p></li>
+      <li><h3>A design audit cut 126 styles to 50.</h3><p>22 pages had about 126 distinct styles across 13 kinds of component. I answered 12 questions and the rule became one of each, kept in DESIGN.md.</p></li>
+      <li><h3>Nothing runs unless you can see it.</h3><p>Heavy layers start one at a time and are released when far away; rooms and reels draw only on screen in a visible tab; reduced motion shows still frames.</p></li>
+      <li><h3>Every change is checked.</h3><p>More than 580 automated checks, plus scripts that drive a real build in Chrome and WebKit at laptop and phone sizes before a release.</p></li>
+      <li><h3>I decide; AI helps build.</h3><p>I set the direction, write the briefs, choose between options and review every revision. Claude and Codex write code, and a second model reviews the first one's work.</p></li>
+    </ul>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="pp-test-h">
+    <h2 class="nr-h" id="pp-test-h">User testing changed the home page.</h2>
+    <ul class="nr-three">
+      <li><h3>Testers didn't know where to go from the hero.</h3><p>The hero now shows my name, three project covers that open case studies, and two text links.</p></li>
+      <li><h3>Home had too much going on.</h3><p>I removed the Standout and Capabilities sections from home.</p></li>
+      <li><h3>Headers and footers didn't match.</h3><p>Every page now shares the home page's header, menu and one footer.</p></li>
+      <li><h3>All Work showed too many projects.</h3><p>All Work went from 16 projects to a few case-study files, each with a whole cover; the rest moved to Other work.</p></li>
+    </ul>
   </section>
 
   <section class="nr-col nr-sec" data-nr="res" aria-labelledby="pp-res-h">
@@ -202,7 +227,7 @@
     </ul>
   </section>
 
-  <section class="nr-col nr-credit" data-nr="credit" aria-labelledby="pp-credit-h"><h2 class="nr-h" id="pp-credit-h">Credits</h2><p>AI image tools drew the master illustration and key poses from my sketch, rules and model poses. Claude and Codex wrote the rig, scene scripts, frame tools and site code. I made the sketches, the Blender model and every motion idea, and approved or rejected every frame. <a href="creature-frames.html">See every saved frame →</a></p></section>
+  <section class="nr-col nr-credit" data-nr="credit" aria-labelledby="pp-credit-h"><h2 class="nr-h" id="pp-credit-h">Credits</h2><p>AI image tools drew the master illustration and key poses from my sketch, rules and model poses. Claude and Codex wrote the rig, scene scripts, frame tools and site code. I made the sketches, the Blender model and every motion idea, and approved or rejected every frame. I kept every frame, including the rejected ones: 7,008 images in 70 contact sheets. <a href="creature-frames.html">See every saved frame →</a></p></section>
 
   <nav class="nr-col nr-next" data-nr="next" aria-label="Next project">
     <p class="nr-next-k">Next project</p>

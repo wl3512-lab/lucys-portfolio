@@ -176,3 +176,8 @@
 .nr .nr-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--nr-g); align-items: center; }
 .nr .nr-side > .nr-media { margin-top: 0; }
 @media (max-width: 760px) { .nr .nr-side { grid-template-columns: 1fr; } }
+
+/* A light, busy cover (Chance AI: three bright phones and the cover's own printed title under the nav) left the white
+   title hard to read (audit, 2026-12-03). Crop the printed title off the top and darken the side the words sit on. */
+.nr-hero-busy .nr-hero-bg img { transform: scale(1.24); transform-origin: 50% 100%; }
+.nr-hero-busy .nr-hero-bg::after { background: linear-gradient(90deg, rgba(5, 7, 16, .95) 0%, rgba(5, 7, 16, .88) 48%, rgba(5, 7, 16, .66) 100%), linear-gradient(180deg, transparent 72%, var(--void) 100%); }

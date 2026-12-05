@@ -37,7 +37,7 @@
 <style>@font-face { font-family: Anybody; font-style: normal; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url('assets/fonts/anybody-variable-latin.woff2') format('woff2'); }</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
-<link rel="stylesheet" href="styles.css?v=226" />
+<link rel="stylesheet" href="styles.css?v=236" />
 <link rel="stylesheet" href="intro-reel.css?v=17" />
 <link rel="stylesheet" href="project-layouts.css?v=5" />
 <style>
@@ -56,7 +56,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY" }
 }
 </script>
-<link rel="stylesheet" href="phone-layouts.css?v=13" />
+<link rel="stylesheet" href="phone-layouts.css?v=16" />
 </head>
 <body>
 
@@ -93,7 +93,8 @@
   try { fast = sessionStorage.getItem('lucy.intro.heist.seen') === '1' || sessionStorage.getItem('lucy.page.seen') === '1'; sessionStorage.setItem('lucy.intro.heist.seen', '1'); } catch(e) {}
   // Coming home from another page of the site (All Work's about link, a case study's name) is not a first visit, even
   // when the visit began on that page: it gets the short loading screen, never the heist (Lucy, 2026-10-25).
-  try { if (document.referrer && new URL(document.referrer).origin === location.origin) fast = true; } catch(e) {}
+  var fromSite = false;
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin) { fast = true; fromSite = true; } } catch(e) {}
   // lucyliu.xyz/hell (vercel.json rewrites it to this page): the same site, opening on the heist
   // gone to hell (see heist-opening.js). It always plays there. ?hell does the same for local runs.
   var hell = window.__hell = /^\/hell\/?$/i.test(location.pathname) || /[?&]hell(?:[=&]|$)/.test(location.search);
@@ -110,7 +111,9 @@
   // Since 2026-11-24 a repeat visit gets no loading screen at all (Lucy: "repeat visits shoukdnt see loader"; a
   // screener clicking through many portfolios should land on the work). ?spot still plays the short screen, for review.
   var spotReview = !hell && /[?&]spot(?:[=&]|$)/.test(location.search);
-  var spot = window.__spot = fast && spotReview && !media.matches;
+  // Since 2026-12-03 (Lucy, "b"): coming home from another page of the site plays the spotlight (he covers his eyes)
+  // again; a fresh repeat visit still lands straight on the work.
+  var spot = window.__spot = fast && (spotReview || (fromSite && !hell)) && !media.matches;
   window.addEventListener('app:ready', function () { window.__appReady = true; });   // the spotlight's bar fills only once the page has mounted
   // A throwing effect must not keep the overlay up.
   function beginEffects() { effects.forEach(function (f) { try { f[0](); } catch(e) {} }); }
@@ -214,7 +217,7 @@
   // tells the nav wordmark to rest for the name it flies in, so a skipped opening must not load it.
   var heistReq = false;
   // __loaderWave parks the nav wordmark for the flown name; set here too, because on a warm phone React mounted the nav ~80ms before the script could set it
-  function loadHeist() { if (heistReq || !heist || media.matches) return; heistReq = true; window.__loaderWave = true; var hp = document.createElement('script'); hp.async = true; hp.src="components/heist-opening.js?v=8"; document.head.appendChild(hp); }
+  function loadHeist() { if (heistReq || !heist || media.matches) return; heistReq = true; window.__loaderWave = true; var hp = document.createElement('script'); hp.async = true; hp.src="components/heist-opening.js?v=10"; document.head.appendChild(hp); }
   var spotReq = false;
   function loadSpot() { if (spotReq || !spot || media.matches) return; spotReq = true; var sp = document.createElement('script'); sp.async = true; sp.src="components/spotlight-opening.js?v=10"; document.head.appendChild(sp); }
   window.LucyIntro = { replay:function(){if(!loader.classList.contains('intro-active')){loadHeist();open(true);}}, mount:function(begin,stop){effects.push([begin,stop]);if(loader.classList.contains('intro-active')&&!loader.classList.contains('is-done'))begin();}, exit:exit,
@@ -230,7 +233,7 @@
      can never scroll behind the opening. If it never loads, nothing is held; it lets go on its own clock. -->
 <script src="components/hero-gate.js?v=1"></script>
 <script async src="components/intro-reel.js?v=4"></script>
-<script src="components/wordmark.js"></script>
+<script src="components/wordmark.js?v=2"></script>
 
 <div id="root"></div>
 <script>document.getElementById("root").inert = !window.__loaderExited;</script>
@@ -264,7 +267,7 @@ setTimeout(function() {
 <script defer src="components/use-in-view.js"></script>
 <!-- The hero as his room (plain JS, defer): the opening's stage, lit letters, him on the deck. -->
 <script defer src="components/hero-creature.js"></script>
-<script defer src="components/hero-room.js"></script>
+<script defer src="components/hero-room.js?v=2"></script>
 <!-- Her tools for About's Tools fact (Skills.jsx ToolList): names and marks, plain JS, before the components -->
 <script defer src="components/tool-icons.js"></script>
 <!-- Standout work is retired from the home page (2026-10-31; Lucy: "remove standout work section? and only in hero to
@@ -292,9 +295,9 @@ setTimeout(function() {
 <script type="text/babel" src="components/FlowingMenu.jsx?v=4"></script>
 <script type="text/babel" src="components/Nav.jsx"></script>
 <script type="text/babel" src="components/MorphingText.jsx?v=2"></script>
-<script type="text/babel" src="components/Hero.jsx?v=14"></script>
+<script type="text/babel" src="components/Hero.jsx?v=27"></script>
 <script type="text/babel" src="components/ProjectRow.jsx"></script>
-<script type="text/babel" src="components/Skills.jsx?v=31"></script>
+<script type="text/babel" src="components/Skills.jsx?v=32"></script>
 <script type="text/babel" src="components/LaserFlow.jsx"></script>
 <script type="text/babel" src="components/AsciiText.jsx"></script>
 <script type="text/babel" src="components/Waves.jsx"></script>
@@ -832,7 +835,7 @@ function initAnimations() {
       yPercent: 120, skewX: 10, opacity: 0,
       duration: 1.1, stagger: { each: 0.022 }, ease: 'expo.out',
     }, 0);
-    tl.from(['.hero-name-row--role', '.hero-tools', '.hero-covers', '.hero-links', '.hero-avail'], {
+    tl.from(['.hero-name-row--role', '.hero-spike', '.hero-next'], {   // the work screen animates itself in on scroll (Hero.jsx)
       y: 40, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out',
     }, 0.66);
   }

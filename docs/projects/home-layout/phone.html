@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700&display=swap">
+<style>
+body{margin:0;background:#2a2a2e;display:flex;gap:28px;padding:28px;font-family:var(--font-body);color:#ebf3ff;width:max-content}
+.col{display:grid;gap:10px;justify-items:center}
+.cap{font:700 15px var(--font-body);color:#ffd84a}
+.ph{width:390px;height:844px;position:relative;overflow:hidden;border-radius:28px;background:#05070f}
+.room{background:radial-gradient(ellipse at 50% 35%,#33407a 0%,#1d2550 45%,#0b0f24 80%)}
+.floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#0d1230,#070a1a)}
+.name{font:700 64px/0.95 'Syne',sans-serif;color:#e4e9ff;text-shadow:0 4px 0 #26306a;margin:0}
+.role{font:700 22px 'Syne',sans-serif;margin-top:8px}.role b{color:#7fa8ff}
+.line{font-size:14px;color:rgba(235,243,255,.82);margin-top:8px}
+.dr{image-rendering:pixelated;position:absolute;z-index:2}
+.cv img{display:block;width:100%;border-radius:4px}
+.cv{font-size:13px;color:rgba(235,243,255,.85);display:grid;gap:5px}
+.cv small{color:#8090b8;font-size:11px}
+.mono{font:11px var(--font-code,monospace);letter-spacing:.14em;text-transform:uppercase;color:#6f7fae}
+.links{display:flex;gap:22px;font:500 17px var(--font-body)}
+.menu{position:absolute;top:18px;right:20px;z-index:5;font:11px var(--font-code,monospace);letter-spacing:.14em}
+</style></head><body>
+
+<!-- P1 split -->
+<div class="col"><div class="cap">P1 · split: him left, work right</div>
+<div class="ph room"><div class="menu">MENU ≡</div>
+ <div style="position:absolute;top:70px;left:22px;z-index:3"><h1 class="name" style="font-size:54px">Lucy<br>Liu</h1><div class="role" style="font-size:19px"><b>product</b> designer</div>
+ <div class="line" style="max-width:20ch">Design, code and user testing, mostly for AI products.</div></div>
+ <div class="floor" style="height:30%"></div>
+ <img class="dr" src="../../../assets/hero/still.webp" style="width:620px;left:-210px;bottom:150px">
+ <div style="position:absolute;right:16px;top:300px;width:168px;z-index:4;display:grid;gap:14px">
+  <div class="cv"><img src="../../../assets/hero-covers/chance-ai.webp">Chance AI</div>
+  <div class="cv"><img src="../../../assets/hero-covers/driftwood-tomato.webp">Driftwood</div>
+  <div class="cv"><img src="../../../assets/hero-covers/habitabull.webp">HabitaBull</div>
+ </div>
+ <div class="links" style="position:absolute;left:22px;bottom:28px;z-index:4">All work →<span>With AI ↓</span></div>
+</div></div>
+
+<!-- P2 two screens like laptop -->
+<div class="col"><div class="cap">P2 · screen 1: him big</div>
+<div class="ph room"><div class="menu">MENU ≡</div>
+ <div style="position:relative;z-index:3;text-align:center;padding-top:76px"><h1 class="name">Lucy Liu</h1><div class="role"><b>product</b> designer</div>
+ <div class="line" style="padding:0 30px">Design, code and user testing, mostly for AI products.</div></div>
+ <div class="floor" style="height:34%"></div>
+ <img class="dr" src="../../../assets/hero/still.webp" style="width:600px;left:-80px;bottom:120px">
+ <div class="mono" style="position:absolute;bottom:30px;left:0;right:0;text-align:center;z-index:3">Selected work ↓</div>
+</div></div>
+<div class="col"><div class="cap">P2 · screen 2: work, full width</div>
+<div class="ph" style="padding:78px 22px 0;box-sizing:border-box"><div class="menu">MENU ≡</div>
+ <div class="mono" style="margin-bottom:16px">Selected work</div>
+ <div style="display:grid;gap:20px">
+  <div class="cv"><img src="../../../assets/hero-covers/chance-ai.webp">Chance AI<small>Team lead, app redesign</small></div>
+  <div class="cv"><img src="../../../assets/hero-covers/driftwood-tomato.webp">Driftwood<small>A game about when to trust AI</small></div>
+  <div class="cv" style="opacity:.9"><img src="../../../assets/hero-covers/habitabull.webp">HabitaBull Lifting<small>…keeps scrolling</small></div>
+ </div>
+</div></div>
+
+<!-- P3 him big, work swipe row on his floor -->
+<div class="col"><div class="cap">P3 · him big, swipe row of work</div>
+<div class="ph room"><div class="menu">MENU ≡</div>
+ <div style="position:relative;z-index:3;text-align:center;padding-top:70px"><h1 class="name" style="font-size:58px">Lucy Liu</h1><div class="role" style="font-size:20px"><b>product</b> designer</div>
+ <div class="line" style="padding:0 30px">Design, code and user testing, mostly for AI products.</div></div>
+ <div class="floor" style="height:42%"></div>
+ <img class="dr" src="../../../assets/hero/still.webp" style="width:520px;left:-50px;top:225px">
+ <div style="position:absolute;left:22px;bottom:96px;z-index:4;display:flex;gap:14px;width:max-content">
+  <div class="cv" style="width:270px"><img src="../../../assets/hero-covers/chance-ai.webp">Chance AI</div>
+  <div class="cv" style="width:270px"><img src="../../../assets/hero-covers/driftwood-tomato.webp">Driftwood</div>
+ </div>
+ <div class="links" style="position:absolute;left:22px;bottom:34px;z-index:4">All work →<span>With AI ↓</span></div>
+</div></div>
+</body></html>
