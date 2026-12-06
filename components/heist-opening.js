@@ -90,12 +90,15 @@
   }
   function loadBoard() {
     if (dataReq) return dataReq;
-    dataReq = fetch(BASE + 'heist.json?v=drawn-contacts-v1').then((r) => { if (!r.ok) throw new Error('heist.json ' + r.status); return r.json(); }).then((d) => {
-      D = d; F = d.frames; IM = d.images; HFPS = d.sequence.motion.fps; if (SHORT) shorten(d); HEIST = F.length / HFPS; retime(); buildCues();
+    // The short opening plays its own board, the leap (Lucy's storyboard v2, Dec 6: pounce, land on the clip, tuck,
+    // roll, glitch out; built by docs/projects/portfolio-character/leap-v1/storyboard/tools/leap_board.py). /hell keeps the heist.
+    const B = SHORT ? BASE + 'leap/' : BASE, J = SHORT ? 'leap.json?v=leap-v2' : 'heist.json?v=drawn-contacts-v1';
+    dataReq = fetch(B + J).then((r) => { if (!r.ok) throw new Error(J + ' ' + r.status); return r.json(); }).then((d) => {
+      D = d; F = d.frames; IM = d.images; HFPS = d.sequence.motion.fps; if (SHORT && !d.short) shorten(d); HEIST = F.length / HFPS; retime(); buildCues();
       CW = d.sheets.medium.sprites.cell[0]; CH = d.sheets.medium.sprites.cell[1];
       S = 256 / d.sequence.camera.ortho_scale; IMG_PX_PER_U = 960 / d.sequence.camera.ortho_scale;
       LIFT_Y = Math.cos(d.sequence.camera.elevation_deg * Math.PI / 180);
-      return Promise.all([loadImage(BASE + 'sprites.webp'), loadImage(BASE + 'dorsal.webp')]);
+      return Promise.all([loadImage(B + 'sprites.webp?v=leap-v2'), loadImage(B + 'dorsal.webp?v=leap-v2')]);
     }).then((ims) => { sheets.sprites = ims[0]; sheets.dorsal = ims[1]; silCache.clear(); return true; });
     dataReq.catch(() => { dataReq = null; });
     return dataReq;
@@ -290,7 +293,7 @@
     const contact = im.contact, height = motion.height;
     const sx = stageX(motion.x), bp = 960 * scale / 256;
     const crouch = IM['k03-crouch'];
-    const floorOffset = contact && crouch.contact ? crouch.contact[1] - crouch.gnd[1] : 0;
+    const floorOffset = contact && crouch && crouch.contact ? crouch.contact[1] - crouch.gnd[1] : 0;   // the leap has no crouch
     const floor = ground + floorOffset * scale; // keep the original crouch's contact line
     const fx = sx - (contact ? contact[0] : im.pel[0] - im.slide[0]) * scale;
     const fy = floor - (contact ? contact[1] : im.gnd[1]) * scale - height * LIFT_Y * S * ds;
@@ -532,7 +535,8 @@
   // cut to the crouch, the pounce onto the clip, the hug and the roll, then he glitches out where the roll ends (the
   // run-away's fade, played in place); no pickup, look back or run. /hell keeps the whole heist (its turn is timed in it).
   const SHORT = !HELL;
-  const UP = SHORT ? 0.45 : 0.9, LEAD = SHORT ? 0.2 : 0.5, HOLD = SHORT ? 0.25 : 0.4, DOWN = 0.7, FLIP = 0.32, FLY = 0.95, OUT = 0.4, WAIT_FRAMES = 2.5;
+  // LEAD on SHORT: Lucy, 2026-12-06: "wait 1 sec before dragon leaps" (was 0.2)
+  const UP = SHORT ? 0.45 : 0.9, LEAD = SHORT ? 1.2 : 0.5, HOLD = SHORT ? 0.25 : 0.4, DOWN = 0.7, FLIP = 0.32, FLY = 0.95, OUT = 0.4, WAIT_FRAMES = 2.5;
   // The heist plays its board frames at RATE x 24 fps: 1.25 shows all 266 in about 8.9 s instead of 11.1 s.
   const RATE = 1.25, STEP_MS = 1000 / (24 * RATE);
   // The pounce/roll retain their original grab pace. Only reach, pinch, lift and the look-back
@@ -564,7 +568,7 @@
       // timed with (Lucy, Nov 2: "add more frames in pickup of the paper clip"); they play n / 22 faster, so the
       // grab is smoother and the same length
       const pick = grab && PICK.exec(f.img || '');
-      return 1000 / (HFPS * (grab ? (pickup ? PICKUP_RATE : GRAB_RATE) * (pick ? Math.max(1, +pick[1] / 22) : 1) : RATE));
+      return 1000 / (HFPS * (grab ? (pickup ? PICKUP_RATE : GRAB_RATE) * (pick ? Math.max(1, +pick[1] / 22) : 1) : ((typeof D !== 'undefined' && D && D.sequence.motion.rate) || RATE)));   // the leap plays at its own 48 fps
     });
     REAL = DUR.reduce((sum, d) => sum + d, 0) / 1000;
   }
