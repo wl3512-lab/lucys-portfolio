@@ -535,8 +535,9 @@
   // cut to the crouch, the pounce onto the clip, the hug and the roll, then he glitches out where the roll ends (the
   // run-away's fade, played in place); no pickup, look back or run. /hell keeps the whole heist (its turn is timed in it).
   const SHORT = !HELL;
-  // LEAD on SHORT: Lucy, 2026-12-06: "wait 1 sec before dragon leaps" (was 0.2)
-  const UP = SHORT ? 0.45 : 0.9, LEAD = SHORT ? 1.2 : 0.5, HOLD = SHORT ? 0.25 : 0.4, DOWN = 0.7, FLIP = 0.32, FLY = 0.95, OUT = 0.4, WAIT_FRAMES = 2.5;
+  // LEAD on SHORT: Lucy, 2026-12-06: "wait 1 sec before dragon leaps" (was 0.2). HOLD, FLY, OUT on SHORT: "some parts
+  // are stagnant for too long" (were 0.25, 0.95, 0.4): less empty stage after he goes, a quicker name flight.
+  const UP = SHORT ? 0.45 : 0.9, LEAD = SHORT ? 1.2 : 0.5, HOLD = SHORT ? 0.1 : 0.4, DOWN = 0.7, FLIP = 0.32, FLY = SHORT ? 0.6 : 0.95, OUT = SHORT ? 0.3 : 0.4, WAIT_FRAMES = 2.5;
   // The heist plays its board frames at RATE x 24 fps: 1.25 shows all 266 in about 8.9 s instead of 11.1 s.
   const RATE = 1.25, STEP_MS = 1000 / (24 * RATE);
   // The pounce/roll retain their original grab pace. Only reach, pinch, lift and the look-back
