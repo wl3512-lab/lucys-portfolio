@@ -284,14 +284,14 @@ function GemStory() {
               <div className="gem-left-meta"><span className="gem-lmk">Platform</span><span className="gem-lmv">Instagram</span></div>
               <div className="gem-left-meta"><span className="gem-lmk">Since</span><span className="gem-lmv">2024</span></div>
               <a
-                href="https://s0mped.xyz"
+                href="https://www.sompednyc.com"
                 className="gem-site-cta"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Visit s0mped.xyz: the work, pricing and booking (opens in a new tab)"
+                aria-label="Visit sompednyc.com: the work, pricing and booking (opens in a new tab)"
               >
                 <span className="gem-site-cta-line" aria-hidden="true" />
-                <span className="gem-site-cta-url">s0mped.xyz</span>
+                <span className="gem-site-cta-url">sompednyc.com</span>
                 <span className="gem-site-cta-arrow" aria-hidden="true">↗</span>
               </a>
             </div>

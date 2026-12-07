@@ -35,7 +35,7 @@
     { label: 'Off hours', links: [
       { text: 'Demon Nights', href: 'live-visuals-nyc.html' },
       { text: 'Audio Reactive', href: 'audio-reactive.html' },
-      { text: 'sompednyc', href: 'https://s0mped.xyz', ext: true }
+      { text: 'sompednyc', href: 'https://www.sompednyc.com', ext: true }
     ] },
     { label: 'Let\u2019s connect', links: [
       { text: 'LinkedIn', href: 'https://www.linkedin.com/in/lucyliuxyz/', ext: true },

@@ -1016,7 +1016,7 @@ body.about-locked { overflow: hidden; }
 .dr-go:hover { background: #dcd0ff; }
 .dr-go:active { transform: translate(3px, 3px); box-shadow: 0 0 0 2px var(--dr-ink), 1px 1px 0 2px var(--dr-ink); }
 .dr-go:focus-visible { outline: 2px solid var(--dr-mist); outline-offset: 4px; }
-/* a card's second link, quieter, beside the button (the gem: s0mped.xyz, then its chapter on the home page) */
+/* a card's second link, quieter, beside the button (the gem: sompednyc.com, then its chapter on the home page) */
 .dr-gos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .dr-go2 { display: inline-flex; align-items: center; min-height: 44px; font: 700 11px/1.2 var(--font-code); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dr-lav); text-decoration: underline; text-underline-offset: 3px; opacity: 0; }
 .dr-go2.in { opacity: 1; }

@@ -636,7 +636,7 @@ function mount(root, D) {
     cv: { n: '02', title: 'CV', what: 'Two pages, the full record: product design, interaction design and creative technology, with leadership, exhibitions and work in progress.', go: 'Open the CV (PDF)', href: 'assets/Lucy_Liu_CV.pdf' },
     postcard: { n: '03', title: 'LUCKY DRAWER', what: 'A winning ticket. The grand prize: a deep dive into my life.' },   // the ticket: its window steps aside (CSS), so these are for screen readers
     note: { n: '04', title: 'SUMMER 2027', what: "Seeking a summer 2027 internship in product design, UX research, or creative technology." },
-    keychain: { n: '05', title: 'S0MPED', what: "Tooth gems set by hand in New York (@sompednyc). I cut this keychain on the laser cutter: ask me and I'll make you one.", go: 'Book at s0mped.xyz', href: 'https://s0mped.xyz', go2: 'Ask me for a keychain', href2: 'mailto:wl3512@nyu.edu?subject=A%20keychain%2C%20please' },   // the s0mped keychain, the tooth gem merged in (Oct 29; Lucy: "merge diamond to somped keychain in drawer", "also add s0mped.xyz link", "ask me for a keychain and ill give u one i made ... very personal")
+    keychain: { n: '05', title: 'S0MPED', what: "Tooth gems set by hand in New York (@sompednyc). I cut this keychain on the laser cutter: ask me and I'll make you one.", go: 'Book at sompednyc.com', href: 'https://www.sompednyc.com', go2: 'Ask me for a keychain', href2: 'mailto:wl3512@nyu.edu?subject=A%20keychain%2C%20please' },   // the s0mped keychain, the tooth gem merged in (Oct 29; Lucy: "merge diamond to somped keychain in drawer", "also add sompednyc.com link", "ask me for a keychain and ill give u one i made ... very personal")
     spotify: { n: '06', title: 'MIXTAPE', what: "Burned like it's 2005: whatever I can't stop replaying. No skips.", go: 'Play it on Spotify', href: 'https://open.spotify.com/user/s2osncvkkpdv2gyqg0k5x8q9u' },   // off the ticket, into the drawer: a CD case, the CD slides out (components/drawer-inside.js)
     sound: { n: '07', title: 'LIVE VISUALS', what: "I VJ club nights in TouchDesigner. The visuals move with the music.", go: 'See them in Off hours', href: 'off-hours.html#visuals' },   // her headphones (Nov 1: "headphones and paint brush ... open to other work"; the collage book and Pinterest went; the cards' lines, Nov 1: "shortebn", "more broad and non chalant", "more personality")
     paint: { n: '08', title: 'ART', what: "Paintings, mostly. And whatever else I end up making by hand.", go: 'See them in Off hours', href: 'off-hours.html#art' }
@@ -716,7 +716,7 @@ function mount(root, D) {
         go.href = href; go.textContent = label + (local ? ' ↓' : mail ? ' ✉' : ' ↗'); if (local || mail) go.removeAttribute('target'); else go.target = '_blank';
         go.onclick = local ? (e => { e.preventDefault(); root.dispatchEvent(new CustomEvent('about-goto', { bubbles: true, detail: href })); }) : null;
       };
-      link($('proj-go'), it.go, it.href); link($('proj-go2'), it.go2, it.href2);   // the s0mped keychain has two: s0mped.xyz, and ask for a keychain
+      link($('proj-go'), it.go, it.href); link($('proj-go2'), it.go2, it.href2);   // the s0mped keychain has two: sompednyc.com, and ask for a keychain
       cardShow(it, !!(was && openId));
       (it.href ? $('proj-go') : openId === 'note' ? $('copy-mail') : $('proj-x')).focus({ preventScroll: true });
     } else { card.it = null; cancelAnimationFrame(card.raf); cardH = 0; size(); }   // closed: the picture takes the band back
