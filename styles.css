@@ -2962,8 +2962,8 @@ body.hero-under-nav .flow-menu-header:not(.is-open) .flow-menu-logo {
 /* the deck's front edge falls into the night where the band begins (4px past the stage's edge: the room
    canvas rounds up to whole room pixels, and its last row is the footlit lip) */
 .scene-hero[data-room] .hero-stage::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 52px; pointer-events: none;
-  background: linear-gradient(transparent, var(--void) calc(100% - 4px));
+  content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 150px; pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--void) 35%, transparent) 40%, color-mix(in srgb, var(--void) 80%, transparent) 72%, var(--void) calc(100% - 4px));
 }
 /* The lit name, centred: 100px on a 900px-tall screen, smaller on shorter ones so he still fits under it.
    The room reads each line's font and baseline (the zero-size .bl marker) and draws it lit; the page's
@@ -4389,3 +4389,44 @@ body.end-clip .end-door { cursor: none; }
 .hero-cover-reel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .hero-cover:hover .hero-cover-reel, .hero-cover:focus-visible .hero-cover-reel, .hero-cover.is-scroll-active .hero-cover-reel { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-cover-reel { display: none; } }
+
+/* Selected work: a bento on a live dither background (Lucy, 2026-12-07; she liked D of
+   docs/projects/standout-layouts/index.html, "i love 2" of round3.html, "i liek it all on" of round4.html, and
+   "remove 01 02 03"). The canvas is components/dither-field.js; it sets --lx/--ly (light on the covers' edges) and
+   --rx/--ry (a small tilt, fine pointers only) on each cover. */
+.scene-hero[data-room] .hero-work { position: relative; isolation: isolate; }
+/* The field starts 160px up under the room's floor and both fade on long eased curves, so the room dissolves
+   into the dither instead of the two meeting across a band of flat black (Lucy, 2026-12-07: "betetr fade from
+   hero and standout work"). dither-field.js sizes the canvas and maps the pointer from its own box. */
+.hero-work-bg { position: absolute; left: 0; right: 0; bottom: 0; top: -300px; z-index: 0; width: 100%; height: calc(100% + 300px); display: block; pointer-events: none; image-rendering: pixelated;
+  --fade: linear-gradient(transparent, rgba(0,0,0,.04) 90px, rgba(0,0,0,.16) 200px, rgba(0,0,0,.4) 320px, rgba(0,0,0,.72) 440px, #000 560px, #000 calc(100% - 300px), rgba(0,0,0,.6) calc(100% - 190px), rgba(0,0,0,.2) calc(100% - 90px), transparent);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.scene-hero[data-room] .hero-work > :not(.hero-work-bg) { position: relative; z-index: 1; }
+.scene-hero[data-room] .hero-covers.hero-bento { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px;
+  width: min(1100px, 100%); height: clamp(320px, 52vh, 480px); }
+.scene-hero[data-room] .hero-bento { align-items: stretch; justify-content: stretch; }
+.hero-bento > li { min-height: 0; min-width: 0; }
+.hero-bento > li:first-child { grid-row: span 2; }
+.scene-hero[data-room] .hero-bento .hero-cover { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.55); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .4s var(--ease-out-quart); }
+.scene-hero[data-room] .hero-bento .hero-cover-pic { position: absolute; inset: 0; }
+.scene-hero[data-room] .hero-bento .hero-cover img { width: 100%; height: 100%; object-fit: cover; filter: none; transition: transform .5s var(--ease-out-quart); }
+.hero-bento .hero-cover:hover img, .hero-bento .hero-cover:focus-visible img { transform: scale(1.04); }
+.hero-bento .hero-cover::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent 50%, rgba(5,7,15,.88)); }
+.hero-bento .hero-cover::before { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; padding: 1.5px;
+  background: radial-gradient(260px circle at var(--lx, -999px) var(--ly, -999px), var(--dither-glow, #b9a8ff), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.scene-hero[data-room] .hero-bento .hero-cover-title { position: absolute; left: 16px; bottom: 14px; z-index: 2; max-width: 55%;
+  font: 400 clamp(19px, 1.6vw, 24px)/1.1 var(--font-display); color: var(--fg1); }
+.scene-hero[data-room] .hero-bento > li:first-child .hero-cover-title { font-size: clamp(24px, 2.2vw, 32px); }
+.scene-hero[data-room] .hero-bento .hero-cover-note { position: absolute; right: 16px; bottom: 15px; z-index: 2; max-width: 42%; text-align: right; font: 400 13px/1.35 var(--font-body); color: rgba(235,243,255,.86); }
+.hero-bento .hero-cover:focus-visible { outline-offset: 3px; }
+/* phones: the lead project full width, the other two side by side */
+@media (max-width: 640px) {
+  .scene-hero[data-room] .hero-covers.hero-bento { grid-template-columns: 1fr 1fr; grid-template-rows: 1.25fr 1fr; gap: 10px; height: min(118vw, 480px); }
+  .hero-bento > li:first-child { grid-row: auto; grid-column: span 2; }
+  .scene-hero[data-room] .hero-bento .hero-cover-note { display: none; }
+  .scene-hero[data-room] .hero-bento .hero-cover-title { left: 12px; bottom: 10px; max-width: calc(100% - 24px); font-size: 16px; }
+  .scene-hero[data-room] .hero-bento > li:first-child .hero-cover-title { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .scene-hero[data-room] .hero-bento .hero-cover { transform: none; } }

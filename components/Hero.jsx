@@ -8,9 +8,9 @@
 // The covers (Lucy, 2026-11-10: "remake covers for hero, the covers rn are too detailed for small view"): one mark
 // each on its brand colour, no words, from assets/hero-covers/hero-covers.source.html.
 const HERO_WORK = [
-  { title: 'Chance AI', note: 'Team lead, app redesign', href: 'chance-ai.html', cover: 'assets/hero-covers/chance-ai.webp?v=20261124', reel: 'assets/covers/hero-chance-ux/reel.mp4?v=4', w: 900, h: 600 },
-  { title: 'Driftwood', note: 'A game about when to trust AI', href: 'case-study.html', cover: 'assets/hero-covers/driftwood-v2.webp?v=1', reel: 'assets/covers/driftwood/reel.mp4?v=2', w: 900, h: 600 },
-  { title: 'HabitaBull Lifting', note: 'A lifting app built for comebacks', href: 'habitabull.html', cover: 'assets/hero-covers/habitabull-v2.webp?v=1', reel: 'assets/covers/hero-habitabull-ux/reel.mp4?v=6', w: 900, h: 600 },
+  { title: 'Chance AI', note: 'Team lead, app redesign', href: 'chance-ai.html', cover: 'assets/hero-covers/chance-ai.webp?v=20261124', reel: 'assets/covers/hero-chance-ux/reel.mp4?v=4', w: 900, h: 600, ramp: [[6, 6, 18], [30, 22, 60], [90, 70, 160], [200, 150, 230], [255, 222, 190]], glow: '#ffd9c2' },
+  { title: 'Driftwood', note: 'A game about when to trust AI', href: 'case-study.html', cover: 'assets/hero-covers/driftwood-v2.webp?v=1', reel: 'assets/covers/driftwood/reel.mp4?v=2', w: 900, h: 600, ramp: [[4, 10, 14], [12, 40, 48], [30, 110, 90], [110, 200, 140], [190, 240, 200]], glow: '#9fe6b4' },
+  { title: 'HabitaBull Lifting', note: 'A lifting app built for comebacks', href: 'habitabull.html', cover: 'assets/hero-covers/habitabull-v2.webp?v=1', reel: 'assets/covers/hero-habitabull-ux/reel.mp4?v=6', w: 900, h: 600, ramp: [[12, 6, 8], [50, 18, 22], [140, 52, 40], [226, 120, 84], [255, 200, 150]], glow: '#ffb48a' },
 ];
 
 /* Her tools left the hero on 2026-11-28 (Lucy, of its row: "remove it here"; then "def not on hero"): the strip that
@@ -90,6 +90,17 @@ function Hero() {
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     items.forEach((el) => io.observe(el));
     return () => { io.disconnect(); band.classList.remove('can-reveal'); items.forEach((el) => el.classList.remove('is-in')); };
+  }, []);
+
+  // The band's live background (Lucy, 2026-12-07, docs/projects/standout-layouts/round4.html: "i liek it all on"):
+  // components/dither-field.js, a dithered glow with clouds, a trail, ripples, each project's colours on hover.
+  React.useEffect(() => {
+    const band = heroRef.current && heroRef.current.querySelector('.hero-work');
+    const cv = band && band.querySelector('.hero-work-bg');
+    if (!cv || !window.DitherField) return;
+    const covers = Array.from(band.querySelectorAll('.hero-cover')).map((el, i) => ({ el, ramp: HERO_WORK[i].ramp, glow: HERO_WORK[i].glow }));
+    const f = window.DitherField.mount(band, cv, { covers });
+    return () => f.destroy();
   }, []);
 
   // Each cover plays its recap on hover or focus (Lucy, 2026-12-03: covers "that play quick recap on hover", showing
@@ -228,9 +239,10 @@ function Hero() {
         </div>
         {/* The band under the stage: the work, the two ways on, and when and where she is. */}
         <div className="hero-work" id="hero-work" data-landing="0">
+          <canvas className="hero-work-bg" aria-hidden="true"></canvas>
           {/* Layout A (Lucy, 2026-12-02): on laptops the band is its own screen after his, the covers big */}
           <p className="hero-work-label">Selected work</p>
-          <ul className="hero-covers" aria-label="Selected work">
+          <ul className="hero-covers hero-bento" aria-label="Selected work">
             {HERO_WORK.map((w) => (
               <li key={w.href}>
                 <a className="hero-cover" href={w.href}>
