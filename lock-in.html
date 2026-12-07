@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script>(function(){document.documentElement.classList.remove('theme-light');document.documentElement.style.colorScheme='dark';try{sessionStorage.removeItem('lucy.theme');}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#050710" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
+<link rel="icon" href="favicon.ico?v=4" sizes="32x32" />
+<link rel="icon" type="image/png" href="favicon.png?v=4" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" />
+<title>lock in | Lucy Liu</title>
+<link rel="canonical" href="https://lucyliu.xyz/lock-in.html" />
+<meta name="description" content="lock in: a Mac menu bar study timer with an orb that gets mad when the webcam sees you on your phone. Redesigned after five playtests." />
+<meta property="og:title" content="lock in | Lucy Liu" />
+<meta property="og:description" content="A Mac menu bar study timer with an orb that gets mad when the webcam sees you on your phone. Redesigned after five playtests." />
+<meta property="og:url" content="https://lucyliu.xyz/lock-in.html" />
+<meta property="og:image" content="https://lucyliu.xyz/assets/lock-in/og-cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://lucyliu.xyz/assets/lock-in/og-cover.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="colors_and_type.css?v=68" />
+<link rel="stylesheet" href="styles.css?v=224" />
+<!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
+<link rel="stylesheet" href="case-narrative.css?v=5" />
+<!-- This page only: the sneak peek is 9:16, so it stands beside the title in the hero instead of filling it
+     (Lucy, 2026-12-07: "Hero video = the 9:16 sneak peek"). On phones it sits under the title. -->
+<style>
+  .nr-hero.li-hero > .nr-col { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--nr-g); }
+  .nr .li-peek { margin: 0; }
+  .nr .li-peek video { width: auto; height: min(68vh, 68svh, 660px); aspect-ratio: 9 / 16; border-radius: 22px; background: var(--navy); box-shadow: 0 24px 80px rgba(5, 7, 16, .6); }
+  .nr .li-peek figcaption { margin-top: 12px; max-width: calc(min(68vh, 68svh, 660px) * 9 / 16); font: 400 14px/1.6 var(--font-body); color: var(--nr-dim); }
+  .nr-media figcaption.li-c { text-align: center; }
+  @media (max-width: 760px) {
+    .nr-hero.li-hero > .nr-col { grid-template-columns: 1fr; }
+    .nr .li-peek { justify-self: center; }
+    .nr .li-peek video { height: min(64vh, 64svh, 560px); }
+  }
+</style>
+<!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
+     [data-wordmark] logo. Same engine as the home nav and loader. -->
+<link rel="preload" href="assets/fonts/anybody-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="components/wordmark.js?v=2"></script>
+<!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
+<script defer src="components/site-header.js"></script>
+<script defer src="components/site-footer.js"></script>
+<!-- Only for the sneak peek (main[data-case-spreads] video[data-cx-film]): it plays itself, muted, 2 s after the page opens. -->
+<script defer src="components/case-spreads.js"></script>
+</head>
+<body data-persona-slug="lock-in">
+<a href="#main" class="skip-link">Skip to the case study</a>
+
+<header data-site-header></header>
+
+<main id="main" class="nr" data-case-spreads>
+
+  <header class="nr-hero li-hero" data-nr="hero">
+    <div class="nr-hero-bg"><img src="assets/lock-in/hero.webp" width="1440" height="960" decoding="async" fetchpriority="high" alt=""></div>
+    <div class="nr-col">
+      <div>
+        <h1 class="nr-title">Designing a study timer that notices when you drift</h1>
+        <p class="nr-proof"><strong>Redesigned after five playtests</strong>, and the timer I've studied with for the last two weeks.</p>
+        <a class="nr-go" href="#li-tests"><span aria-hidden="true">↓</span> See what the playtests found</a>
+      </div>
+      <figure class="li-peek" id="li-peek">
+        <!-- Plays itself, muted, 2 s after the page opens while it is on screen; never under reduced motion (case-spreads.js). The film has no sound. -->
+        <video data-cx-film="auto" muted controls playsinline preload="none" width="720" height="1280" poster="assets/lock-in/sneak-peek.webp" aria-label="29-second lock in sneak peek, no sound" aria-describedby="li-peek-cap">
+          <source src="assets/lock-in/sneak-peek.mp4" type="video/mp4">
+          <a href="assets/lock-in/sneak-peek.mp4">Watch the lock in sneak peek</a>.
+        </video>
+        <figcaption id="li-peek-cap">The 29-second sneak peek, no sound: the orb catches my phone, reads what's due, and asks why when I say not now.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section class="nr-col nr-sec nr-over" data-nr="over" aria-labelledby="li-over-h">
+    <h2 class="nr-h" id="li-over-h">Overview</h2>
+    <p class="nr-lead">lock in started as a plan Braxton Hauw and I came up with together. We both had trouble staying focused alone, and we wanted to study together and talk on our breaks, so I made us a shared pomodoro timer. Then I kept building: an orb that gets mad when the webcam sees me on my phone, nudges that offer a round when I'm free, and connections to my due-today planner. I have ADHD, and I shaped it around how I study. It lives in the Mac menu bar.</p>
+    <p class="nr-lead">To teach the camera what studying looks like, I built a small recorder that filmed me while I studied and saved a photo every 5 minutes. It collected pictures of me studying, on my phone and away from my desk in my dorm, at 370 Jay St, in Bobst and in other dorms, so the camera saw different rooms and lighting. I sorted them into those three groups, trained the model in Teachable Machine and brought it into the app with Core ML.</p>
+    <dl class="nr-facts">
+      <div><dt>My role</dt><dd>Design<br>Swift build<br>Camera model<br>User testing</dd></div>
+      <div><dt>Tools</dt><dd>Figma, FigJam<br>Swift, SwiftUI, Metal<br>Teachable Machine, Core ML<br>Claude Code</dd></div>
+      <div><dt>Year</dt><dd>2026<br>In progress<br>Mac download coming soon</dd></div>
+    </dl>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="prob" aria-labelledby="li-prob-h">
+    <h2 class="nr-h" id="li-prob-h">Problems and goals</h2>
+    <p class="nr-lead">I stopped using my own pomodoro timer for three reasons.</p>
+    <ul class="nr-three">
+      <li><h3><span class="nr-was">Blind</span><span class="nr-to" aria-hidden="true">→</span>Aware</h3><p>When I got up for water or picked up my phone, the timer kept counting, so the time was wrong and pausing by hand was one more chore. <strong>Goal:</strong> notice when I leave or drift, without a button.</p></li>
+      <li><h3><span class="nr-was">Forgotten</span><span class="nr-to" aria-hidden="true">→</span>Due today</h3><p>I forget homework, and I had learned to ignore the weekly calendar reminder for every assignment. <strong>Goal:</strong> show what's due, pulled from where my homework already lives.</p></li>
+      <li><h3><span class="nr-was">Ignored</span><span class="nr-to" aria-hidden="true">→</span>Asked</h3><p>My first "want to study?" pill was easy to wave away: I took 3 of 46 offers in my own log, and each no taught the app nothing. <strong>Goal:</strong> offer at the right moment, and learn from every no.</p></li>
+    </ul>
+    <p class="nr-hmw">How might a study timer <mark>help without nagging</mark>?</p>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" id="li-tests" aria-labelledby="li-tests-h">
+    <h2 class="nr-h" id="li-tests-h">Five playtests showed the camera scolding people for studying</h2>
+    <p class="nr-lead">I put the app in front of five testers (T1 to T5) early. A task page walked each one through steps on paper, on screen and on their phone, and every step named where their eyes should be, so I could score what the app decided.</p>
+    <div class="nr-media">
+      <figure><img src="assets/lock-in/test-task.webp" width="1200" height="940" loading="lazy" decoding="async" alt="The playtest task page: a step called Crack the code, labelled Eyes on paper, with a coded word to decode in a notebook, an answer field and a Next step button. Step 3 of 7."><figcaption class="li-c">The task page. "Eyes on paper" is the label I scored the camera against.</figcaption></figure>
+    </div>
+    <ul class="nr-three">
+      <li><h3>It caught phones fast.</h3><p>In the three sessions with a phone step, the orb spotted the phone in 5 to 10 seconds.</p></li>
+      <li><h3>It also caught people studying.</h3><p>Across T3 to T5, the app called 14% of working time "phone" (82 of 600 seconds), mostly heads down over a notebook. Once, the orb went fully mad at someone doing what the task asked.</p></li>
+      <li><h3>Testers wanted it anyway.</h3><p>4 of 5 said they would use it, and all five asked how I made the orb. Three paused after setup, unsure it had worked.</p></li>
+    </ul>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-orb-h">
+    <h2 class="nr-h" id="li-orb-h">The timer is a creature, so a nudge feels like a face</h2>
+    <p class="nr-lead">You tune out a number in the menu bar. A frosted orb with a face is harder to ignore: it stays calm while you focus, leans in when you pick up your phone, turns red and spiky if you keep scrolling, and wonders where you went when you leave. I mocked up each screen in HTML first, then built it in Swift and checked the two side by side.</p>
+    <div class="nr-media nr-grid3 nr-grid4 nr-phones">
+      <figure><img src="assets/lock-in/face-focus.webp" width="640" height="800" loading="lazy" decoding="async" alt="The lock in panel while focusing: a calm, iridescent orb with two tall eyes above 18:42 and Focus · Math"><figcaption class="li-c">Focus</figcaption></figure>
+      <figure><img src="assets/lock-in/face-phone.webp" width="640" height="800" loading="lazy" decoding="async" alt="The panel when the phone appears: the orb's eyes widen into two bars, and the label reads Phone · 6s"><figcaption class="li-c">Phone</figcaption></figure>
+      <figure><img src="assets/lock-in/face-angry.webp" width="640" height="800" loading="lazy" decoding="async" alt="The panel when the countdown runs out: the orb is red and spiky on a pink-tinted card, and the label reads Put the phone down"><figcaption class="li-c">Mad</figcaption></figure>
+      <figure><img src="assets/lock-in/face-away.webp" width="640" height="800" loading="lazy" decoding="async" alt="The panel when you leave the desk: a faded orb with a question mark, and the label reads Away"><figcaption class="li-c">Away</figcaption></figure>
+    </div>
+    <div class="nr-media">
+      <figure><img src="assets/lock-in/mockup-vs-build.webp" width="1400" height="797" loading="lazy" decoding="async" alt="Two focus panels side by side, nearly identical: on the left the HTML mockup, on the right the app built in Swift, each with the orb, 18:42, Focus · Math and the pause, +5 min and stop buttons"><figcaption class="li-c">Left: the HTML mockup. Right: the built app, rendered from Swift.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-sure-h">
+    <h2 class="nr-h" id="li-sure-h">I made the orb wait until it’s sure before it gets mad</h2>
+    <p class="nr-lead">Head down over a notebook looks like head down over a phone. And a rule I added that same afternoon, trusting "phone" whenever a hand showed, fired each time a tester doodled. I tried more data first: 1,114 labelled photos from six people. No new model beat the old one, and retraining on whole frames learned people's rooms instead of their posture. So I changed the rule around the model: the camera has to be 90% sure for 2.5 seconds straight, the hand rule is gone, and the orb pops out of the menu bar with 5 seconds left, before it turns red. Once it has caught you, it remembers: put the phone down and the orb calms, but pick it back up within 6 seconds and 1 second of phone brings it back with your count carried on, so setting the phone down for a moment doesn't reset it.</p>
+    <div class="nr-media">
+      <figure><img src="assets/lock-in/threshold-chart.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Line chart of how sure the camera has to be before a frame counts as phone, from 30% to 100%. As the bar rises, phones caught falls slowly from 79% to 48%, and studying wrongly called phone falls from 13% to 3%. At a 50% majority vote: 74% caught, 10.5% false alarms. At 90%, the setting lock in uses: 65% caught, 5.8% false alarms."><figcaption class="li-c">Asking for 90% instead of a majority vote nearly halves false alarms. On the playtest recordings, the app still caught a phone in hand in about 6 to 14 seconds.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-why-h">
+    <h2 class="nr-h" id="li-why-h">Every “not now” asks why</h2>
+    <p class="nr-lead">Tap "not now" and the orb asks "why not?" with one-tap answers, from later today to tired. Each answer sets its own wait. Give the same answer at the same hour three weeks in a row, with the same calendar, and offers stop at that hour for two weeks. One-off no's don't count, nothing starts on its own, and about one day in five the offer rests, so I keep choosing to start.</p>
+    <div class="nr-media nr-grid3">
+      <figure><img src="assets/lock-in/offer-ask.webp" width="800" height="1000" loading="lazy" decoding="async" alt="An offer: the orb holds the words calc i? and 25 min · free till 4, with yes and not now buttons"><figcaption class="li-c">An offer, when I'm free.</figcaption></figure>
+      <figure><img src="assets/lock-in/offer-why.webp" width="800" height="1000" loading="lazy" decoding="async" alt="After not now, the orb asks why not? One tap. It teaches me when to ask. Buttons: later today, already did calc i, busy / in class, tired, not today"><figcaption class="li-c">One tap teaches it when to ask.</figcaption></figure>
+      <figure><img src="assets/lock-in/coming-up.webp" width="800" height="1000" loading="lazy" decoding="async" alt="The Coming up card, due soon tab, with demo data: Intro to Biology · lab 3 tomorrow, Calc I · homework 6 Thursday, Writing · essay draft Monday"><figcaption class="li-c">What's due, from every source.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-setup-h">
+    <h2 class="nr-h" id="li-setup-h">Setup borrows from Face ID</h2>
+    <p class="nr-lead">In onboarding, you teach the camera your own phone and desk in four poses, with a countdown and a chime between them. Testers needed more reassurance than I expected. One found the 5-second countdown too fast, so the first one now gives 10. Three paused after the last pose, so training now says "creating your model…" with a chasing ring, and the finish screen turns the orb into the checkmark.</p>
+    <div class="nr-media nr-grid3 nr-phones">
+      <figure><img src="assets/lock-in/setup-teach.webp" width="560" height="1120" loading="lazy" decoding="async" alt="Onboarding, level 1 of 4: a face outline in a ring of ticks, Hold your phone like you're scrolling, pose chips for phone, notes, typing and glance, and a progress bar"><figcaption class="li-c">Four poses, one at a time.</figcaption></figure>
+      <figure><img src="assets/lock-in/setup-building.webp" width="560" height="1120" loading="lazy" decoding="async" alt="Onboarding after the last pose: Almost there, creating your model…, all four poses ticked, the ring part-filled, and Your model unlocked"><figcaption class="li-c">Training shows it's working.</figcaption></figure>
+      <figure><img src="assets/lock-in/setup-done.webp" width="560" height="1120" loading="lazy" decoding="async" alt="The finish screen on a pink to blue gradient: the orb with a white checkmark on it, lock in knows you, and a next: your nudges button"><figcaption class="li-c">The orb becomes the checkmark.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-motion-h">
+    <h2 class="nr-h" id="li-motion-h">Motion says it when you're not looking</h2>
+    <p class="nr-lead">lock in sits in the menu bar while you work, so the orb has to read from the corner of your eye. Its anger ramps up over the 15-second phone countdown. An early tester kept missing breaks, so a calm full-screen bloom now ends each round. My first one was too busy; I tried four calmer, shorter versions and kept one.</p>
+    <div class="nr-media nr-2 nr-phones">
+      <figure><img src="assets/lock-in/face-break.webp" width="640" height="800" loading="lazy" decoding="async" alt="The panel on a break: a round, sleepy orb above 4:12 and Break · breathe out"><figcaption class="li-c">Break: breathe out.</figcaption></figure>
+      <figure><img src="assets/lock-in/face-done.webp" width="640" height="800" loading="lazy" decoding="async" alt="The panel when the session ends: the orb above the word done, 50 min focused, and go again and done buttons"><figcaption class="li-c">Done, 50 minutes focused.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="res" aria-labelledby="li-res-h">
+    <h2 class="nr-h" id="li-res-h">Results</h2>
+    <div class="nr-results">
+      <div class="nr-result">
+        <div><h3>I study with it.</h3><p>I've used it for two weeks to study for a weekly math quiz, and it works for me. That's my own report, without before and after numbers.</p></div>
+      </div>
+      <div class="nr-result">
+        <div><h3>4 of 5 testers would use it.</h3><p>The app is built and its self-tests pass. A signed Mac download is coming soon.</p></div>
+      </div>
+      <div class="nr-result">
+        <div><h3>Retest next.</h3><p>I chose the 90% rule on labelled data, and it hasn't met new testers yet. Next I'll re-run the same task list. The target: under 5% of working time called "phone", and zero times the orb goes mad at someone working.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nr-col nr-sec" data-nr="learn" aria-labelledby="li-learn-h">
+    <h2 class="nr-h" id="li-learn-h">What I learned</h2>
+    <ul class="nr-three">
+      <li><h3>New interfaces need reassurance.</h3><p>Testers stalled at any step that didn't answer back. Sound, a Face ID style flow and visible progress gave them that answer.</p></li>
+      <li><h3>Every fix needs a second check.</h3><p>The hand rule fixed a miss for me and caused false alarms for someone else. Now I check each rule against labelled data: what else does this match?</p></li>
+      <li><h3>Start with how other people study.</h3><p>I built from my own habits. Next time I'd start with research on how other people study, and test with them sooner.</p></li>
+    </ul>
+  </section>
+
+  <section class="nr-col nr-credit" data-nr="credit" aria-labelledby="li-credit-h">
+    <h2 class="nr-h" id="li-credit-h">Credits</h2>
+    <p>Idea: Lucy Liu &amp; Braxton Hauw · Design &amp; build: Lucy Liu</p>
+  </section>
+
+  <nav class="nr-col nr-next" data-nr="next" aria-label="Next project">
+    <p class="nr-next-k">Next project</p>
+    <a class="nr-next-link" href="case-study.html">Driftwood <span aria-hidden="true">→</span></a>
+    <p>An AI-literacy game. Grow a garden with AI animal helpers and catch the moment their advice goes wrong.</p>
+  </nav>
+
+</main>
+
+<footer data-site-footer></footer>
+
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script>/* edit-mode loader: press E (localhost or ?edit only) */if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==="file:"||/[?\&]edit(=|\&|$)/.test(location.search)){var s=document.createElement("script");s.src="edit-mode.js";document.body.appendChild(s)}</script>
+</body>
+</html>

@@ -27,6 +27,7 @@
     ] },
     { label: 'Selected work', links: [
       { text: 'Chance AI', href: 'chance-ai.html' },
+      { text: 'lock in', href: 'lock-in.html' },
       { text: 'Driftwood', href: 'case-study.html' },
       { text: 'HabitaBull Lifting', href: 'habitabull.html' },
       { text: 'Magnet Fishing', href: 'magnet-fishing.html' },
