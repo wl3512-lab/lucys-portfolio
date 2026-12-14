@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="colors_and_type.css?v=68" />
 <link rel="stylesheet" href="styles.css?v=224" />
 <!-- The narrative layout (after aaronjames.design, 2026-11-28): see the header of case-narrative.css. -->
-<link rel="stylesheet" href="case-narrative.css?v=5" />
+<link rel="stylesheet" href="case-narrative.css?v=6" />
 <!-- This page only: the sneak peek is 9:16, so it stands beside the title in the hero instead of filling it
      (Lucy, 2026-12-07: "Hero video = the 9:16 sneak peek"). On phones it sits under the title. -->
 <style>
@@ -65,12 +65,12 @@
         <a class="nr-go" href="#li-tests"><span aria-hidden="true">↓</span> See what the playtests found</a>
       </div>
       <figure class="li-peek" id="li-peek">
-        <!-- Plays itself, muted, 2 s after the page opens while it is on screen; never under reduced motion (case-spreads.js). The film has no sound. -->
-        <video data-cx-film="auto" muted controls playsinline preload="none" width="720" height="1280" poster="assets/lock-in/sneak-peek.webp" aria-label="29-second lock in sneak peek, no sound" aria-describedby="li-peek-cap">
-          <source src="assets/lock-in/sneak-peek.mp4" type="video/mp4">
-          <a href="assets/lock-in/sneak-peek.mp4">Watch the lock in sneak peek</a>.
+        <!-- Plays itself, muted, 2 s after the page opens while it is on screen; never under reduced motion (case-spreads.js). The teaser has sound: unmute with the controls (Lucy, 2026-12-14: replaced the sneak peek with the teaser). -->
+        <video data-cx-film="auto" muted controls playsinline preload="none" width="720" height="1280" poster="assets/lock-in/sneak-peek.webp?v=20261214" aria-label="30-second lock in teaser" aria-describedby="li-peek-cap">
+          <source src="assets/lock-in/sneak-peek.mp4?v=20261214" type="video/mp4">
+          <a href="assets/lock-in/sneak-peek.mp4">Watch the lock in teaser</a>.
         </video>
-        <figcaption id="li-peek-cap">The 29-second sneak peek, no sound: the orb catches my phone, reads what's due, and asks why when I say not now.</figcaption>
+        <figcaption id="li-peek-cap">The 30-second teaser: lock in reads my calendars and what's due, offers a round when I'm free, and notices when I walk away or pick up my phone.</figcaption>
       </figure>
     </div>
   </header>
@@ -90,9 +90,9 @@
     <h2 class="nr-h" id="li-prob-h">Problems and goals</h2>
     <p class="nr-lead">I stopped using my own pomodoro timer for three reasons.</p>
     <ul class="nr-three">
-      <li><h3><span class="nr-was">Blind</span><span class="nr-to" aria-hidden="true">→</span>Aware</h3><p>When I got up for water or picked up my phone, the timer kept counting, so the time was wrong and pausing by hand was one more chore. <strong>Goal:</strong> notice when I leave or drift, without a button.</p></li>
-      <li><h3><span class="nr-was">Forgotten</span><span class="nr-to" aria-hidden="true">→</span>Due today</h3><p>I forget homework, and I had learned to ignore the weekly calendar reminder for every assignment. <strong>Goal:</strong> show what's due, pulled from where my homework already lives.</p></li>
-      <li><h3><span class="nr-was">Ignored</span><span class="nr-to" aria-hidden="true">→</span>Asked</h3><p>My first "want to study?" pill was easy to wave away: I took 3 of 46 offers in my own log, and each no taught the app nothing. <strong>Goal:</strong> offer at the right moment, and learn from every no.</p></li>
+      <li><h3>The timer kept counting when I left my desk.</h3><p>When I got up for water or picked up my phone, the timer kept counting, so the time was wrong and pausing by hand was one more chore. <strong>Goal:</strong> notice when I leave or drift, without a button.</p></li>
+      <li><h3>I forgot homework and ignored the weekly reminders.</h3><p>I forget homework, and I had learned to ignore the weekly calendar reminder for every assignment. <strong>Goal:</strong> show what's due, pulled from where my homework already lives.</p></li>
+      <li><h3>I turned down 43 of 46 offers to study.</h3><p>My first "want to study?" pill was easy to wave away: I took 3 of 46 offers in my own log, and each no taught the app nothing. <strong>Goal:</strong> offer at the right moment, and learn from every no.</p></li>
     </ul>
     <p class="nr-hmw">How might a study timer <mark>help without nagging</mark>?</p>
   </section>
@@ -111,7 +111,7 @@
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-orb-h">
-    <h2 class="nr-h" id="li-orb-h">The timer is a creature, so a nudge feels like a face</h2>
+    <h2 class="nr-h" id="li-orb-h">The timer is an orb with a face, because people tune out a number</h2>
     <p class="nr-lead">You tune out a number in the menu bar. A frosted orb with a face is harder to ignore: it stays calm while you focus, leans in when you pick up your phone, turns red and spiky if you keep scrolling, and wonders where you went when you leave. I mocked up each screen in HTML first, then built it in Swift and checked the two side by side.</p>
     <div class="nr-media nr-grid3 nr-grid4 nr-phones">
       <figure><img src="assets/lock-in/face-focus.webp" width="640" height="800" loading="lazy" decoding="async" alt="The lock in panel while focusing: a calm, iridescent orb with two tall eyes above 18:42 and Focus · Math"><figcaption class="li-c">Focus</figcaption></figure>
@@ -126,14 +126,14 @@
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-sure-h">
     <h2 class="nr-h" id="li-sure-h">I made the orb wait until it’s sure before it gets mad</h2>
-    <p class="nr-lead">Head down over a notebook looks like head down over a phone. And a rule I added that same afternoon, trusting "phone" whenever a hand showed, fired each time a tester doodled. I tried more data first: 1,114 labelled photos from six people. No new model beat the old one, and retraining on whole frames learned people's rooms instead of their posture. So I changed the rule around the model: the camera has to be 90% sure for 2.5 seconds straight, the hand rule is gone, and the orb pops out of the menu bar with 5 seconds left, before it turns red. Once it has caught you, it remembers: put the phone down and the orb calms, but pick it back up within 6 seconds and 1 second of phone brings it back with your count carried on, so setting the phone down for a moment doesn't reset it.</p>
+    <p class="nr-lead">Head down over a notebook looks like head down over a phone. And a rule I added that same afternoon, trusting "phone" whenever a hand showed, fired each time a tester doodled. I tried more data first: 1,114 labelled photos from six people. No new model beat the old one, and retraining on whole frames learned people's rooms instead of their posture. So I changed the rule around the model: the camera has to be 90% sure for 2.5 seconds straight, the hand rule is gone, and the orb pops out of the menu bar with 5 seconds left, before it turns red. Once it has caught you, it remembers: put the phone down and the orb calms, but pick it back up within 6 seconds and 1.5 seconds of phone brings it back with your count carried on, so setting the phone down for a moment doesn't reset it.</p>
     <div class="nr-media">
       <figure><img src="assets/lock-in/threshold-chart.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="Line chart of how sure the camera has to be before a frame counts as phone, from 30% to 100%. As the bar rises, phones caught falls slowly from 79% to 48%, and studying wrongly called phone falls from 13% to 3%. At a 50% majority vote: 74% caught, 10.5% false alarms. At 90%, the setting lock in uses: 65% caught, 5.8% false alarms."><figcaption class="li-c">Asking for 90% instead of a majority vote nearly halves false alarms. On the playtest recordings, the app still caught a phone in hand in about 6 to 14 seconds.</figcaption></figure>
     </div>
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-why-h">
-    <h2 class="nr-h" id="li-why-h">Every “not now” asks why</h2>
+    <h2 class="nr-h" id="li-why-h">When you say “not now”, the orb asks why and waits</h2>
     <p class="nr-lead">Tap "not now" and the orb asks "why not?" with one-tap answers, from later today to tired. Each answer sets its own wait. Give the same answer at the same hour three weeks in a row, with the same calendar, and offers stop at that hour for two weeks. One-off no's don't count, nothing starts on its own, and about one day in five the offer rests, so I keep choosing to start.</p>
     <div class="nr-media nr-grid3">
       <figure><img src="assets/lock-in/offer-ask.webp" width="800" height="1000" loading="lazy" decoding="async" alt="An offer: the orb holds the words calc i? and 25 min · free till 4, with yes and not now buttons"><figcaption class="li-c">An offer, when I'm free.</figcaption></figure>
@@ -143,7 +143,7 @@
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-setup-h">
-    <h2 class="nr-h" id="li-setup-h">Setup borrows from Face ID</h2>
+    <h2 class="nr-h" id="li-setup-h">Setup teaches the camera your phone and desk, like Face ID</h2>
     <p class="nr-lead">In onboarding, you teach the camera your own phone and desk in four poses, with a countdown and a chime between them. Testers needed more reassurance than I expected. One found the 5-second countdown too fast, so the first one now gives 10. Three paused after the last pose, so training now says "creating your model…" with a chasing ring, and the finish screen turns the orb into the checkmark.</p>
     <div class="nr-media nr-grid3 nr-phones">
       <figure><img src="assets/lock-in/setup-teach.webp" width="560" height="1120" loading="lazy" decoding="async" alt="Onboarding, level 1 of 4: a face outline in a ring of ticks, Hold your phone like you're scrolling, pose chips for phone, notes, typing and glance, and a progress bar"><figcaption class="li-c">Four poses, one at a time.</figcaption></figure>
@@ -153,7 +153,7 @@
   </section>
 
   <section class="nr-col nr-sec" data-nr="proc" aria-labelledby="li-motion-h">
-    <h2 class="nr-h" id="li-motion-h">Motion says it when you're not looking</h2>
+    <h2 class="nr-h" id="li-motion-h">The orb gets angrier on your phone, and a calm bloom marks each break</h2>
     <p class="nr-lead">lock in sits in the menu bar while you work, so the orb has to read from the corner of your eye. Its anger ramps up over the 15-second phone countdown. An early tester kept missing breaks, so a calm full-screen bloom now ends each round. My first one was too busy; I tried four calmer, shorter versions and kept one.</p>
     <div class="nr-media nr-2 nr-phones">
       <figure><img src="assets/lock-in/face-break.webp" width="640" height="800" loading="lazy" decoding="async" alt="The panel on a break: a round, sleepy orb above 4:12 and Break · breathe out"><figcaption class="li-c">Break: breathe out.</figcaption></figure>
@@ -171,7 +171,7 @@
         <div><h3>4 of 5 testers would use it.</h3><p>The app is built and its self-tests pass. A signed Mac download is coming soon.</p></div>
       </div>
       <div class="nr-result">
-        <div><h3>Retest next.</h3><p>I chose the 90% rule on labelled data, and it hasn't met new testers yet. Next I'll re-run the same task list. The target: under 5% of working time called "phone", and zero times the orb goes mad at someone working.</p></div>
+        <div><h3>Next I’ll retest the camera rule with new testers.</h3><p>I chose the 90% rule on labelled data, and it hasn't met new testers yet. Next I'll re-run the same task list. The target: under 5% of working time called "phone", and zero times the orb goes mad at someone working.</p></div>
       </div>
     </div>
   </section>
