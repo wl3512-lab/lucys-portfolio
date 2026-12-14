@@ -9,10 +9,10 @@
 <link rel="icon" href="favicon.ico?v=4" sizes="32x32" />
 <link rel="icon" type="image/png" href="favicon.png?v=4" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" />
-<title>Demon Nights: VJ Residency | Lucy Liu</title>
-<meta name="description" content="Demon Nights: I build and operate TouchDesigner visuals for the ceiling above the dance floor at Maison Nur in New York." />
-<meta property="og:title" content="Demon Nights: VJ Residency | Lucy Liu" />
-<meta property="og:description" content="Demon Nights: I build and operate TouchDesigner visuals for the ceiling above the dance floor at Maison Nur in New York." />
+<title>Live Visuals: Demon Nights and audio-reactive studies | Lucy Liu</title>
+<meta name="description" content="Live Visuals: I build and operate TouchDesigner visuals for Demon Nights at Maison Nur in New York, and seven audio-reactive studies that map bass, percussion, and frequency bands to shape, color, and motion." />
+<meta property="og:title" content="Live Visuals: Demon Nights and audio-reactive studies | Lucy Liu" />
+<meta property="og:description" content="Live Visuals: I build and operate TouchDesigner visuals for Demon Nights at Maison Nur in New York, and seven audio-reactive studies that map bass, percussion, and frequency bands to shape, color, and motion." />
 <meta property="og:url" content="https://lucyliu.xyz/live-visuals-nyc.html" />
 <meta property="og:image" content="https://lucyliu.xyz/assets/og-cover-curious-2026-11-26.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -48,7 +48,7 @@ a { color: inherit; text-decoration: none; }
 .ar-footer-label { font-family: var(--font-code); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg3); }
 .cs-footer { padding: 28px 0; border-top: 1px solid var(--border); font-family: var(--font-code); font-size: 11px; letter-spacing: 0.1em; color: var(--fg3); text-align: center; }
 </style>
-<link rel="stylesheet" href="project-templates.css?v=7" />
+<link rel="stylesheet" href="project-templates.css?v=8" />
 <link rel="stylesheet" href="case-mobile.css?v=1" />
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
@@ -57,11 +57,62 @@ a { color: inherit; text-decoration: none; }
 <!-- The shared header and footer (Lucy, 2026-10-31): home's header and menu, and one contact strip. -->
 <script defer src="components/site-header.js"></script>
 <script defer src="components/site-footer.js"></script>
-<!-- On his screen: the home page's screening room (hero-room.js + projection-room.js, unchanged) and the
-     channel list, picture and shutter (his-screen.js). -->
-<script defer src="components/hero-room.js"></script>
-<script defer src="components/projection-room.js"></script>
-<script defer src="components/his-screen.js"></script>
+<!-- Preview covers: each plays muted on hover and rests on its poster (components/cover-reel.js). -->
+<script defer src="components/cover-reel.js"></script>
+<style>
+/* Live Visuals as cover cards (Lucy, 2026-12-14): the look of the home page's Selected work. */
+.lv-group { display: grid; gap: 14px; }
+.lv-k { margin: 0; font: 400 12px/1 var(--font-code); letter-spacing: .14em; text-transform: uppercase; color: var(--fg3); }
+.lv-grid { display: grid; gap: 14px; }
+.lv-grid-live { grid-template-columns: minmax(0, 9fr) minmax(0, 25fr); height: clamp(420px, 44vw, 600px); }
+.lv-grid-studies { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 15vw, 210px); }
+.lv-big { grid-column: span 2; grid-row: span 2; }
+.lv-half { grid-column: span 2; }
+.lv-card { position: relative; min-width: 0; min-height: 0; }
+.lv-open { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: block; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #0b0f1e; outline-offset: 3px; transition: transform .5s var(--ease-out-expo); }
+.lv-open:focus-visible { outline: 2px solid var(--accent); }
+.lv-media, .lv-media video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.lv-media video { transition: transform .8s var(--ease-out-expo); }
+.lv-open:hover .lv-media video, .lv-open:focus-visible .lv-media video { transform: scale(1.03); }
+.lv-open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,7,16,.82), rgba(5,7,16,0) 48%); pointer-events: none; }
+.lv-cap { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.lv-cap strong { font: 400 clamp(20px, 2.2vw, 32px)/1.05 var(--font-display); letter-spacing: -.02em; color: #fff; }
+.lv-cap em { font-style: normal; font: 400 13px/1.3 var(--font-body); color: rgba(255,255,255,.82); text-align: right; }
+.lv-tall .lv-cap { flex-direction: column; align-items: flex-start; gap: 6px; }
+.lv-tall .lv-cap em { text-align: left; }
+.lv-grid-studies .lv-card:not(.lv-big) .lv-cap strong { font-size: clamp(17px, 1.5vw, 22px); }
+.lv-grid-studies .lv-card:not(.lv-big) .lv-cap em { display: none; }
+@media (max-width: 760px) {
+  .lv-grid-live { grid-template-columns: 1fr; height: auto; }
+  .lv-grid-live .lv-tall { aspect-ratio: 9 / 16; max-height: 70vh; }
+  .lv-grid-live .lv-wide { aspect-ratio: 16 / 9; }
+  .lv-grid-studies { grid-template-columns: 1fr 1fr; grid-auto-rows: 120px; }
+  .lv-half { grid-column: span 1; }
+}
+@media (prefers-reduced-motion: reduce) { .lv-open, .lv-media video { transition: none; } .lv-open:hover .lv-media video { transform: none; } }
+/* the window */
+.lv-dlg { margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: #0a0e1c; color: var(--fg1); width: min(1080px, 94vw); max-height: 92vh; }
+.lv-dlg::backdrop { background: rgba(3,4,10,.78); backdrop-filter: blur(6px); }
+.lv-dlg-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; padding: 24px; max-height: 92vh; overflow: auto; }
+.lv-dlg-media { display: grid; gap: 10px; align-content: start; }
+.lv-dlg-media video { width: 100%; max-height: 78vh; display: block; border-radius: 8px; background: #000; }
+.lv-dlg-media.lv-pair { grid-template-columns: 1fr 1fr; }
+.lv-dlg-media figure { margin: 0; display: grid; gap: 6px; }
+.lv-dlg-media figcaption { font: 400 12px/1 var(--font-code); color: var(--fg3); }
+.lv-dlg-text { display: grid; gap: 10px; align-content: start; padding-top: 34px; font: 400 15px/1.6 var(--font-body); color: var(--fg2); }
+.lv-dlg-text h2 { margin: 0; font: 400 clamp(26px, 3vw, 38px)/1.05 var(--font-display); letter-spacing: -.02em; color: var(--fg1); }
+.lv-dlg-by { color: var(--accent); font-size: 14px; }
+.lv-dlg-info { display: grid; gap: 12px; }
+.lv-dlg-info details summary { cursor: pointer; color: var(--accent); font: 400 13px/1.4 var(--font-code); }
+.lv-dlg-info details[open] > * + * { margin-top: 10px; }
+.lv-dlg-info img { max-width: 100%; height: auto; border-radius: 6px; display: block; }
+.lv-dlg-info ol { padding-left: 18px; font: 400 12px/1.7 var(--font-code); }
+.lv-dlg-info b, .lv-dlg-info .ps-chain-k { color: var(--fg1); }
+.lv-dlg-info figcaption { font: 400 12px/1.5 var(--font-code); color: var(--fg3); margin-top: 6px; }
+.lv-close { all: unset; cursor: pointer; position: absolute; top: 18px; right: 20px; z-index: 2; font: 400 13px/1 var(--font-code); color: var(--fg2); padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.lv-close:hover, .lv-close:focus-visible { color: var(--fg1); border-color: var(--accent); }
+@media (max-width: 760px) { .lv-dlg-in { grid-template-columns: 1fr; padding: 16px; } .lv-dlg-text { padding-top: 0; } .lv-dlg-media video { max-height: 60vh; } }
+</style>
 <!-- the loading screen (components/page-loader.js): the home page's spotlight, from the first paint; never without scripts -->
 <link rel="stylesheet" href="intro-reel.css?v=11" />
 <noscript><style>#ll-loader { display: none !important; }</style></noscript>
@@ -79,14 +130,14 @@ a { color: inherit; text-decoration: none; }
 <!-- NAV -->
 <header data-site-header></header>
 
-<main id="main" class="pt-page ps-page">
+<main id="main" class="pt-page lv-page">
   <div class="pt-wrap">
 
     <header class="pt-hero">
       <div class="pt-hero-l">
         <p class="pt-eyebrow"><img src="assets/icons/touchdesigner.png" alt="" aria-hidden="true" width="224" height="224" />TouchDesigner · live · NYC</p>
-        <h1 class="pt-title">Demon Nights</h1>
-        <p class="pt-status" aria-label="status: currently running">Ongoing · Thursdays, 11pm to 4am</p>
+        <h1 class="pt-title">Live Visuals</h1>
+        <p class="pt-status">Demon Nights: Thursdays, 11pm to 4am · Seven studies</p>
       </div>
       <figure class="pt-shot">
         <img src="assets/live-visuals-nyc/diablo-maison-nur.webp" width="360" height="480" alt="Diablo at the decks at Maison Nur, seen from behind, under a disco ball and purple light, with a framed portrait on the wall beside him." />
@@ -94,90 +145,119 @@ a { color: inherit; text-decoration: none; }
       </figure>
     </header>
 
-    <!-- The clips play on his screen. The channel list picks one; the panel beside it holds its words. -->
-    <section class="ps-main" data-his-screen data-noun="Clip" aria-label="The clips, on his screen">
-      <div class="ps-room" style="--room-phone: 3 / 4">
-        <div class="pr-world">
-          <canvas class="pr-room" aria-hidden="true"></canvas>
-          <div class="pr-screen ps-screen">
-            <div class="ps-film"><img class="ps-picture" src="assets/live-visuals-nyc/live-av-1-poster.jpg" alt="Live audio-reactive generative visuals projected on the ceiling at Demon Nights, Maison Nur, 217 Bowery NYC" width="720" height="1280" /></div>
-            <span class="ps-osd" aria-hidden="true"></span>
-          </div>
-          <canvas class="pr-foreground" aria-hidden="true"></canvas>
-        </div>
-      </div>
-
-      <div class="ps-side">
-        <div class="ps-now">
-          <article class="ps-panel" id="ps-panel-0" role="tabpanel" aria-labelledby="ps-ch-0" tabindex="0" data-piece="live-av-1"
-            data-video="assets/live-visuals-nyc/live-av-1.mp4" data-poster="assets/live-visuals-nyc/live-av-1-poster.jpg" data-w="720" data-h="1280"
-            data-label="Live audio-reactive generative visuals projected on the ceiling at Demon Nights, Maison Nur, 217 Bowery NYC">
-            <p class="ps-now-k"><b>CH 01</b> Now showing</p>
-            <h2>How it works</h2>
-            <p class="ps-by">Diablo + friends</p>
-            <p class="ps-desc">Every Thursday I build the visuals from scratch in TouchDesigner and run them live across the full ceiling above the dance floor. They react to frequency bands, percussive hits, and how hard the room is going. I wrote and operate the whole network myself.</p>
-            <details class="ps-more">
+    <!-- Live Visuals, redesigned (Lucy, 2026-12-14: "clean like standout work with preview covers"; "merge 1-5 videos"):
+         cover cards like the home page's Selected work. Each cover plays muted on hover (cover-reel.js); a click opens it
+         with sound, full length where there is one, and its words. Clips 01 to 05 are one reel now, live-sets.mp4. -->
+    <section class="lv-group" aria-labelledby="lv-live-h">
+      <h2 class="lv-k" id="lv-live-h">Live</h2>
+      <div class="lv-grid lv-grid-live">
+        <article class="lv-card lv-tall" data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/live-visuals-nyc/live-sets.mp4" data-title="The live sets" data-by="Diablo + friends, Miik" data-poster="assets/live-visuals-nyc/live-sets-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/live-visuals-nyc/live-sets-poster.jpg" src="assets/live-visuals-nyc/live-sets-preview.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>The live sets</strong><em>Diablo + friends, Miik</em></span>
+            <span class="visually-hidden">Watch The live sets with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">Every Thursday I build the visuals from scratch in TouchDesigner and run them live across the full ceiling at Demon Nights, Diablo’s residency at Maison Nur. They react to frequency bands, percussive hits, and how hard the room is going. The last part is my runner study, performed live behind Miik’s final set. This cut joins the set, mid-night, the drop and a close-up.</p>
+<details class="ps-more">
               <summary>Read more</summary>
               <p>TouchDesigner reads a live audio device feed and splits it into frequency bands: kick, low, mid, and high. Each band drives a different visual parameter. Every song hits differently, though; some tracks have a soft kick, others compress the highs, some run loud all night. So through the set I tune the detection thresholds by hand in real time, raising the kick floor so a quiet track still triggers geometry, pulling back the mid sensitivity when a dense mix starts firing everything at once. If the audio isn't being read cleanly, the visuals fall apart, so that calibration never stops.</p>
-            </details>
-          </article>
-          <article class="ps-panel" id="ps-panel-1" role="tabpanel" aria-labelledby="ps-ch-1" tabindex="0" data-piece="live-av-2" hidden
-            data-video="assets/live-visuals-nyc/live-av-2.mp4" data-poster="assets/live-visuals-nyc/live-av-2-poster.jpg" data-w="720" data-h="1280"
-            data-label="Second clip: live audio-reactive visuals at Demon Nights, the crowd on the dance floor below">
-            <p class="ps-now-k"><b>CH 02</b> Now showing</p>
-            <h2>The set, mid-night</h2>
-            <p class="ps-by">Diablo + friends</p>
-            <p class="ps-desc">The system ran the whole set, changing as each section of music changed. This clip is from the mid-point, with the crowd on the dance floor below and the ceiling lit up overhead.</p>
-          </article>
-          <article class="ps-panel" id="ps-panel-2" role="tabpanel" aria-labelledby="ps-ch-2" tabindex="0" data-piece="live-av-3" hidden
-            data-video="assets/live-visuals-nyc/live-av-3.mp4" data-poster="assets/live-visuals-nyc/live-av-3-poster.jpg" data-w="720" data-h="1280"
-            data-label="Third clip: live audio-reactive visuals at the drop, Demon Nights">
-            <p class="ps-now-k"><b>CH 03</b> Now showing</p>
-            <h2>The drop</h2>
-            <p class="ps-by">Diablo + friends</p>
-            <p class="ps-desc">The drop is where the system hits hardest: parameters pegged to low-frequency amplitude slam to full scale and release with the tail, so from the dance floor you feel it before you read it.</p>
-          </article>
-          <article class="ps-panel" id="ps-panel-3" role="tabpanel" aria-labelledby="ps-ch-3" tabindex="0" data-piece="live-av-4" hidden
-            data-video="assets/live-visuals-nyc/live-av-4.mp4" data-poster="assets/live-visuals-nyc/live-av-4-poster.jpg" data-w="720" data-h="1280"
-            data-label="Close-up of generative visuals at Demon Nights">
-            <p class="ps-now-k"><b>CH 04</b> Now showing</p>
-            <h2>Close up</h2>
-            <p class="ps-by">Diablo + friends</p>
-            <p class="ps-desc">The geometry up close: particle systems and feedback loops that look like texture from the dance floor. At this angle you can see how the whole composition is built.</p>
-          </article>
-          <div class="ps-acts">
-            <button type="button" class="ps-btn ps-play" data-on="false">Play</button>
-            <button type="button" class="ps-btn ps-sound" aria-haspopup="dialog">Watch with sound</button>
-          </div>
-          <p class="ps-live visually-hidden" aria-live="polite" aria-atomic="true"></p>
-        </div>
-
-        <div class="ps-remote">
-          <div class="ps-remote-top"><span class="ps-ir" aria-hidden="true"></span><p class="ps-count">04 clips</p></div>
-          <button type="button" class="ps-next">
-            <svg viewBox="0 0 15 9" aria-hidden="true"><path fill="#213452" d="M6 0h3v1h-3zM4 1h2v1h-2zM9 1h2v1h-2zM2 2h2v1h-2zM11 2h2v1h-2zM1 3h1v1h-1zM13 3h1v1h-1zM0 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM13 5h1v1h-1zM2 6h2v1h-2zM11 6h2v1h-2zM4 7h2v1h-2zM9 7h2v1h-2zM6 8h3v1h-3z"/><path fill="#5283cc" d="M6 1h3v1h-3zM8 2h2v1h-2zM8 3h2v1h-2zM5 4h5v1h-5zM5 5h2v1h-2zM5 6h5v1h-5zM6 7h3v1h-3z"/><path fill="#ced6fc" d="M4 2h4v1h-4zM4 3h4v1h-4z"/><path fill="#66a3ff" d="M10 2h1v1h-1zM10 3h3v1h-3zM10 4h4v1h-4zM11 5h2v1h-2zM10 6h1v1h-1z"/><path fill="#3f659e" d="M2 3h2v1h-2zM1 4h4v1h-4zM2 5h3v1h-3zM4 6h1v1h-1z"/><path fill="#94a1ff" d="M7 5h4v1h-4z"/></svg>
-            <span>Next clip</span>
+            </details></div>
+        </article>
+        <article class="lv-card lv-wide" data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/live-visuals-nyc/miik-final-2-full.mp4" data-title="The runner in red" data-by="Miik" data-poster="assets/live-visuals-nyc/miik-final-2-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/live-visuals-nyc/miik-final-2-poster.jpg" src="assets/live-visuals-nyc/miik-final-2.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>The runner in red</strong><em>Miik</em></span>
+            <span class="visually-hidden">Watch The runner in red with sound</span>
           </button>
-          <div class="ps-chs" role="tablist" aria-label="Demon Nights clips">
-            <button type="button" class="ps-ch" role="tab" id="ps-ch-0" aria-controls="ps-panel-0" aria-selected="true" tabindex="0"><span class="ps-n">01</span><span>How it works</span></button>
-            <button type="button" class="ps-ch" role="tab" id="ps-ch-1" aria-controls="ps-panel-1" aria-selected="false" tabindex="-1"><span class="ps-n">02</span><span>The set, mid-night</span></button>
-            <button type="button" class="ps-ch" role="tab" id="ps-ch-2" aria-controls="ps-panel-2" aria-selected="false" tabindex="-1"><span class="ps-n">03</span><span>The drop</span></button>
-            <button type="button" class="ps-ch" role="tab" id="ps-ch-3" aria-controls="ps-panel-3" aria-selected="false" tabindex="-1"><span class="ps-n">04</span><span>Close up</span></button>
-          </div>
-        </div>
+          <div class="lv-info" hidden><p class="ps-desc">Earlier in the same set, the runner came through in red. Both recordings are one tripod shot of the stage, so you can see the screen and the performers together.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="lv-group" aria-labelledby="lv-st-h">
+      <h2 class="lv-k" id="lv-st-h">Studies</h2>
+      <div class="lv-grid lv-grid-studies">
+        <article class="lv-card lv-big" data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/audio-reactive/you-know-you-like-it.mp4" data-title="You know you like it" data-by="DJ Snake" data-poster="assets/audio-reactive/you-know-you-like-it-poster.jpg" data-source="assets/audio-reactive/you-know-you-like-it-source.mp4" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/audio-reactive/you-know-you-like-it-poster.jpg" src="assets/audio-reactive/you-know-you-like-it.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>You know you like it</strong><em>DJ Snake</em></span>
+            <span class="visually-hidden">Watch You know you like it with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">I processed an AI-generated clip of a runner in TouchDesigner. I mapped the track’s energy to displacement and feedback, producing overlapping trails. The source plays beside it when you open it.</p></div>
+        </article>
+        <article class="lv-card " data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/audio-reactive/where-are-u-now-full.mp4" data-title="Where are ü now" data-by="Justin Bieber" data-poster="assets/audio-reactive/where-are-u-now-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/audio-reactive/where-are-u-now-poster.jpg" src="assets/audio-reactive/where-are-u-now.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>Where are ü now</strong><em>Justin Bieber</em></span>
+            <span class="visually-hidden">Watch Where are ü now with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">I used separate high- and mid-frequency channels to control displacement. I added feedback trails and adjusted their decay so the shape changes with the melody and drum hits.</p></div>
+        </article>
+        <article class="lv-card " data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/audio-reactive/sdp-interlude-v1-full.mp4" data-title="SDP interlude" data-by="Travis Scott" data-poster="assets/audio-reactive/sdp-interlude-v1-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/audio-reactive/sdp-interlude-v1-poster.jpg" src="assets/audio-reactive/sdp-interlude-v1.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>SDP interlude</strong><em>Travis Scott</em></span>
+            <span class="visually-hidden">Watch SDP interlude with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">I built concentric rings and mapped their radius to low-frequency amplitude. I placed particles along the rings and used the spectral centroid to control brightness and scatter.</p></div>
+        </article>
+        <article class="lv-card " data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/audio-reactive/sdp-interlude-v2-full.mp4" data-title="SDP interlude II" data-by="Travis Scott" data-poster="assets/audio-reactive/sdp-interlude-v2-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/audio-reactive/sdp-interlude-v2-poster.jpg" src="assets/audio-reactive/sdp-interlude-v2.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>SDP interlude II</strong><em>Travis Scott</em></span>
+            <span class="visually-hidden">Watch SDP interlude II with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">I built a second version of the same track using noise, repeated edge filters, and feedback. Bass controls the tiling and displacement, producing the scratched, folded-panel pattern.</p></div>
+        </article>
+        <article class="lv-card " data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/audio-reactive/erase-your-social.mp4" data-title="Erase your social" data-by="stham" data-poster="assets/audio-reactive/erase-your-social-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/audio-reactive/erase-your-social-poster.jpg" src="assets/audio-reactive/erase-your-social.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>Erase your social</strong><em>stham</em></span>
+            <span class="visually-hidden">Watch Erase your social with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">I built the jellyfish-like form from copies of a deformed curve, then added a surface and scattered points. Snare and low-frequency channels control its rotation; blue-purple colour mapping and feedback blur give the edges a glow.</p></div>
+        </article>
+        <article class="lv-card lv-half" data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/audio-reactive/love-parade-full.mp4" data-title="Love parade" data-by="jacidorex" data-poster="assets/audio-reactive/love-parade-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/audio-reactive/love-parade-poster.jpg" src="assets/audio-reactive/love-parade.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>Love parade</strong><em>jacidorex</em></span>
+            <span class="visually-hidden">Watch Love parade with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">I mapped the audio spectrum to circle radius, corner-pin distortion, and feedback opacity. I smoothed the input to retain distinct hits and let the image fade during quiet passages.</p>
+            <details class="ps-more">
+              <summary>How it's built</summary>
+              <p><b>How I map audio to motion.</b> I start with audioAnalysis.tox, a community TouchDesigner container that extracts frequency-band values. I smooth the channels with a Lag CHOP and remap their ranges to control circle radius and corner-pin displacement. I then blend the distorted image with the previous frame to create trails. Adjusting the smoothing and feedback opacity changes how long each hit remains visible.</p>
+              <span class="ps-chain-k">Signal chain</span>
+              <ol class="ps-chain" aria-label="audio signal chain: love parade"><li>audioAnalysis.tox</li><li>audiospect</li><li>analyze</li><li>lag</li><li>math remap</li><li>circle TOP radius</li><li>corner pin</li><li>difference composite</li><li>feedback blur</li><li>rgb key</li></ol>
+              <figure>
+                <a href="assets/audio-reactive/td-network.webp" target="_blank" rel="noopener"><img src="assets/audio-reactive/td-network.webp" alt="TouchDesigner network for Love parade: circle TOP radius wired to audio spectrum through audiospect, analyze, lag, and math remap" width="1600" height="1039" loading="lazy" decoding="async" /></a>
+                <figcaption>The TouchDesigner network for Love parade. Opens full size.</figcaption>
+              </figure>
+            </details></div>
+        </article>
+        <article class="lv-card lv-half" data-cover-host>
+          <button type="button" class="lv-open" data-full="assets/audio-reactive/money-longer.mp4" data-title="Money longer" data-by="Lil Uzi Vert" data-poster="assets/audio-reactive/money-longer-poster.jpg" aria-haspopup="dialog">
+            <span class="lv-media"><video data-cover-reel muted loop playsinline preload="none" poster="assets/audio-reactive/money-longer-poster.jpg" src="assets/audio-reactive/money-longer.mp4" aria-hidden="true"></video></span>
+            <span class="lv-cap"><strong>Money longer</strong><em>Lil Uzi Vert</em></span>
+            <span class="visually-hidden">Watch Money longer with sound</span>
+          </button>
+          <div class="lv-info" hidden><p class="ps-desc">I processed stock footage of blooming flowers and used blob tracking to extract positions and shapes. Kick, snare, and rhythm channels control displacement; I adjusted smoothing to keep the petals from jittering between hits.</p></div>
+        </article>
       </div>
     </section>
 
-    <section class="pt-context" aria-label="About the residency">
+    <section class="pt-context" aria-label="About the live visuals">
       <div class="pt-context-l">
-        <p class="pt-para">I build and operate the TouchDesigner visuals for Demon Nights, Diablo’s Thursday residency at Maison Nur, 217 Bowery. I map frequency bands and drum hits to generative effects, then control the ceiling projection during sets from 11pm to 4am.</p>
+        <p class="pt-para">I build and operate the TouchDesigner visuals for Demon Nights, Diablo’s Thursday residency at Maison Nur, 217 Bowery. I map frequency bands and drum hits to generative effects, then control the ceiling projection during sets from 11pm to 4am. I also performed my runner study live behind Miik’s final set, and built seven studies for tracks by artists including Lil Uzi Vert, Travis Scott, and DJ Snake.</p>
         <details class="pt-fold" data-fold="phone" open>
           <summary>Credits</summary>
-          <dl class="pt-credits" aria-label="residency details">
+          <dl class="pt-credits" aria-label="project details">
             <div><dt>Venue</dt><dd>Maison Nur, 217 Bowery, NYC · created by Nur Khan</dd></div>
             <div><dt>Role</dt><dd>VJ / Visual Artist</dd></div>
             <div><dt>With</dt><dd>Diablo (Sebastian Baldeon) &amp; friends</dd></div>
+            <div><dt>Also live</dt><dd>Miik’s final, December 2026</dd></div>
+            <div><dt>Studies</dt><dd>Seven tracks, 2026</dd></div>
             <div><dt>Tools</dt><dd>TouchDesigner, MIDI, audio routing</dd></div>
+            <div><dt>Tags</dt><dd>Real-time visuals, audio reactive, creative coding</dd></div>
           </dl>
         </details>
       </div>
@@ -185,15 +265,15 @@ a { color: inherit; text-decoration: none; }
         <details class="pt-fold" data-fold="phone" open>
           <summary>Role, process and impact</summary>
           <dl class="pt-rpi" aria-label="Role, process, and impact">
-            <div><dt>Role</dt><dd>I build the TouchDesigner networks and operate the ceiling projection during Demon Nights at Maison Nur.</dd></div>
-            <div><dt>Process</dt><dd>I route the audio signal, map effects to MIDI controls, and adjust the visuals during DJ sets.</dd></div>
-            <div><dt>Impact</dt><dd>I perform the visuals during the Thursday residency, from setup and calibration through the closing set.</dd></div>
+            <div><dt>Role</dt><dd>I build the TouchDesigner networks and operate the ceiling projection during Demon Nights at Maison Nur. I built the networks and prepared the source footage for the seven studies.</dd></div>
+            <div><dt>Process</dt><dd>I route the audio signal, map effects to MIDI controls, and adjust the visuals during DJ sets. In the studies, I mapped audio channels to displacement, rotation, color, and feedback.</dd></div>
+            <div><dt>Impact</dt><dd>I perform the visuals during the Thursday residency, from setup and calibration through the closing set. The studies include seven recordings and a source/output comparison for the processed runner clip.</dd></div>
           </dl>
         </details>
         <nav class="pt-rel" aria-label="Next project">
           <p class="pt-rel-k">Next project</p>
-          <a class="pt-rel-link" href="audio-reactive.html">Audio Reactive <span aria-hidden="true">→</span></a>
-          <p class="pt-rel-d">I built seven TouchDesigner studies that map bass, percussion, and frequency bands to shape, color, and motion.</p>
+          <a class="pt-rel-link" href="anticipation.html">Anticipation <span aria-hidden="true">→</span></a>
+          <p class="pt-rel-d">I painted Marilyn Monroe in a private moment of self-reflection, considering the pressure of her public image.</p>
         </nav>
       </div>
     </section>
@@ -203,17 +283,43 @@ a { color: inherit; text-decoration: none; }
 
 <footer data-site-footer></footer>
 
-<!-- Watch with sound: the clip in a window, with sound and its own controls (his-screen.js fills it). -->
-<dialog class="ps-full" aria-labelledby="ps-full-title">
-  <div class="pt-win">
-    <div class="pt-win-bar"><span class="pt-win-n"></span><span class="pt-win-by"></span><button type="button" class="pt-close">Close</button></div>
-    <div class="ps-full-body">
-      <video controls playsinline preload="none"></video>
-      <h2 class="ps-full-title" id="ps-full-title">Demon Nights</h2>
-      <p class="ps-full-note"></p>
+<!-- Watch with sound: the piece, full length where there is one, with its words (script at the end of the page). -->
+<dialog class="lv-dlg" aria-labelledby="lv-dlg-title">
+  <div class="lv-dlg-in">
+    <button type="button" class="lv-close">Close</button>
+    <div class="lv-dlg-media"></div>
+    <div class="lv-dlg-text">
+      <h2 id="lv-dlg-title"></h2>
+      <p class="lv-dlg-by"></p>
+      <div class="lv-dlg-info"></div>
     </div>
   </div>
 </dialog>
+<script>
+(function(){
+  var d=document.querySelector('.lv-dlg'), media=d.querySelector('.lv-dlg-media');
+  function vid(src,poster,label){var v=document.createElement('video');v.src=src;if(poster)v.poster=poster;v.controls=true;v.playsInline=true;v.setAttribute('aria-label',label);return v;}
+  document.querySelectorAll('.lv-open').forEach(function(b){
+    b.addEventListener('click',function(){
+      media.innerHTML='';
+      var main=vid(b.dataset.full,b.dataset.poster,b.dataset.title);
+      if(b.dataset.source){var s=vid(b.dataset.source,'',b.dataset.title+', the source footage');s.muted=true;s.loop=true;
+        var f1=document.createElement('figure');f1.append(s);f1.insertAdjacentHTML('beforeend','<figcaption>Source</figcaption>');
+        var f2=document.createElement('figure');f2.append(main);f2.insertAdjacentHTML('beforeend','<figcaption>Mine</figcaption>');
+        media.classList.add('lv-pair');media.append(f1,f2);main.addEventListener('play',function(){s.currentTime=0;s.play();});main.addEventListener('pause',function(){s.pause();});}
+      else{media.classList.remove('lv-pair');media.append(main);}
+      d.querySelector('h2').textContent=b.dataset.title;
+      d.querySelector('.lv-dlg-by').textContent=b.dataset.by;
+      d.querySelector('.lv-dlg-info').innerHTML=b.parentElement.querySelector('.lv-info').innerHTML;
+      d.showModal(); main.play().catch(function(){});
+    });
+  });
+  function shut(){media.querySelectorAll('video').forEach(function(v){v.pause();});media.innerHTML='';}
+  d.addEventListener('close',shut);
+  d.querySelector('.lv-close').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){if(e.target===d)d.close();});
+})();
+</script>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
