@@ -34,8 +34,7 @@
       { text: 'rep.tools', href: 'reptools.html' }
     ] },
     { label: 'Off hours', links: [
-      { text: 'Demon Nights', href: 'live-visuals-nyc.html' },
-      { text: 'Audio Reactive', href: 'audio-reactive.html' },
+      { text: 'Live Visuals', href: 'live-visuals-nyc.html' },
       { text: 'sompednyc', href: 'https://www.sompednyc.com', ext: true }
     ] },
     { label: 'Let\u2019s connect', links: [

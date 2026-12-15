@@ -4,7 +4,7 @@ description: Use this skill to generate well-branded interfaces and assets for L
 user-invocable: true
 ---
 
-Read the `README.md` file within this skill first, it covers the content voice, visual foundations, iconography approach, and file index.
+Read `DESIGN.md` and `PRODUCT.md` first: they are the current brand rules (Lack titles, Switzer text, plain titles with no italic or coloured accent word, lavender never text).
 
 Then explore:
 - `colors_and_type.css`: all tokens + semantic type classes. Always link this first.
@@ -25,6 +25,6 @@ Then explore:
 **When working on production code:**
 - Read `reference/original-*.css` for exact rules. Copy patterns; don't reinvent.
 - GSAP + Lenis is the motion platform. See `ui_kits/portfolio/animation-guide.md` for recipes.
-- Follow the voice & tone in README: lowercase, em dashes, no exclamation marks, first person, specificity over buzzwords.
+- Follow the voice & tone in PRODUCT.md: lowercase, em dashes, no exclamation marks, first person, specificity over buzzwords.
 
 **If invoked without guidance:** ask the user what they want to build (a new case study page, a resume, a deck about a specific project, a blog post, a 404, etc.), ask 2–3 focused questions about content + length, then act as an expert designer who outputs either an HTML artifact or production-ready code depending on the need.

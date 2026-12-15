@@ -72,7 +72,7 @@
 
 /* ── opportunity: the label, then one huge question, its key words lit ── */
 .nr-hmw { margin-top: var(--nr-near); font: 600 clamp(39px, 5.71vw, 82px)/1.3 var(--font-display); letter-spacing: -.01em; color: var(--fg1); text-wrap: balance; }
-.nr-hmw mark { background: var(--accent); color: var(--accent-on); padding: 0 .04em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.nr-hmw mark { background: none; color: inherit; padding: 0; }   /* no highlighted words inside a title (Lucy, 2026-12-07) */
 
 /* ── pictures, always after the words: full width and stacked; small screens three across ── */
 .nr-media { margin-top: var(--nr-near); display: grid; gap: var(--nr-near); }

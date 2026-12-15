@@ -1,6 +1,6 @@
 /* Project pages: on his screen and the pegboard (Lucy, 2026-10-24, from the look test
    https://claude.ai/artifact/SgAsktQLCPmwsn7EVhprbb).
-   - On his screen (live-visuals-nyc.html, audio-reactive.html): the screen work plays on his projector
+   - On his screen (live-visuals-nyc.html, Live Visuals; Audio Reactive merged into it on 2026-12-13): the screen work plays on his projector
      screen, the home page's screening room (components/projection-room.js), with a channel list beside it.
      Around the room only: one paragraph, a credits line, role / process / impact in three lines and the
      related project. Behaviour lives in components/his-screen.js.
@@ -169,7 +169,13 @@
 .ps-next span { font: var(--type-link); letter-spacing: var(--track-link); color: var(--c-ice); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: transparent; transition: text-decoration-color .15s; }
 .ps-next:hover span { text-decoration-color: currentColor; }
 .ps-next:focus-visible { outline: 2px solid var(--c-lav); outline-offset: 2px; }
-.ps-chs { display: grid; gap: 4px; }
+.ps-chs, .ps-chs-list { display: grid; gap: 4px; }
+/* the channels in labelled groups (Live Visuals: Live, then Studies), each group its own tablist */
+.ps-chs-k { margin: 8px 4px 2px; font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--fg3); }
+.ps-chs-k:first-child { margin-top: 0; }
+/* grouped lists run two across beside the room too, so eleven channels end level with it rather than far below */
+.ps-chs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ps-chs-list .ps-ch { grid-template-columns: 22px minmax(0, 1fr); gap: 6px; padding: 6px 8px 6px 6px; font-size: 12.5px; }
 .ps-ch { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 10px 6px 8px; background: var(--c-night); border: 0; cursor: pointer; text-align: left; font: 400 13px/1.3 var(--font-body); color: var(--c-ice); box-shadow: inset 0 -2px 0 var(--c-void); }
 .ps-ch .ps-n { font: 700 11px/1 var(--font-code); letter-spacing: .06em; color: var(--c-peri); }
 .ps-ch:hover { background: var(--c-deep); color: var(--c-white); }
@@ -243,7 +249,7 @@ html:has(.ps-full[open]), html:has(.pg-lb[open]) { overflow: hidden; }
   /* the channel list sits right under the room as a two-column grid, then what is showing */
   .ps-remote { order: 1; }
   .ps-now { order: 2; }
-  .ps-chs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ps-chs:not(:has(.ps-chs-list)), .ps-chs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ps-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .ps-panel.is-desc-open .ps-desc, .ps-panel:has(.ps-more[open]) .ps-desc { display: block; -webkit-line-clamp: unset; overflow: visible; }
   .ps-desc-more:not([hidden]) { display: inline-flex; }

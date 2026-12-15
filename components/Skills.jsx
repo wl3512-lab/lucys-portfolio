@@ -483,8 +483,7 @@ const CURRENTLY = {
    covers are 560 px tall WebP (scripts/off-hours-covers.py); off-hours.html lists the same pieces in the same order. */
 const OFF_HOURS = [
   { id: 'visuals', name: 'Live visuals', items: [
-    { title: 'Demon Nights', href: 'live-visuals-nyc.html', img: 'demon-nights', w: 840, meta: 'Live · Thursdays · NYC' },
-    { title: 'Audio Reactive', href: 'audio-reactive.html', img: 'audio-reactive', w: 560, meta: 'TouchDesigner · 2026' },
+    { title: 'Live Visuals', href: 'live-visuals-nyc.html', img: 'demon-nights', w: 840, meta: 'Demon Nights · studies · NYC' },
   ] },
   { id: 'art', name: 'Art', items: [
     { title: 'Anticipation', href: 'anticipation.html', img: 'anticipation', w: 756, meta: 'Fine Arts · 2024' },

@@ -44,7 +44,7 @@ Content rules from the brand doc:
 
 **Atmosphere before attention.** The environment communicates taste before any copy does. The void background, aura glows, and editorial typography do the work of establishing sensibility. Don't explain the aesthetic; embody it.
 
-**Restraint earns the accent.** The aura gradient on a single italic word per screen works precisely because everything else is quiet. Repetition kills it. One emphasis per surface.
+**Plain titles.** Never italicize or recolor a word inside a title or her name: no aura-gradient accent word, no lavender text. Titles are plain Lack in the text colour; the aura lives in the atmosphere (glows, backgrounds), never in the letters. (Lucy, 2026-12-07.)
 
 **Specificity over claims.** Show methodology and outcomes, not labels. "Co-design with switch-nav users" beats "accessibility expert." The work is evidence; the copy is direction.
 

@@ -6,8 +6,7 @@
 <meta name="robots" content="noindex" />
 <!--
   Print source for the designed one-page resume, set in lucyliu.xyz's identity
-  (Syne / DM Sans / Space Mono, the site's numbered mono labels, light-theme accent)
-  on white paper. Lives in print/ so deploy.sh, which ships only root-level *.html,
+  (Lack / Switzer / Space Mono, labels in a left rail, the site's dark ground; ?light = white paper). Lives in print/ so deploy.sh, which ships only root-level *.html,
   never publishes it as a page: the resume is a PDF, never a page.
   Single column of live text in reading order, so parsers read it cleanly.
   Export the designed PDF (from ui_kits/portfolio):
@@ -21,138 +20,93 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Mono:wght@400;700&display=swap">
 <style>
-  @page { size: 8.5in 11in; margin: 0; }
+  /* Restyled 2026-12-09 to match lucyliu.xyz as it is now (cv.html): Lack headings,
+     Switzer body, Space Mono dates and contact, labels in a left rail, blue hairline
+     bullets, the site's void-navy ground. Section numbers stay in the markup (the
+     internship agent writes them) but are hidden: no 01/02/03. ?light = paper version. */
+  @font-face { font-family: 'Lack'; src: url('../assets/fonts/lack-regular.woff2') format('woff2'), url('https://lucyliu.xyz/assets/fonts/lack-regular.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Switzer'; src: url('../assets/fonts/switzer-400.woff2') format('woff2'), url('https://lucyliu.xyz/assets/fonts/switzer-400.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Switzer'; src: url('../assets/fonts/switzer-500.woff2') format('woff2'), url('https://lucyliu.xyz/assets/fonts/switzer-500.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Switzer'; src: url('../assets/fonts/switzer-600.woff2') format('woff2'), url('https://lucyliu.xyz/assets/fonts/switzer-600.woff2') format('woff2'); font-weight: 600; }
 
-  /* The same factual source exports both the designed PDF and the simpler ATS copy. */
-  body.plain { font-family: Arial, sans-serif; color: #111; font-size: 8.3pt; line-height: 1.18; padding-top: 0.30in; padding-bottom: 0.16in; }
-  body.plain .head { grid-template-columns: 1fr; }
-  body.plain .head { padding-bottom: 5pt; }
-  body.plain .name { font-size: 22pt; }
-  body.plain .role { margin-top: 2pt; }
-  body.plain .pitch { margin-top: 0; }
+  @page { size: 8.5in 11in; margin: 0; }
+  :root {
+    --bg: #050710; --fg1: #F6FAFF; --fg2: rgba(235,243,255,0.66); --fg3: rgba(160,200,255,0.72);
+    --accent: #72ADFF; --link: #72ADFF; --border: rgba(160,200,255,0.14); --border-strong: rgba(160,200,255,0.26);
+    --rail: 0.92in;
+  }
+  html.light {
+    --bg: #FFFFFF; --fg1: #0B1330; --fg2: rgba(11,19,48,0.72); --fg3: rgba(30,56,105,0.9);
+    --accent: #4A8FEF; --link: #1552B8; --border: rgba(74,143,239,0.22); --border-strong: rgba(74,143,239,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    width: 8.5in; min-height: 11in; margin: 0 auto; background: var(--bg); color: var(--fg2);
+    font-family: 'Switzer', system-ui, sans-serif; font-size: 8.1pt; line-height: 1.3;
+    padding: 0.4in 0.5in 0.3in; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  @media print { body { min-height: 0; height: 11in; overflow: hidden; } }
+
+  /* masthead: name big in Lack, roles under it, contact as a mono instrument line */
+  .head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 24pt; padding-bottom: 8pt; border-bottom: 1px solid var(--border-strong); }
+  .name { font-family: 'Lack', 'Switzer', sans-serif; font-weight: 700; font-size: 31pt; line-height: 0.95; letter-spacing: -0.03em; color: var(--fg1); }
+  .role { margin-top: 5pt; font-size: 10.2pt; line-height: 1.25; color: var(--fg1); }
+  .pitch { margin-top: 2pt; font-size: 9pt; color: var(--fg2); }
+  .folio { text-align: right; }
+  .folio-label { display: block; font-size: 7pt; letter-spacing: 0.04em; color: var(--fg3); margin-bottom: 2pt; }
+  .folio-link { font-family: 'Lack', 'Switzer', sans-serif; font-weight: 700; font-size: 15pt; color: var(--link); letter-spacing: -0.01em; }
+  .folio-link span { font-size: 0.8em; }
+  .contact { margin-top: 5pt; font-family: 'Space Mono', monospace; font-size: 6.9pt; letter-spacing: 0.04em; line-height: 1.6; color: var(--fg3); }
+
+  /* sections: label in the left rail, content on the right, hairline between */
+  .sec { display: grid; grid-template-columns: var(--rail) 1fr; gap: 0 12pt; padding: 6.5pt 0; border-bottom: 1px solid var(--border); }
+  .sec:last-of-type { border-bottom: 0; }
+  .sec-label { font-family: 'Switzer', sans-serif; font-weight: 500; font-size: 7.6pt; letter-spacing: 0.02em; color: var(--fg3); padding-top: 2.5pt; }
+  .sec-label b { display: none; }
+
+  .entry + .entry { margin-top: 5.5pt; }
+  .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2pt 14pt; }
+  .entry-title { font-family: 'Lack', 'Switzer', sans-serif; font-weight: 700; font-size: 10.4pt; line-height: 1.2; letter-spacing: -0.005em; color: var(--fg1); }
+  .entry-title .kind { font-family: 'Switzer', sans-serif; font-weight: 400; font-size: 8.4pt; letter-spacing: 0; color: var(--fg2); }
+  .date { font-family: 'Space Mono', monospace; font-size: 6.9pt; letter-spacing: 0.05em; color: var(--fg3); white-space: nowrap; }
+  .sub { margin-top: 1.5pt; font-size: 8pt; color: var(--fg2); }
+
+  .points { list-style: none; margin-top: 2.5pt; display: grid; gap: 1.2pt; }
+  .points li { position: relative; padding-left: 12pt; }
+  .points li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 6pt; height: 1px; background: var(--accent); opacity: 0.85; }
+  .points strong { color: var(--fg1); font-weight: 500; }
+
+  /* tools: a plain dotted line, no pills (as on the CV page) */
+  .tags { margin-top: 2.5pt; font-family: 'Space Mono', monospace; font-size: 6.6pt; letter-spacing: 0.03em; color: var(--fg3); }
+  .tag + .tag::before { content: "\00b7"; margin: 0 0.5em 0 0.1em; }
+
+  .ledger { display: grid; }
+  .ledger-row { display: grid; grid-template-columns: 0.72in 1fr; gap: 0 10pt; padding: 1.8pt 0; border-bottom: 1px solid var(--border); }
+  .ledger-row:first-child { padding-top: 0; }
+  .ledger-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ledger-k { font-weight: 500; font-size: 7.6pt; color: var(--fg1); padding-top: 0.5pt; }
+
+  /* ?plain: the single-column ATS copy, plain black on white */
+  body.plain { --bg: #fff; background: #fff; color: #111; font-family: Arial, sans-serif; font-size: 8.3pt; line-height: 1.2; padding: 0.3in 0.5in 0.16in; }
+  html:has(body.plain) { background: #fff; }
+  body.plain .head { grid-template-columns: 1fr; border-color: #999; padding-bottom: 5pt; }
+  body.plain .name { font-family: Arial, sans-serif; font-size: 22pt; color: #111; letter-spacing: 0; }
+  body.plain .role, body.plain .pitch, body.plain .sub, body.plain .entry-title, body.plain .entry-title .kind,
+  body.plain .folio-link, body.plain .ledger-k { font-family: Arial, sans-serif; color: #111; }
   body.plain .folio { text-align: left; margin-top: 3pt; }
-  body.plain .contact { margin-top: 2pt; }
-  body.plain .folio-label, body.plain .sec-label { color: #333; }
-  body.plain .name, body.plain .role, body.plain .entry-title,
-  body.plain .ledger-k { font-family: Arial, sans-serif; }
-  body.plain .sec-label { font-family: Arial, sans-serif; letter-spacing: 0; }
-  body.plain .sec-label::after { background: #bbb; }
-  body.plain .date, body.plain .contact, body.plain .tag { font-family: Arial, sans-serif; }
-  body.plain .sec { margin-top: 7pt; }
+  body.plain .folio-link { font-size: 10pt; }
+  body.plain .contact, body.plain .date, body.plain .tags, body.plain .folio-label, body.plain .sec-label { font-family: Arial, sans-serif; color: #333; letter-spacing: 0; }
+  body.plain .sec { display: block; padding: 5pt 0; border-color: #ccc; }
+  body.plain .sec-label { margin-bottom: 3pt; text-transform: uppercase; }
   body.plain .entry + .entry { margin-top: 4pt; }
   body.plain .points { gap: 0; }
   body.plain .points li::before { background: #333; }
-
-  :root {
-    /* Light-theme values from colors_and_type.css, fixed for paper. */
-    --paper: #FFFFFF;
-    --ink: #0B1330;
-    --ink-2: #3A4260;
-    --ink-3: #5A6A8C;
-    --accent: #1552B8;
-    --rule: #D5DEEE;
-    --rule-strong: #1552B8;
-    --font-display: 'Syne', system-ui, sans-serif;
-    --font-body: 'DM Sans', system-ui, sans-serif;
-    --font-code: 'Space Mono', 'Courier New', monospace;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--paper); }
-  body {
-    width: 8.5in;
-    padding: 0.38in 0.5in 0.21in;  /* bottom trimmed from 0.3in to fit the AI skills row */
-    color: var(--ink-2);
-    font-family: var(--font-body);
-    font-size: 8.1pt; line-height: 1.27;
-    -webkit-font-smoothing: antialiased;
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  a { color: inherit; text-decoration: none; }
-  p, li { text-wrap: pretty; }
-
-  /* ── MASTHEAD: name left, portfolio link given the weight it earns on the right ── */
-  .head {
-    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 24px;
-    padding-bottom: 8pt; border-bottom: 1.5pt solid var(--ink);
-  }
-  .name {
-    font-family: var(--font-display); font-weight: 700;
-    font-size: 25pt; line-height: 0.95; letter-spacing: -0.03em; color: var(--ink);
-  }
-  .role {
-    margin-top: 4pt;
-    font-family: var(--font-display); font-weight: 600; font-size: 10.5pt;
-    letter-spacing: -0.005em; color: var(--ink);
-  }
-  .pitch { margin-top: 1.5pt; font-size: 8.8pt; color: var(--ink-3); }
-  .folio { text-align: right; }
-  .folio-label {
-    display: block; font-family: var(--font-code); font-size: 6.4pt;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
-    margin-bottom: 3pt;
-  }
-  .folio-link {
-    font-family: var(--font-display); font-weight: 700; font-size: 15pt;
-    letter-spacing: -0.02em; color: var(--accent);
-  }
-  .folio-link span { font-weight: 500; }
-
-  .contact {
-    margin-top: 4pt; line-height: 1.55;
-    font-family: var(--font-code); font-size: 6.7pt; letter-spacing: 0.01em; color: var(--ink-3);
-  }
-  .contact a { color: var(--ink-2); }
-
-  /* ── SECTIONS: numbered mono label in a left rail, as on the site ── */
-  .sec { margin-top: 9pt; }
-  .sec-label {
-    display: flex; align-items: center; gap: 7pt; margin-bottom: 5pt;
-    font-family: var(--font-code); font-size: 6.6pt; font-weight: 400; line-height: 1;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
-  }
-  .sec-label b { font-weight: 700; color: var(--accent); }
-  .sec-label::after { content: ''; flex: 1; height: 0.75pt; background: var(--rule); }
-
-  .entry + .entry { margin-top: 5.5pt; }
-  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
-  .entry-title {
-    font-family: var(--font-display); font-weight: 700; font-size: 9.7pt;
-    letter-spacing: -0.01em; color: var(--ink);
-  }
-  .entry-title .kind { font-weight: 500; color: var(--ink-3); }
-  .date {
-    font-family: var(--font-code); font-size: 6.9pt; letter-spacing: 0.02em;
-    color: var(--ink-3); white-space: nowrap;
-  }
-  .sub { margin-top: 0.5pt; font-size: 8.1pt; color: var(--ink-3); }
-
-  .points { list-style: none; margin-top: 1.5pt; display: grid; gap: 0.8pt; }
-  /* No positioning on the bullets: Chrome paints positioned boxes in a later
-     pass and writes their text to the PDF after everything else, which put
-     every bullet below SKILLS & TOOLS for any parser. The dash is inline. */
-  .points li { padding-left: 10pt; }
-  .points li::before {
-    content: ''; display: inline-block; vertical-align: 0.28em;
-    width: 5pt; height: 0.75pt; margin: 0 5pt 0 -10pt; background: var(--accent);
-  }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 2.5pt 3pt; margin-top: 2.5pt; }
-  .tag {
-    font-family: var(--font-code); font-size: 6.2pt; letter-spacing: 0.02em;
-    color: var(--ink-3); padding: 0.8pt 5pt; border: 0.6pt solid var(--rule); border-radius: 99px;
-  }
-
-  .ledger { display: grid; gap: 1.5pt; }
-  .ledger-row { display: grid; grid-template-columns: 0.72in 1fr; gap: 8pt; }
-  .ledger-k {
-    font-family: var(--font-code); font-size: 6.6pt; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--ink); padding-top: 1pt;
-  }
 </style>
 </head>
 <body>
-<script>if (new URLSearchParams(location.search).has('plain')) document.body.classList.add('plain');</script>
+<script>var q=new URLSearchParams(location.search); if (q.has('plain')) document.body.classList.add('plain'); if (q.has('light')) document.documentElement.classList.add('light');</script>
 
 <header class="head">
   <div>

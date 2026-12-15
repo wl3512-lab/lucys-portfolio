@@ -1,5 +1,5 @@
 /* On his screen (Lucy, 2026-10-24: "P2, with P1's discipline", from the look test
-   https://claude.ai/artifact/SgAsktQLCPmwsn7EVhprbb). Demon Nights and Audio Reactive are screen work, so each
+   https://claude.ai/artifact/SgAsktQLCPmwsn7EVhprbb). Live Visuals (Demon Nights and the studies) is screen work, so each
    piece plays on his projector screen in the home page's screening room: projection-room.js draws the room, the
    projector and him from behind in the hero's palette, unchanged; this places the screen, runs the channel list
    and plays the picture. The picture is never pixelated: it sits sharp above the room.
