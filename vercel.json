@@ -16,6 +16,16 @@
       "permanent": false
     },
     {
+      "source": "/soundcloud-critique.html",
+      "destination": "/other-work.html",
+      "permanent": false
+    },
+    {
+      "source": "/audio-reactive.html",
+      "destination": "/live-visuals-nyc.html",
+      "permanent": false
+    },
+    {
       "source": "/portfolio-creature.html",
       "destination": "/portfolio-pet.html",
       "permanent": false
