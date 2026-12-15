@@ -53,90 +53,41 @@ a { color: inherit; text-decoration: none; }
 /* Two lines, broken by hand; the box is as wide as the longer one (WebKit drew a fit-content box with text-wrap:pretty
    three lines deep), and still wraps if the column is narrower. */
 
-/* The cabinet is a night room in its own tokens (the hero's palette), whatever the page around it does. */
-.wk-grid-wrap {
-  --wd-void:#05060f; --wd-deep:#0e122e; --wd-line:#1e2033; --wd-rule:#2f3352; --wd-slate:#444a75; --wd-dusk:#5c649e;
-  --wd-peri:#7681cc; --wd-iris:var(--fg3); --wd-cloud:var(--fg1); --wd-mist:#ced6fc; --wd-signal:var(--fg-accent); --wd-sky:#5283cc;
-  --wd-navy:#213452; --wd-lit:#2f4b75; --wd-lit-hi:#3f659e; --wd-ice:#a4cbff; --wd-focus:#b8d6ff; --wd-amber:#e0c387;
-  --wd-plum:#3e3352; --wd-plum-hi:#594975;
-  --wd-notch:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% 100%,0 100%);
-  --pad:14px; --tab:132px;
-  /* The cover column, and the height a cover may take: a 3:2 cover fills the column, a wider one is as wide and
-     shorter, a tall one (LOOP's phone) is as tall and narrower. Never cropped: the box is the picture's own shape. */
-  --cover-w:min(46cqi,560px); --cover-h:calc(var(--cover-w) / 1.5);
-  position:relative; width:min(1200px,92vw); margin:clamp(88px,9vw,108px) auto clamp(96px,12vw,160px);
-  padding:0 var(--pad) 0; container-type:inline-size;
-  background:var(--wd-void); color:var(--wd-mist); color-scheme:dark;
-  box-shadow:inset 4px 0 var(--wd-line),inset -4px 0 var(--wd-line);
-}
-.wi-back { position:relative; height:40px; margin:0 calc(-1 * var(--pad)) 6px; background:var(--wd-line); box-shadow:inset 0 3px var(--wd-rule),inset 0 -3px var(--wd-void); }
-/* the cabinet's labels: the site's one label, plain mono; the tabs and dividers keep their shapes, they are the folders' */
-.wi-back span { position:absolute; left:var(--pad); top:50%; transform:translateY(-50%); font:var(--type-label); letter-spacing:var(--track-label); color:var(--fg3); white-space:nowrap; }
-.wk-grid { display:flex; flex-direction:column; gap:14px; margin:0; padding:0 0 4px; list-style:none; }
-.wi-year { position:relative; height:32px; }
-.wi-year::before { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:var(--wd-navy); box-shadow:inset 0 2px var(--wd-lit-hi); }
-.wi-year span { position:absolute; right:0; bottom:7px; width:112px; height:20px; display:grid; place-items:center; padding-top:2px; background:var(--wd-navy); box-shadow:inset 0 2px var(--wd-lit-hi); color:var(--wd-ice); font:var(--type-label); letter-spacing:var(--track-label); clip-path:var(--wd-notch); }
-
-/* A file: the FILE tab staggered along its top edge, then its face. */
-.cover-item { position:relative; min-width:0; }
-.cover-item > a { position:relative; display:block; padding-top:20px; color:inherit; transition:transform .18s steps(3,end); }
-.cap-idx { position:absolute; top:0; left:calc(var(--x,0) * (100% - var(--tab)) / 2); z-index:1; width:var(--tab); height:22px; display:flex; align-items:center; justify-content:center; padding-top:2px; background:var(--wd-deep); box-shadow:inset 0 2px var(--wd-rule),inset 2px 0 var(--wd-rule),inset -2px 0 var(--wd-rule); color:var(--wd-peri); font:var(--type-label); letter-spacing:var(--track-label); white-space:nowrap; clip-path:var(--wd-notch); }
-.wi-face { display:grid; grid-template-columns:var(--cover-w) minmax(0,1fr); gap:clamp(20px,3.4cqi,44px); align-items:start; padding:18px 20px 22px; border-top:2px solid var(--wd-rule); background:linear-gradient(180deg,var(--wd-deep),var(--wd-void)); }
-.plate { display:block; min-width:0; }
-/* Whole covers: the element is sized to the picture's own ratio (--r, the file's width / height), so contain never
-   has to letterbox and nothing is cut. */
-.cover-img { display:block; width:min(100%, calc(var(--cover-h) * var(--r, 3 / 2))); height:auto; aspect-ratio:var(--r, 3 / 2); object-fit:contain; background:var(--wd-void); box-shadow:0 0 0 2px var(--wd-line); }
-.cover-cap { display:grid; align-content:start; justify-items:start; gap:12px; min-width:0; padding-top:4px; }
-.cap-title { margin:0; font:700 clamp(24px,3.6cqi,44px)/1.1 var(--font-display); letter-spacing:-.01em; color:var(--wd-cloud); text-wrap:balance; overflow-wrap:break-word; }
-.cap-desc { margin:0; max-width:44ch; font:400 16px/1.6 var(--font-body); color:var(--wd-mist); text-wrap:pretty; }
-.cap-meta { margin:0; font:400 13px/1.5 var(--font-body); letter-spacing:.02em; color:var(--wd-iris); }
-.wi-go { display:inline-flex; align-items:center; gap:10px; margin-top:4px; font:var(--type-link); letter-spacing:var(--track-link); color:var(--wd-signal); text-decoration:underline; text-decoration-color:transparent; text-underline-offset:6px; }
-.wi-go b { display:inline-block; font-weight:400; transition:transform .18s steps(2,end); }
-/* Hover and focus: the file lifts out a little, its tab and edge light, "Open the file" underlines. */
-.cover-item > a:hover, .cover-item > a:focus-visible { transform:translateY(-4px); }
-.cover-item > a:hover .cap-idx, .cover-item > a:focus-visible .cap-idx { background:var(--wd-lit); box-shadow:inset 0 2px var(--wd-sky),inset 2px 0 var(--wd-sky),inset -2px 0 var(--wd-sky); color:var(--wd-ice); }
-.cover-item > a:hover .wi-face, .cover-item > a:focus-visible .wi-face { border-top-color:var(--wd-sky); }
-.cover-item > a:hover .cover-img, .cover-item > a:focus-visible .cover-img { box-shadow:0 0 0 2px var(--wd-sky); }
-.cover-item > a:hover .cap-title, .cover-item > a:focus-visible .cap-title { color:var(--wd-ice); }
-.cover-item > a:hover .wi-go, .cover-item > a:focus-visible .wi-go { text-decoration-color:currentColor; }
-.cover-item > a:hover .wi-go b, .cover-item > a:focus-visible .wi-go b { transform:translateX(4px); }
-.cover-item > a:focus-visible { outline:2px solid var(--wd-focus); outline-offset:2px; }
-
-/* The drawer front: a link down to Other work. */
-.wi-end { display:grid; justify-items:center; gap:12px; margin:18px calc(-1 * var(--pad)) 0; padding:22px 16px 24px; background:var(--wd-rule); color:var(--wd-mist); box-shadow:inset 4px 4px var(--wd-slate),inset -4px -4px var(--wd-line),0 8px var(--wd-void); text-align:center; }
-.wi-plate { font:var(--type-label); letter-spacing:var(--track-label); color:var(--fg2); }
-.wi-end-t { font:700 clamp(20px,calc(100cqi / 13),44px)/1.1 var(--font-display); letter-spacing:-.01em; }
-.wi-end { text-decoration:none; }
-a.wi-end:hover .wi-end-t, a.wi-end:focus-visible .wi-end-t { color:var(--blue-300); }
-a.wi-end:hover b, a.wi-end:focus-visible b { display:inline-block; transform:translateX(5px); }
-a.wi-end:focus-visible { outline:2px solid var(--blue-300); outline-offset:-6px; }
-.wi-end-t b { font-weight:inherit; color:var(--fg-accent); transition:transform .2s var(--ease-out-quart); }
-.wi-end i { display:block; width:120px; height:14px; background:var(--wd-dusk); box-shadow:inset 2px 2px var(--wd-iris),inset -2px -2px var(--wd-slate); }
-/* He sits on top of the cabinet, and blinks while he is on screen. */
-.wi-him { position:absolute; right:clamp(16px,5cqi,56px); bottom:calc(100% - 2px); width:80px; height:90px; image-rendering:pixelated; pointer-events:none; }
-
-/* Laptops, and phones on their side, keep the cover beside the words; 760px and under stacks a file: the cover on
-   top at the column's width, a tall cover (LOOP's phone) as tall as 360px. */
+/* Cover cards (2026-12-15), as on the home page: the cover fills the card, the title sits bottom left, the line bottom right. */
+.wb-grid { width:min(1200px,92vw); margin:clamp(40px,5vw,64px) auto 0; padding:0; list-style:none; display:grid; gap:14px;
+  grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:clamp(190px,19vw,260px); }
+.wb-big { grid-column:span 2; grid-row:span 2; }
+.wb-right { grid-column:2 / span 2; grid-row:3 / span 2; }
+.wb-card { position:relative; min-width:0; min-height:0; }
+.wb-card > a { position:relative; display:block; width:100%; height:100%; border-radius:10px; overflow:hidden; background:#0b0f1e; }
+.wb-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s var(--ease-out-expo); }
+.wb-card > a::after { content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(5,7,16,.92),rgba(5,7,16,.55) 26%,rgba(5,7,16,0) 55%); pointer-events:none; }
+.wb-card > a:hover .wb-img, .wb-card > a:focus-visible .wb-img { transform:scale(1.03); }
+.wb-card > a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.wb-cap { position:absolute; z-index:1; left:18px; right:18px; bottom:16px; display:flex; align-items:flex-end; justify-content:space-between; gap:14px; }
+.wb-cap strong { font:400 clamp(22px,2.2vw,32px)/1.05 var(--font-display); letter-spacing:-.02em; color:#fff; }
+.wb-big .wb-cap strong { font-size:clamp(28px,3vw,44px); }
+.wb-cap em { font-style:normal; font:400 13px/1.35 var(--font-body); color:rgba(255,255,255,.82); text-align:right; max-width:22ch; }
+.wb-card:not(.wb-big) .wb-cap { flex-direction:column; align-items:flex-start; gap:4px; }
+.wb-card:not(.wb-big) .wb-cap em { text-align:left; max-width:none; }
+.wb-more { display:flex; justify-content:center; margin:clamp(36px,4vw,52px) 0 0; }
+.wb-more a { font:400 clamp(22px,2vw,28px)/1 var(--font-display); color:var(--fg1); display:inline-flex; gap:12px; align-items:center; min-height:44px; }
+.wb-more b { font-weight:400; color:var(--fg-accent); transition:transform .2s var(--ease-out-quart); }
+.wb-more a:hover b, .wb-more a:focus-visible b { transform:translateX(5px); }
 @media (max-width:760px) {
   .wk-header { grid-template-columns:1fr; padding-top:100px; gap:12px; }
   .wk-heading { font-size:clamp(38px,11vw,48px); }
-  .wk-grid-wrap { --pad:8px; --tab:116px; --cover-h:min(92cqi,360px); margin-top:76px; }
-  .cap-idx { left:calc(var(--x2,0) * (100% - var(--tab))); }
-  .wi-year span { width:96px; }
-  .wi-face { grid-template-columns:minmax(0,1fr); gap:14px; padding:12px 12px 16px; }
-  .cap-title { font-size:clamp(22px,7.4cqi,30px); line-height:1.15; }
-  .cap-desc { font-size:15px; }
-  .cover-cap { gap:8px; padding-top:0; }
-  .wi-him { width:64px; height:72px; right:16px; }
+  .wb-grid { grid-template-columns:1fr; grid-auto-rows:auto; }
+  .wb-big, .wb-right { grid-column:auto; grid-row:auto; }
+  .wb-card > a { aspect-ratio:3 / 2; height:auto; }
+  .wb-big .wb-cap, .wb-card .wb-cap { flex-direction:column; align-items:flex-start; gap:4px; }
+  .wb-cap em { text-align:left; max-width:none; }
 }
-.wk-made { max-width:1180px; margin:32px auto 0; padding:0 24px; text-align:center; }
+.wk-made { max-width:1180px; margin:28px auto 0; padding:0 24px; text-align:center; }
 .wk-made a { display:inline-flex; align-items:center; min-height:44px; }
 /* Other work: the projects off the cabinet, plain links in the site's small-link style, no covers (2026-10-31) */
 
-@media (prefers-reduced-motion:reduce) {
-  .cover-item > a, .wi-go b { transition:none; }
-  .cover-item > a:hover, .cover-item > a:focus-visible { transform:none; }
-}
+@media (prefers-reduced-motion:reduce) { .wb-img, .wb-more b { transition:none; } .wb-card > a:hover .wb-img { transform:none; } }
 </style>
 <!-- Breathing-weight wordmark: brings its own self-hosted face and styles, and mounts any
      [data-wordmark] logo. Same engine as the home nav and loader. -->
@@ -170,117 +121,63 @@ a.wi-end:focus-visible { outline:2px solid var(--blue-300); outline-offset:-6px;
     <h1 class="wk-heading" id="wk-title">All work</h1>
   </header>
 
-  <!-- THE FILES: one link each, in the cabinet's order (newest year first; the three case studies lead 2026).
-       Each cover keeps its own shape: --r is its width / height, the same numbers as its width and height.
-       The reels carry data-cover-reel-hover, so the controller's own mount (data-cover-reel, which plays an arrival
-       pass) passes them by; work-index.js mounts them to play only while their file is hovered or focused. -->
-  <div class="wk-grid-wrap">
-    <ul class="wk-grid" id="wk-grid" aria-label="Projects">
-
-      <li class="cover-item">
-        <a href="chance-ai.html" aria-labelledby="wf-chance-ai wf-chance-ai-go" aria-describedby="wf-chance-ai-d wf-chance-ai-m">
-          <span class="cap-idx" aria-hidden="true">FILE 01</span>
-          <div class="wi-face">
-            <span class="plate"><img class="cover-img" style="--r:1440 / 960" src="assets/chance-ai/work-cover-2.webp" alt="Phones in the final Chance AI design: Snap to know, Home, an outfit score and Community" width="1440" height="960" loading="lazy" decoding="async" /></span>
-            <div class="cover-cap">
-              <h2 class="cap-title" id="wf-chance-ai">Chance AI</h2>
-              <p class="cap-desc" id="wf-chance-ai-d">A team redesign of a live visual-search app: an audit, Visual skills, and a Home I led that promotes both main actions equally.</p>
-              <p class="cap-meta" id="wf-chance-ai-m">UX/UI Design · Team lead · 2026</p>
-              <span class="wi-go" id="wf-chance-ai-go">Open the file <b aria-hidden="true">→</b></span>
-            </div>
-          </div>
+  <!-- All work as cover cards, the look of the home page's Selected work (Lucy, 2026-12-15: "all work more similar to
+       standout, remove file design"). The file cabinet (work-index.js, tabs, drawer, him on top) is gone. Covers fill
+       their card; reels play on arrival and on hover (cover-reel.js). -->
+  <ul class="wb-grid" aria-label="Projects">
+      <li class="wb-card wb-big">
+        <a href="chance-ai.html" data-cover-host aria-labelledby="wf-chance-ai" aria-describedby="wf-chance-ai-d">
+          <img class="wb-img" src="assets/chance-ai/work-cover-2.webp" alt="Phones in the final Chance AI design: Snap to know, Home, an outfit score and Community" width="1440" height="960" loading="lazy" decoding="async" />
+          <span class="wb-cap"><strong id="wf-chance-ai">Chance AI</strong><em>UX/UI Design · Team lead · 2026</em></span>
+          <span class="visually-hidden" id="wf-chance-ai-d">A team redesign of a live visual-search app: an audit, Visual skills, and a Home I led that promotes both main actions equally.</span>
         </a>
       </li>
-
-      <li class="cover-item">
-        <a href="lock-in.html" aria-labelledby="wf-lock-in wf-lock-in-go" aria-describedby="wf-lock-in-d wf-lock-in-m">
-          <span class="cap-idx" aria-hidden="true">FILE 02</span>
-          <div class="wi-face">
-            <span class="plate"><img class="cover-img" style="--r:1440 / 960" src="assets/lock-in/cover.webp" alt="Two lock in timer panels on a pink and lavender gradient: a calm iridescent orb above 18:42 Focus · Math, and the same panel with a red, spiky orb above Put the phone down" width="1440" height="960" loading="lazy" decoding="async" /></span>
-            <div class="cover-cap">
-              <h2 class="cap-title" id="wf-lock-in">lock in</h2>
-              <p class="cap-desc" id="wf-lock-in-d">A Mac menu bar study timer with an orb that gets mad when the webcam sees you on your phone, redesigned after five playtests.</p>
-              <p class="cap-meta" id="wf-lock-in-m">Mac App · Design + Build · 2026 · Download coming soon</p>
-              <span class="wi-go" id="wf-lock-in-go">Open the file <b aria-hidden="true">→</b></span>
-            </div>
-          </div>
+      <li class="wb-card ">
+        <a href="lock-in.html" data-cover-host aria-labelledby="wf-lock-in" aria-describedby="wf-lock-in-d">
+          <img class="wb-img" src="assets/lock-in/cover.webp" alt="Two lock in timer panels on a pink and lavender gradient: a calm iridescent orb above 18:42 Focus · Math, and the same panel with a red, spiky orb above Put the phone down" width="1440" height="960" loading="lazy" decoding="async" />
+          <span class="wb-cap"><strong id="wf-lock-in">lock in</strong><em>Mac App · Design + Build · 2026 · Download coming soon</em></span>
+          <span class="visually-hidden" id="wf-lock-in-d">A Mac menu bar study timer with an orb that gets mad when the webcam sees you on your phone, redesigned after five playtests.</span>
         </a>
       </li>
-
-      <li class="cover-item">
-        <a href="case-study.html" aria-labelledby="wf-driftwood wf-driftwood-go" aria-describedby="wf-driftwood-d wf-driftwood-m">
-          <span class="cap-idx" aria-hidden="true">FILE 03</span>
-          <div class="wi-face">
-            <span class="plate"><video class="cover-img" style="--r:1440 / 960" src="assets/covers/driftwood/reel.mp4?v=20261203" poster="assets/covers/driftwood/reel.webp?v=20261115" muted playsinline preload="none" aria-hidden="true" data-cover-reel-hover width="1440" height="960"></video></span>
-            <div class="cover-cap">
-              <h2 class="cap-title" id="wf-driftwood">Driftwood</h2>
-              <p class="cap-desc" id="wf-driftwood-d">An AI-literacy game. Grow a garden with AI animal helpers and catch the moment their advice goes wrong.</p>
-              <p class="cap-meta" id="wf-driftwood-m">AI Ethics Game · Design + Code · 2026</p>
-              <span class="wi-go" id="wf-driftwood-go">Open the file <b aria-hidden="true">→</b></span>
-            </div>
-          </div>
+      <li class="wb-card ">
+        <a href="case-study.html" data-cover-host aria-labelledby="wf-driftwood" aria-describedby="wf-driftwood-d">
+          <video class="wb-img" src="assets/covers/driftwood/reel.mp4?v=20261203" poster="assets/covers/driftwood/reel.webp?v=20261115" muted playsinline preload="none" aria-hidden="true" data-cover-reel width="1440" height="960"></video>
+          <span class="wb-cap"><strong id="wf-driftwood">Driftwood</strong><em>AI Ethics Game · Design + Code · 2026</em></span>
+          <span class="visually-hidden" id="wf-driftwood-d">An AI-literacy game. Grow a garden with AI animal helpers and catch the moment their advice goes wrong.</span>
         </a>
       </li>
-
-      <li class="cover-item">
-        <a href="habitabull.html" aria-labelledby="wf-habitabull wf-habitabull-go" aria-describedby="wf-habitabull-d wf-habitabull-m">
-          <span class="cap-idx" aria-hidden="true">FILE 04</span>
-          <div class="wi-face">
-            <span class="plate"><video class="cover-img" style="--r:1440 / 960" src="assets/habitabull/cover-reel.mp4?v=20261001" poster="assets/habitabull/cover-reel.webp?v=20261001" muted playsinline preload="none" aria-hidden="true" data-cover-reel-hover width="1440" height="960"></video></span>
-            <div class="cover-cap">
-              <h2 class="cap-title" id="wf-habitabull">HabitaBull Lifting</h2>
-              <p class="cap-desc" id="wf-habitabull-d">A lifting app for logging workouts and getting back into a routine after a break.</p>
-              <p class="cap-meta" id="wf-habitabull-m">Coding + UX Design · 2023–2026 · In progress</p>
-              <span class="wi-go" id="wf-habitabull-go">Open the file <b aria-hidden="true">→</b></span>
-            </div>
-          </div>
+      <li class="wb-card ">
+        <a href="habitabull.html" data-cover-host aria-labelledby="wf-habitabull" aria-describedby="wf-habitabull-d">
+          <video class="wb-img" src="assets/habitabull/cover-reel.mp4?v=20261001" poster="assets/habitabull/cover-reel.webp?v=20261001" muted playsinline preload="none" aria-hidden="true" data-cover-reel width="1440" height="960"></video>
+          <span class="wb-cap"><strong id="wf-habitabull">HabitaBull Lifting</strong><em>Coding + UX Design · 2023–2026 · In progress</em></span>
+          <span class="visually-hidden" id="wf-habitabull-d">A lifting app for logging workouts and getting back into a routine after a break.</span>
         </a>
       </li>
-
-      <li class="cover-item">
-        <a href="magnet-fishing.html" aria-labelledby="wf-magnet-fishing wf-magnet-fishing-go" aria-describedby="wf-magnet-fishing-d wf-magnet-fishing-m">
-          <span class="cap-idx" aria-hidden="true">FILE 05</span>
-          <div class="wi-face">
-            <span class="plate"><img class="cover-img" style="--r:1280 / 720" src="assets/magnet-fishing/cover.webp" alt="Magnet Fishing's cover: the glossy red and gold Magnet Fishing logo over a pastel riverside town, and a gold magnet on a golden rope lifting the town bell out of a heap of river junk" width="1280" height="720" loading="lazy" decoding="async" /></span>
-            <div class="cover-cap">
-              <h2 class="cap-title" id="wf-magnet-fishing">Magnet Fishing</h2>
-              <p class="cap-desc" id="wf-magnet-fishing-d">2nd place at JAMKADIUM 2026: a calm fishing puzzle inspired by Roblox fishing simulators.</p>
-              <p class="cap-meta" id="wf-magnet-fishing-m">Game Jam · Art Direction + Build · 2026</p>
-              <span class="wi-go" id="wf-magnet-fishing-go">Open the file <b aria-hidden="true">→</b></span>
-            </div>
-          </div>
+      <li class="wb-card ">
+        <a href="magnet-fishing.html" data-cover-host aria-labelledby="wf-magnet-fishing" aria-describedby="wf-magnet-fishing-d">
+          <img class="wb-img" src="assets/magnet-fishing/cover.webp" alt="Magnet Fishing's cover: the glossy red and gold Magnet Fishing logo over a pastel riverside town, and a gold magnet on a golden rope lifting the town bell out of a heap of river junk" width="1280" height="720" loading="lazy" decoding="async" />
+          <span class="wb-cap"><strong id="wf-magnet-fishing">Magnet Fishing</strong><em>Game Jam · Art Direction + Build · 2026</em></span>
+          <span class="visually-hidden" id="wf-magnet-fishing-d">2nd place at JAMKADIUM 2026: a calm fishing puzzle inspired by Roblox fishing simulators.</span>
         </a>
       </li>
-
-      <li class="cover-item">
-        <a href="reptools.html" aria-labelledby="wf-reptools wf-reptools-go" aria-describedby="wf-reptools-d wf-reptools-m">
-          <span class="cap-idx" aria-hidden="true">FILE 06</span>
-          <div class="wi-face">
-            <span class="plate"><video class="cover-img" style="--r:1440 / 960" src="assets/covers/reptools/reel.mp4?v=20261109" poster="assets/covers/reptools/reel.webp?v=20261109" muted playsinline preload="none" aria-hidden="true" data-cover-reel-hover width="1440" height="960"></video></span>
-            <div class="cover-cap">
-              <h2 class="cap-title" id="wf-reptools">rep.tools</h2>
-              <p class="cap-desc" id="wf-reptools-d">A large e-commerce catalogue IA redesign: navigation, catalogue and product pages for about 6,900 items, with a new brand.</p>
-              <p class="cap-meta" id="wf-reptools-m">E-commerce IA / UX · 2026</p>
-              <span class="wi-go" id="wf-reptools-go">Open the file <b aria-hidden="true">→</b></span>
-            </div>
-          </div>
+      <li class="wb-card wb-big wb-right">
+        <a href="reptools.html" data-cover-host aria-labelledby="wf-reptools" aria-describedby="wf-reptools-d">
+          <video class="wb-img" src="assets/covers/reptools/reel.mp4?v=20261109" poster="assets/covers/reptools/reel.webp?v=20261109" muted playsinline preload="none" aria-hidden="true" data-cover-reel width="1440" height="960"></video>
+          <span class="wb-cap"><strong id="wf-reptools">rep.tools</strong><em>E-commerce IA / UX · 2026</em></span>
+          <span class="visually-hidden" id="wf-reptools-d">A large e-commerce catalogue IA redesign: navigation, catalogue and product pages for about 6,900 items, with a new brand.</span>
         </a>
       </li>
-
-      <!-- Portfolio Pet moved to Other work (Lucy, 2026-12-03, from the Figma portfolio talk: lead with the case studies). -->
-      </ul>
-  </div>
+  </ul>
+  <p class="wb-more"><a href="other-work.html">Other work <b aria-hidden="true">→</b></a></p>
   <!-- Lucy, 2026-11-28: link "How I made this site" from All Work and the footer. -->
   <p class="wk-made"><a class="link-caps" href="portfolio-pet.html">How I made this site <span aria-hidden="true">→</span></a></p>
 
-  <!-- OTHER WORK (2026-10-31): the projects that are not files in the cabinet, a plain list, no covers. -->
 
 
 </main>
 
 <footer data-site-footer></footer>
 
-<script defer src="components/work-index.js"></script>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
