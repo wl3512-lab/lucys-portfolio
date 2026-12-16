@@ -18,7 +18,7 @@
   .scene-hero[data-room] .hero-room-frame { bottom: auto; height: calc(100% + 64px); max-height: none; }
   /* Lucy, 2026-12-15: name, role and line were too close on the phone; the role, the line and him each step down a little. */
   .scene-hero[data-room] .hero-room-frame { top: 40px; }
-  .scene-hero[data-room] .hero-spike { margin-top: 10px; }
+  .scene-hero[data-room] .hero-spike { margin-top: -4px; }
   /* The floor fades into the night below his feet (Lucy, 18 Nov 2026: "more blended into the black rn it sks a line"); it was a hard clip 4px under them. */
   .scene-hero[data-room] .hero-room {
     -webkit-mask-image: linear-gradient(#000 calc(var(--hero-feet, 83%) + 4px), transparent calc(var(--hero-feet, 83%) + 64px));
